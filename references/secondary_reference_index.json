@@ -1,0 +1,150 @@
+{
+  "note": "Secondary sources are context only; no independent trial count, no primary effect scores or rankings.",
+  "legacy_reference_only": [
+    {
+      "legacy_study_id": "tdcs:0",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37595371/",
+      "intervention_name": "tDCS",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "trns:2",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37595371/",
+      "intervention_name": "tRNS",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "teas:0",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35965622/",
+      "intervention_name": "TEAS",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "acup:0",
+      "source": "https://doi.org/10.1155/2019/8757685",
+      "intervention_name": "鍼治療",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "nmes:1",
+      "source": "https://www.cochrane.org/evidence/CD010821_muscle-stimulation-people-chronic-obstructive-pulmonary-disease-copd",
+      "intervention_name": "NMES",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "rpms:0",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/39885680/",
+      "intervention_name": "rPMS",
+      "kind": "review",
+      "direct_layer": false,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "blt:0",
+      "source": "https://doi.org/10.3389/fneur.2026.1770673",
+      "intervention_name": "高照度光（BLT）",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "rtms:2",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/40091857/",
+      "intervention_name": "rTMS / iTBS",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "pbm:0",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/40770824/",
+      "intervention_name": "PBM",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "cool:0",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37499339/",
+      "intervention_name": "冷却療法",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "rehab:0",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/39210727/",
+      "intervention_name": "心臓リハ",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "imt:0",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/39210727/",
+      "intervention_name": "吸気筋訓練",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "cbtstroke:0",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/42409136/",
+      "intervention_name": "脳卒中後CBT",
+      "kind": "review",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "cir:0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267948/",
+      "intervention_name": "循環・起立不耐管理",
+      "kind": "guidance",
+      "direct_layer": false,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    },
+    {
+      "legacy_study_id": "pacing:0",
+      "source": "https://www.nice.org.uk/guidance/ng206",
+      "intervention_name": "ペーシング",
+      "kind": "guidance",
+      "direct_layer": true,
+      "action": "EXCLUDE_PRIMARY_INTERVENTION_RANKING_ALL_FOUR_AND_MOVE_TO_SECONDARY_LIBRARY",
+      "review_study_inc": 0
+    }
+  ],
+  "new_reference_only": [
+    {
+      "doi": "10.5662/wjm.v16.i1.109145",
+      "pmid": "41809168",
+      "type": "meta_analysis",
+      "independent_stu_increment": 0,
+      "rank_count_increment": 0,
+      "treatment": "taichi_gwi"
+    }
+  ]
+}

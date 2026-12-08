@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#292235"/><title>油屋の帳場 — 今日のやること手帖 v1.8</title>
+<html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#292235"/><title>油屋の帳場 — 今日のやること手帖 v2.0</title>
 <style>
 :root{color-scheme:light dark;--bg:#f8fafc;--surface:#fff;--sub:#f1f5f9;--ink:#1d2939;--muted:#68778b;--line:#dfe5ed;--accent:#267c70;--tint:#e7f5f0;--shadow:0 8px 24px rgba(30,41,59,.06)}
 @media(prefers-color-scheme:dark){:root{--bg:#151a20;--surface:#20262f;--sub:#2a323d;--ink:#edf1f6;--muted:#a3b0c0;--line:#3b4653;--accent:#6cc5ad;--tint:#24483f;--shadow:none}}
@@ -446,7 +446,7 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 @media(max-width:620px){.cal-event-editor{gap:5px;padding:8px}.cal-event-title{width:100%}#calEventTitle{flex-grow:1}#calTimeline .cal-slot-body{grid-template-columns:repeat(var(--cal-cols,1),minmax(84px,1fr))!important}}
 
 
-/* v1.8: daily calendar defaults + inline completion checkbox */
+/* v1.7: daily calendar defaults + inline completion checkbox */
 #calendar .cal-task-check{appearance:none;-webkit-appearance:none;display:block;flex:0 0 22px;width:22px;height:22px;min-width:22px;margin:0 2px 0 0;border:2px solid #93644b;border-radius:5px;background:rgba(255,251,241,.96);cursor:pointer;position:relative;touch-action:manipulation;box-shadow:inset 0 0 0 1px #fff4e0}
 #calendar .cal-task-check:checked{background:#387a60;border-color:#387a60}
 #calendar .cal-task-check:checked::after{content:'✓';position:absolute;inset:0;color:white;text-align:center;font-size:15px;line-height:18px;font-weight:900}
@@ -459,33 +459,103 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 #calTimeline .cal-event .cal-event-name{display:block;flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
-/* v1.8 — today-only calendar, pastel task vs body-care cards */
-#calendar .cal-card.cal-work:not(.cal-event){
- background:#f9dedb!important;border:2px solid #d18f8a!important;color:#653633!important;
- box-shadow:0 2px 7px rgba(122,57,53,.12)!important;
-}
-#calendar .cal-card.cal-care:not(.cal-event){
- background:#e1f1df!important;border:2px solid #86b08c!important;color:#31573d!important;
- box-shadow:0 2px 7px rgba(51,103,65,.12)!important;
-}
-#calendar .cal-card.cal-work button[data-select]{color:#653633!important}
-#calendar .cal-card.cal-care button[data-select]{color:#31573d!important}
-#calendar .cal-card.cal-work .drag-handle{background:#f3cac4!important;color:#99524a!important}
-#calendar .cal-card.cal-care .drag-handle{background:#cce5ca!important;color:#537b5b!important}
-#calendar .cal-card.cal-work .cal-task-check{accent-color:#bc655d}
-#calendar .cal-card.cal-care .cal-task-check{accent-color:#579366}
+/* v1.9: compact visual completion experiments (3 alternatives), collapsible entry and optional board lanes */
+.bathhouse-hero{height:auto!important;min-height:234px!important;overflow:visible!important;align-items:flex-start!important;gap:14px!important;padding:25px 26px 16px!important}
+.hero-copy{display:flex!important;flex-direction:column!important;gap:9px!important;max-width:620px!important;min-width:0!important;flex:1!important}
+.hero-copy h1{margin-bottom:0!important}
+.daily-top{max-width:530px;width:100%;padding:10px 12px 9px;border:1px solid rgba(246,206,148,.92);background:rgba(39,22,27,.8);color:#fff0d2;border-radius:9px;box-shadow:0 7px 20px #160d143b;backdrop-filter:blur(4px)}
+.daily-top-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.daily-top-label{font-size:13px;letter-spacing:.03em;font-weight:850}
+.summary-switch{display:flex;gap:3px;align-items:center;background:#1a1119aa;padding:2px;border:1px solid #aa7a5a80;border-radius:5px}
+.summary-switch button{min-width:26px;height:24px;border:0;border-radius:4px;background:transparent;color:#ead2b5;font-size:11px;font-weight:800;padding:0;cursor:pointer}
+.summary-switch button.on{background:#e2b77a;color:#442d21}
+.summary-variant{min-height:45px}.summary-bar-line{display:flex;align-items:baseline;gap:9px}
+.summary-large{font-size:25px;line-height:1.2;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#ffe0a2}
+.summary-count{color:#ffebd3;font-size:12px}.summary-remaining{margin-left:auto;font-size:11px;color:#d5c5b4}
+.summary-track{height:7px!important;border-radius:9px;overflow:hidden;background:#8b60528c!important;margin:7px 0 0!important}
+.summary-track span{background:linear-gradient(90deg,#9ed08a,#e2cd7d)!important;border-radius:9px;transition:width .2s}
+.summary-blocks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:8px}
+.summary-blocks span{height:9px;background:#8e716caa;border:1px solid #d8af8e56;border-radius:3px}
+.summary-blocks span.filled{background:#9dc899;border-color:#d5e8ba}
+.ring-row{display:flex;gap:11px;align-items:center;margin:1px 0}
+.summary-ring{position:relative;--pct:0%;width:57px;height:57px;flex:0 0 57px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9ed092 var(--pct),#aa796990 0)}
+.summary-ring::before{content:"";position:absolute;width:42px;height:42px;background:#3f2930;border-radius:50%}
+.summary-ring strong{position:relative;z-index:1;font-size:13px;font-variant-numeric:tabular-nums;color:#fff2d8}
+.ring-copy{display:flex;flex-direction:column;gap:3px;font-size:12px}.ring-copy small{font-size:11px;color:#e3c7ae}
+.daily-top .today-done{margin:7px 0 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.daily-top #toggleTodayDone{min-height:27px!important;height:29px!important;width:100%;padding:3px 9px!important;border:1px solid #d8ae7eaa!important;border-radius:6px!important;background:#edd4afeb!important;color:#543021!important;box-shadow:none!important;font-weight:800;font-size:11px!important}
+.daily-top #todayDoneCount{padding:1px 7px;font-size:10px}
+.daily-top #todayDoneList{max-height:185px!important;overflow-y:auto!important;margin-top:5px!important;padding:3px!important;background:#fff8ed!important}
+.daily-top #todayDoneList .today-done-row{font-size:11px!important;color:#3a2520!important}
+.daily-top #todayDoneList .today-done-title{font-size:11px!important}
+/* Input, add, toggle in compact row; advanced settings hidden until expanded */
+.add.compact-add{display:flex!important;flex-direction:column!important;gap:6px!important;padding:8px 11px!important}
+.add-primary{display:flex;gap:6px;align-items:center;width:100%}
+.add-primary #newtitle{flex:1 1 auto;min-width:0;width:0!important;margin:0!important;min-height:39px!important}
+.add-primary .btn{min-height:39px!important;white-space:nowrap;padding:5px 11px!important}
+.add-primary .add-more-button{width:35px!important;min-width:35px!important;padding:4px!important;font-size:16px!important}
+.add-more{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:7px 7px 2px;border-top:1px solid #936e4b80}
+.add-more label{display:flex;align-items:center;gap:5px;color:#4b3021;font-size:11px;font-weight:800}
+.add-more select{min-height:32px!important;padding:4px!important;font-size:11px!important}
+.add-more .btn{min-height:33px!important}
+/* 3 initial lanes, optional columns via fixed side button */
+.board-dock{display:flex;align-items:stretch;gap:5px;min-width:0;width:100%}
+.board-dock .board-scroll{min-width:0;flex:1 1 auto;margin:0!important;overflow-x:auto}
+.board-dock #board{--visible-lanes:3;min-width:calc(var(--visible-lanes)*225px)!important;grid-template-columns:repeat(var(--visible-lanes),minmax(205px,1fr))!important;gap:9px!important}
+.board-addside{flex:0 0 42px;width:42px;position:relative;padding-top:10px}
+.lane-add-button{width:38px;height:39px;border:2px solid #a16b51;border-radius:8px;background:linear-gradient(170deg,#f8dfa8,#d7a46b);color:#663728;font-size:26px;line-height:1;font-weight:500;cursor:pointer;box-shadow:0 3px 0 #6e4431}
+.lane-add-menu{position:absolute;z-index:25;right:42px;top:9px;width:205px;padding:8px;display:flex;flex-direction:column;gap:5px;border:1px solid #ab845a;border-radius:8px;background:#faecd1;box-shadow:0 10px 28px #26141580}
+.lane-add-menu .btn{text-align:left;white-space:normal;color:#4f3429}
+.lane-menu-empty{font-size:11px;color:#6a4c3a;padding:4px}
+.lane-hide{border:0;background:#fce4cbad;border-radius:5px;color:#774e41;font-size:15px;width:23px;height:23px;cursor:pointer}
+.lane-heading .count{margin-left:auto}
+/* v1.8: today only; weak red task / weak green care contrast */
+#calendar .cal-toolbar,#calendar .cal-week{display:none!important}
+.schedule-edit label:has(#editPlanDate){display:none!important}
+#calendar .cal-card.cal-regular:not(.cal-event){background:#f8dddb!important;border:2px solid #c8857f!important;color:#5d3030!important}
+#calendar .cal-card.cal-care:not(.cal-event){background:#e1f0dc!important;border:2px solid #8bae8e!important;color:#31583a!important}
+#calendar #calPool .cal-card.cal-regular{background:#f8dddb!important;border-color:#c8857f!important}
+#calendar #calPool .cal-card.cal-care{background:#e1f0dc!important;border-color:#8bae8e!important}
+@media(max-width:860px){.bathhouse-hero{min-height:240px!important;padding:22px 12px 15px!important;gap:8px!important}.hero-copy{gap:7px!important;max-width:calc(100% - 0px)!important}.hero-copy h1{font-size:clamp(21px,5.3vw,31px)!important;max-width:calc(100% - 125px)!important}.daily-top{width:min(100%,500px)!important}.hero-backup{position:absolute!important;right:12px;top:20px;min-width:108px!important;height:36px!important;font-size:10px!important;padding:4px 8px!important}.board-addside{flex-basis:35px;width:35px}.lane-add-button{width:32px;height:36px;font-size:22px}.lane-add-menu{right:35px}.board-dock #board{min-width:calc(var(--visible-lanes)*220px)!important}}
+@media(max-width:400px){.hero-copy h1{font-size:21px!important}.daily-top{padding:9px!important}.summary-large{font-size:23px}.daily-top-head{margin-bottom:4px}.add-primary .btn{padding:4px 8px!important}}
+
+
+/* v2.0: category-colored circular progress and flexible column palette */
+.summary-ring {background:conic-gradient(#ad9a91 0 100%);transition:background .15s ease-out}
+.summary-legend{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:3px;max-width:275px}
+.summary-chip{display:inline-flex;align-items:center;gap:4px;font-size:9px;line-height:1.25;color:#fff1dd;background:#251a2280;border-radius:20px;padding:2px 5px;white-space:nowrap}
+.summary-chip i{display:inline-block;width:8px;height:8px;border-radius:99px;flex:0 0 8px;border:1px solid #ffffff80}
+.board .lane .lane-heading{background:var(--lane-color)!important;color:var(--lane-ink)!important;box-shadow:0 2px 4px #21161730}
+.board .lane .lane-heading .lane-name{color:var(--lane-ink)!important;text-shadow:none!important}
+.board .lane .lane-heading .count{color:var(--lane-ink)!important;border-color:color-mix(in srgb,var(--lane-ink) 40%,transparent)!important}
+.board .lane .lane-heading .lane-hide{color:var(--lane-ink)!important;background:color-mix(in srgb,var(--lane-ink) 18%,transparent)!important}
+.lane-add-menu{width:240px;max-width:calc(100vw - 70px);max-height:min(76vh,510px);overflow-y:auto}
+.lane-menu-title{font-size:11px;font-weight:850;color:#694534;padding:7px 5px 3px;border-top:1px solid #d2b48e}
+.lane-menu-title:first-child{border-top:0}
+.lane-show-option{display:flex;align-items:center;gap:7px}
+.lane-swatch{display:inline-block;flex:0 0 12px;width:12px;height:12px;border-radius:4px;border:1px solid #88654c60}
+#customLaneName,#customLaneColor{min-width:0;background:#fffaf0;border:1px solid #c7a57c;border-radius:6px;padding:8px 7px;font-size:12px;color:#493126}
+#customLaneName{width:100%}.lane-menu-create{display:flex;gap:6px}.lane-menu-create select{flex:1}.lane-menu-create button{flex:0 0 auto}
+@media(max-width:580px){.summary-legend{gap:3px 6px}.summary-chip{font-size:9px}.lane-add-menu{right:35px}}
 </style></head><body>
 <div class="app" id="app">
-<header class="top bathhouse-hero"><div class="hero-copy"><h1>今日のやること手帖</h1></div><button class="btn hero-backup" id="quickExport" type="button">⬇ バックアップ</button></header>
-<div class="hidden" aria-hidden="true"><span id="saveStatus"></span><span id="saveTip"></span></div><div id="storageWarning" class="storage-warning" hidden>⚠ この環境では自動保存できません。バックアップを保存してください。</div><div class="stats"><div class="stat"><strong id="todaycount">0</strong> 今日</div><div class="stat"><strong id="donecount">0</strong> 本日達成</div><div class="progress"><span id="progress"></span></div></div>
+<header class="top bathhouse-hero"><div class="hero-copy"><h1>今日のやること手帖</h1>
+<section class="daily-top" aria-label="今日の達成状況">
+<div class="daily-top-head"><span class="daily-top-label">本日やったこと</span></div>
+<div class="summary-variant hidden" data-summary-panel="bar"><div class="summary-bar-line"><strong class="summary-large" id="summaryPercent">0%</strong><span class="summary-count"><strong id="donecount">0</strong> 完了 / <span id="todayTotal">0</span> 件</span><span class="summary-remaining">残り <strong id="todaycount">0</strong></span></div><div class="summary-track progress" role="progressbar" aria-label="本日の達成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div></div>
+<div class="summary-variant hidden" data-summary-panel="blocks"><div class="summary-bar-line"><strong class="summary-large" data-completion-pct>0%</strong><span class="summary-count"><strong data-count-done>0</strong> / <span data-count-total>0</span> 件</span></div><div class="summary-blocks" id="summaryBlocks" aria-hidden="true"></div></div>
+<div class="summary-variant" data-summary-panel="ring"><div class="ring-row"><span id="summaryRing" class="summary-ring" role="img" aria-label="本日の達成率"><strong data-completion-pct>0%</strong></span><div class="ring-copy"><strong><span data-count-done>0</span> 件できた</strong><small>今日の対象 <span data-count-total>0</span> 件</small><div id="summaryLegend" class="summary-legend" aria-label="完了したタスクの内訳"></div></div></div></div>
+<section class="today-done" aria-label="今日やったことの履歴"><button type="button" class="btn subtle" id="toggleTodayDone" aria-expanded="false">今日やったこと ▾ <span id="todayDoneCount">0件</span></button><div class="done-list hidden" id="todayDoneList"></div></section>
+</section></div><button class="btn hero-backup" id="quickExport" type="button">⬇ バックアップ</button></header>
+<div class="hidden" aria-hidden="true"><span id="saveStatus"></span><span id="saveTip"></span></div><div id="storageWarning" class="storage-warning" hidden>⚠ この環境では自動保存できません。バックアップを保存してください。</div>
 
-<form class="add" id="addform"><input id="newtitle" autocomplete="off" placeholder="今日やりたいことを追加…" aria-label="新規タスク"/><select id="newlane" aria-label="追加先"><option value="today">今日</option><option value="next">余裕があれば</option><option value="later">保留</option><option value="care_today">今日やるボディケア</option><option value="care_want">やりたいボディケア</option></select><label class="daily-add"><input type="checkbox" id="newDaily"/> 毎日</label><button class="btn primary" type="submit">＋ 仕事を追加</button><button class="btn" type="button" id="newProjectBtn">▣ 大きな仕事を作る</button></form>
-<div class="bar"><nav class="tabs" aria-label="表示切り替え"><button id="showboard" class="on" type="button">五列の帳場</button><button id="showlist" type="button">仕事の一覧</button><button id="showcalendar" type="button">時間割</button></nav><span class="smallnote hidden" id="tip"></span></div>
-<div class="board-scroll" id="boardScroll"><div id="board" class="board"></div></div><div id="listview" class="listview hidden"></div><section id="calendar" class="calendar hidden"><div class="cal-zoom" aria-label="時間割の縦幅"><span class="cal-zoom-label">今日の時間割</span><button class="btn cal-zoom-button" type="button" id="calZoomOut" aria-label="時間割を縮小">−</button><span id="calZoomPercent" aria-live="polite">100%</span><button class="btn cal-zoom-button" type="button" id="calZoomIn" aria-label="時間割を拡大">＋</button></div>
-<div class="cal-unscheduled" data-calendar-pool="true"><div class="cal-head"><strong>今日やる・今日やるボディケア（未配置）</strong><span id="unscheduledCount"></span></div><div id="calPool" class="cal-pool"></div></div><div class="cal-timeline" id="calTimeline" aria-label="時間割"></div></section>
+<form class="add compact-add" id="addform"><div class="add-primary"><input id="newtitle" autocomplete="off" placeholder="今日やりたいことを追加…" aria-label="新規タスク"/><button class="btn primary" type="submit">＋ 追加</button><button class="btn add-more-button" id="toggleAddMore" type="button" aria-controls="addMore" aria-expanded="false" title="追加オプションを開く">▾</button></div><div class="add-more hidden" id="addMore"><label>配置先 <select id="newlane" aria-label="追加先"><option value="today">今日やる</option><option value="next">余裕があれば</option><option value="later">保留</option><option value="care_today">今日やるボディケア</option><option value="care_want">やりたいボディケア</option></select></label><label class="daily-add"><input type="checkbox" id="newDaily"/> 毎日</label><button class="btn" type="button" id="newProjectBtn">▣ プロジェクトを作る</button></div></form>
+<div class="bar"><nav class="tabs" aria-label="表示切り替え"><button id="showboard" class="on" type="button">タスクボード</button><button id="showlist" type="button">仕事の一覧</button><button id="showcalendar" type="button">時間割</button></nav><span class="smallnote hidden" id="tip"></span></div>
+<div class="board-dock" id="boardDock"><div class="board-scroll" id="boardScroll"><div id="board" class="board"></div></div><aside class="board-addside"><button class="lane-add-button" type="button" id="addLaneButton" aria-expanded="false" aria-controls="laneMenu" aria-label="列を追加する">＋</button><div class="lane-add-menu hidden" id="laneMenu"></div></aside></div><div id="listview" class="listview hidden"></div><section id="calendar" class="calendar hidden"><div class="cal-toolbar"><div class="flex"><button type="button" class="btn" id="calPrev">‹ 前日</button><button type="button" class="btn" id="calToday">今日</button><button type="button" class="btn" id="calNow">現在時刻へ</button><button type="button" class="btn" id="calNext">翌日 ›</button></div><label class="cal-date-label">日付 <input type="date" id="calDate"/></label></div><div class="cal-zoom" aria-label="時間割の縦幅"><span class="cal-zoom-label">時間の表示幅</span><button class="btn cal-zoom-button" type="button" id="calZoomOut" aria-label="時間割を縮小">−</button><span id="calZoomPercent" aria-live="polite">100%</span><button class="btn cal-zoom-button" type="button" id="calZoomIn" aria-label="時間割を拡大">＋</button></div>
+<div class="cal-week" id="calWeek"></div><div class="cal-unscheduled" data-calendar-pool="true"><div class="cal-head"><strong>今日やる・今日やるボディケア（未配置）</strong><span id="unscheduledCount"></span></div><div id="calPool" class="cal-pool"></div></div><div class="cal-timeline" id="calTimeline" aria-label="時間割"></div></section>
 
-<section class="details hidden" id="detail"><div class="details-top"><div><h2>実行・再開パネル</h2></div><button class="btn subtle" id="closeDetail" type="button">閉じる ×</button></div><div class="editing"><div class="label">タスク名</div><input id="editTitle"/></div><div class="label">配置</div><div class="stagebuttons"><button type="button" data-stage="today">今日</button><button type="button" data-stage="next">余裕があれば</button><button type="button" data-stage="later">保留</button><button type="button" data-stage="care_today">今日やるボディケア</button><button type="button" data-stage="care_want">やりたいボディケア</button></div><div class="project-edit hidden" id="projectEdit"><div class="label">▣ プロジェクトに既存タスクを追加</div><div class="flex"><select id="projectPick" aria-label="既存のカードを選択"></select><button class="btn" id="projectAddChild" type="button">子タスクに追加</button></div><div class="smallnote">既存のカードを移動します。追加後も内容や完了履歴は維持されます。</div><div id="projectChildren" class="project-member-list"></div></div><div class="project-edit hidden" id="taskProjectEdit"><div class="label">所属プロジェクト</div><select id="parentProject" aria-label="所属プロジェクト"></select></div><div class="recurrence"><label><input type="checkbox" id="editDaily"/> 毎日やるタスク</label><span class="smallnote">完了しても翌日3:00に復活</span></div><div class="schedule-edit"><div class="label">カレンダー配置</div><div class="flex"><input type="hidden" id="editPlanDate"/><label>開始時刻 <input type="time" step="1800" id="editPlanTime"/></label><button class="btn" type="button" id="clearPlan">配置解除</button></div><p class="smallnote">時刻は今日の配置だけに使用し、毎日タスクも翌日には引き継ぎません。</p></div><div class="detailgrid"><div><div class="label">次にする具体的な一手</div><textarea id="editNext" rows="2" placeholder="例：資料を開いて、未確認箇所を1件読む"></textarea></div><div><div class="label">中断・再開メモ</div><textarea id="editMemo" rows="2" placeholder="今どこまで進んだか"></textarea></div></div><div class="nextbox"><div class="label">作業状態</div><p id="phaseLabel">未着手</p><div class="flex" id="phaseButtons"></div></div><div class="flex"><button class="btn primary" type="button" id="complete">✓ 完了にする</button><button class="btn" type="button" id="delete">削除</button></div></section>
-<section class="today-done"><button type="button" class="btn subtle" id="toggleTodayDone" aria-expanded="false">今日やったことを見る ▾ <span id="todayDoneCount"></span></button><div class="done-list hidden" id="todayDoneList"></div></section>
+<section class="details hidden" id="detail"><div class="details-top"><div><h2>実行・再開パネル</h2></div><button class="btn subtle" id="closeDetail" type="button">閉じる ×</button></div><div class="editing"><div class="label">タスク名</div><input id="editTitle"/></div><div class="label">配置</div><div class="stagebuttons" id="detailStageButtons"></div><div class="project-edit hidden" id="projectEdit"><div class="label">▣ プロジェクトに既存タスクを追加</div><div class="flex"><select id="projectPick" aria-label="既存のカードを選択"></select><button class="btn" id="projectAddChild" type="button">子タスクに追加</button></div><div class="smallnote">既存のカードを移動します。追加後も内容や完了履歴は維持されます。</div><div id="projectChildren" class="project-member-list"></div></div><div class="project-edit hidden" id="taskProjectEdit"><div class="label">所属プロジェクト</div><select id="parentProject" aria-label="所属プロジェクト"></select></div><div class="recurrence"><label><input type="checkbox" id="editDaily"/> 毎日やるタスク</label><span class="smallnote">完了しても翌日3:00に復活</span></div><div class="schedule-edit"><div class="label">カレンダー配置</div><div class="flex"><label>日付 <input type="date" id="editPlanDate"/></label><label>開始時刻 <input type="time" step="1800" id="editPlanTime"/></label><button class="btn" type="button" id="clearPlan">配置解除</button></div><p class="smallnote">時刻は今日の配置だけに使用し、毎日タスクも翌日には引き継ぎません。</p></div><div class="detailgrid"><div><div class="label">次にする具体的な一手</div><textarea id="editNext" rows="2" placeholder="例：資料を開いて、未確認箇所を1件読む"></textarea></div><div><div class="label">中断・再開メモ</div><textarea id="editMemo" rows="2" placeholder="今どこまで進んだか"></textarea></div></div><div class="nextbox"><div class="label">作業状態</div><p id="phaseLabel">未着手</p><div class="flex" id="phaseButtons"></div></div><div class="flex"><button class="btn primary" type="button" id="complete">✓ 完了にする</button><button class="btn" type="button" id="delete">削除</button></div></section>
+
 <div class="done-wrap"><div class="tools"><button type="button" class="btn subtle" id="toggleDone">全体の完了済みタスクを見る ▾</button><div class="flex"><button type="button" class="btn" id="demo">サンプルを追加</button><label class="stamp-switch"><input type="checkbox" id="stampEnabled" checked/> 完了スタンプ</label><button type="button" class="btn" id="backupBtn">保存・復元</button></div></div><div id="doneList" class="done-list hidden"></div><div id="exportbox" class="exportbox hidden"><div class="label">📂 データの保存・復元</div><div class="flex"><button class="btn primary" id="downloadBackup" type="button">⬇ ファイル保存</button><button class="btn" id="copyBackup" type="button">テキストをコピー</button></div><textarea id="backupText" spellcheck="false" aria-label="バックアップテキスト" placeholder="ここにバックアップテキストを貼り付けて復元も可能"></textarea><div class="label" style="margin-top:10px">保存済みファイルから復元</div><input class="import-file" type="file" id="importFile" accept=".json,application/json,text/plain"/><div class="flex"><button class="btn" id="restoreFile" type="button">ファイルを復元</button><button class="btn" id="restoreBackup" type="button">テキストから復元</button></div><p class="toast" id="toast" role="status"></p></div></div>
 
 </div>
@@ -494,9 +564,33 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 <script>
 (()=>{'use strict';
 const KEY='dailyBoardManualV06',OLD_KEYS=['dailyBoardManualV05','dailyBoardManualV04','dailyBoardManualV03','dailyBoardManualV02'];
-const defs=[{key:'today',label:'今日やる'},{key:'next',label:'余裕があれば'},{key:'later',label:'保留'},{key:'care_today',label:'今日やるボディケア'},{key:'care_want',label:'やりたいボディケア'}];
+const defs=[
+ {key:'today',label:'今日やる',color:'#b6544f',ink:'#fff8ed'},
+ {key:'next',label:'余裕があれば',color:'#e4bb58',ink:'#4a3920'},
+ {key:'later',label:'保留',color:'#85848e',ink:'#ffffff'},
+ {key:'care_today',label:'今日やるボディケア',color:'#5b9a70',ink:'#ffffff'},
+ {key:'care_want',label:'やりたいボディケア',color:'#9265aa',ink:'#ffffff'}
+];
+const BASE_LANE_COUNT=defs.length;
+const LANE_PALETTE=[
+ {name:'赤',value:'#b6544f'},{name:'黄',value:'#e4bb58'},{name:'灰',value:'#85848e'},
+ {name:'緑',value:'#5b9a70'},{name:'紫',value:'#9265aa'},
+ {name:'青',value:'#4d8cba'},{name:'橙',value:'#c47f45'},{name:'桃',value:'#cd75a0'}
+];
+const laneLabel=key=>defs.find(d=>d.key===key)?.label||'その他';
+const laneColor=key=>defs.find(d=>d.key===key)?.color||'#85848e';
+function syncCustomDefs(lanes){
+ defs.splice(BASE_LANE_COUNT);
+ for(const lane of (Array.isArray(lanes)?lanes:[]).slice(0,15)){
+  if(!lane||!/^custom-[a-z0-9-]{1,55}$/.test(lane.key||'')||defs.some(d=>d.key===lane.key))continue;
+  const label=String(lane.label||'追加の列').trim().slice(0,24);
+  const color=LANE_PALETTE.some(p=>p.value===lane.color)?lane.color:'#4d8cba';
+  defs.push({key:lane.key,label:label||'追加の列',color,ink:color==='#e4bb58'?'#4a3920':'#fff9ef'});
+ }
+}
+
 const samples=['Fatigue Atlasの追加候補を確認','Notion監査の未解決項目を整理','明日のタスクを1件選ぶ'];
-let state={tasks:[],calendarEvents:[],defaultDates:[],selected:null,view:'board',doneOpen:false,todayDoneOpen:false,doneHistory:[],lastCycle:null,calDate:null},drag=null;
+let state={tasks:[],calendarEvents:[],defaultDates:[],selected:null,view:'board',doneOpen:false,todayDoneOpen:false,doneHistory:[],lastCycle:null,calDate:null,visibleLanes:['today','next','later'],customLanes:[],summaryStyle:'ring',addExpanded:false},drag=null;
 let ready=false,localOK=false,dbOK=false,saveTime=0,db=null,dbTimer=null,calendarScrollMode=null;
 let calSlotHeight=52;const CAL_SLOT_MIN=24,CAL_SLOT_MAX=148;let calendarPinch=null;
 const $=id=>document.getElementById(id);
@@ -546,18 +640,19 @@ const normal=t=>({
  collapsed:!!t.collapsed,doneAt:Number.isFinite(Number(t.doneAt))&&t.doneAt?Number(t.doneAt):null
 });
 function normalizeState(s){
+ syncCustomDefs(s.customLanes);
  const tasks=s.tasks.slice(0,300).map(normal);
  const projects=new Map(tasks.filter(isProject).map(t=>[t.id,t]));
  for(const t of tasks){if(isProject(t)){t.parentId=null;t.daily=false;t.planDate=null;t.planTime=null} else if(!projects.has(t.parentId)||t.parentId===t.id){t.parentId=null}else{t.lane=projects.get(t.parentId).lane;}}
- const history=Array.isArray(s.doneHistory)?s.doneHistory.filter(h=>h&&typeof h.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.cycle||'')&&Number.isFinite(h.at)).slice(-2000).map(h=>({id:String(h.id||''),title:String(h.title).slice(0,250),cycle:h.cycle,at:h.at})):[];
+ const history=Array.isArray(s.doneHistory)?s.doneHistory.filter(h=>h&&typeof h.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.cycle||'')&&Number.isFinite(h.at)).slice(-2000).map(h=>({id:String(h.id||''),title:String(h.title).slice(0,250),cycle:h.cycle,at:h.at,lane:validLane(h.lane)?h.lane:(tasks.find(t=>t.id===h.id)?.lane||'unknown')})):[];
  const calendarEvents=(Array.isArray(s.calendarEvents)?s.calendarEvents:[]).slice(0,180).filter(e=>e&&typeof e==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&/^([01]\d|2[0-3]):(00|30)$/.test(e.time||'')).map(e=>({id:String(e.id||genId()),title:String(e.title||'予定').slice(0,80),kind:['meal','bath','rest','other'].includes(e.kind)?e.kind:'other',date:e.date,time:e.time,routineSlot:typeof e.routineSlot==='string'?e.routineSlot:null}));
- return {tasks,calendarEvents,defaultDates:Array.isArray(s.defaultDates)?s.defaultDates.filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).slice(-90):[],doneHistory:history,selected:s.selected??null,view:['board','list','calendar'].includes(s.view)?s.view:'board',doneOpen:!!s.doneOpen,todayDoneOpen:!!s.todayDoneOpen,lastCycle:/^\d{4}-\d{2}-\d{2}$/.test(s.lastCycle||'')?s.lastCycle:currentCycle(),calDate:/^\d{4}-\d{2}-\d{2}$/.test(s.calDate||'')?s.calDate:currentCycle()};
+ return {tasks,calendarEvents,defaultDates:Array.isArray(s.defaultDates)?s.defaultDates.filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).slice(-90):[],doneHistory:history,selected:s.selected??null,view:['board','list','calendar'].includes(s.view)?s.view:'board',doneOpen:!!s.doneOpen,todayDoneOpen:!!s.todayDoneOpen,lastCycle:/^\d{4}-\d{2}-\d{2}$/.test(s.lastCycle||'')?s.lastCycle:currentCycle(),calDate:currentCycle(),visibleLanes:Array.isArray(s.visibleLanes)&&s.visibleLanes.some(k=>validLane(k))?defs.filter(d=>s.visibleLanes.includes(d.key)).map(d=>d.key):['today','next','later'],customLanes:defs.slice(BASE_LANE_COUNT).map(d=>({key:d.key,label:d.label,color:d.color})),summaryStyle:'ring',addExpanded:!!s.addExpanded};
 }
 function saveBadge(){if(!ready)return;const good=localOK||dbOK;$('saveStatus').textContent=good?'✓ 端末内に自動保存 · バックアップ推奨':'⚠ この環境では自動保存できません';$('saveStatus').className=good?'ok':'warn';$('saveTip').textContent=good?'端末内の保存は保証されません。「バックアップ」でJSONファイルを保存できます。':'データが消える可能性があります。今すぐ「バックアップ」でファイルを保存してください。';const warn=$('storageWarning');if(warn)warn.hidden=true;const backup=$('quickExport');if(backup){backup.textContent=good?'⬇ バックアップ':'⚠ バックアップ';backup.title=good?'バックアップをダウンロード':'自動保存できない環境です。変更後はバックアップを保存してください。';backup.classList.toggle('needs-backup',!good)}}
 function dbOpen(){return new Promise(resolve=>{try{if(!window.indexedDB)return resolve(null);const q=indexedDB.open('DailyTaskWorkspace',1);q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains('snapshots'))db.createObjectStore('snapshots')};q.onsuccess=()=>resolve(q.result);q.onerror=()=>resolve(null);q.onblocked=()=>resolve(null)}catch(e){resolve(null)}})}
 function dbRead(key){return new Promise(resolve=>{if(!db)return resolve(null);try{const req=db.transaction('snapshots','readonly').objectStore('snapshots').get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>resolve(null)}catch(e){resolve(null)}})}
 function dbWrite(snap){return new Promise(resolve=>{if(!db)return resolve(false);try{const tx=db.transaction('snapshots','readwrite');tx.objectStore('snapshots').put(snap,'last_v06');tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);tx.onabort=()=>resolve(false)}catch(e){resolve(false)}})}
-function snapshot(){return {format:'daily-board-backup',version:17,updatedAt:saveTime||Date.now(),...state}}
+function snapshot(){return {format:'daily-board-backup',version:20,updatedAt:saveTime||Date.now(),...state}}
 function save(){if(!ready)return;saveTime=Date.now();const snap=snapshot();try{localStorage.setItem(KEY,JSON.stringify(snap));localOK=localStorage.getItem(KEY)!==null}catch(e){localOK=false}try{sessionStorage.setItem(KEY,JSON.stringify(snap))}catch(e){}if(db){clearTimeout(dbTimer);dbTimer=setTimeout(async()=>{dbOK=await dbWrite(snapshot());saveBadge()},140)}saveBadge()}
 function rollover(){const cur=currentCycle();if(state.lastCycle===cur)return false;const old=state.lastCycle;state.lastCycle=cur;state.calendarEvents=[];state.defaultDates=[];ensureDailyRoutines(cur);if(state.calDate===old)state.calDate=cur;let count=0;for(const t of state.tasks){t.planDate=null;t.planTime=null;if(t.daily){if(t.done)count++;t.done=false;t.doneAt=null;t.phase='idle';t.lane=t.homeLane;t.memo=''}}for(const t of state.tasks){if(t.parentId&&find(t.parentId)){const p=find(t.parentId);t.lane=p.lane;if(!t.done&&p.done){p.done=false;p.doneAt=null;}}}return count}
 async function init(){const candidates=[];for(const storeName of ['localStorage','sessionStorage']){try{const store=window[storeName];for(const key of [KEY,...OLD_KEYS]){const v=JSON.parse(store.getItem(key)||'null');if(v&&Array.isArray(v.tasks))candidates.push({source:key===KEY?storeName:key,v,at:Number(v.updatedAt||0),ver:key===KEY?6:Number(v.version||3)})}}catch(e){}}
@@ -571,7 +666,50 @@ const reset=rollover();ensureDailyRoutines(currentCycle());if(state.view==='cale
 let stampTimer=null;const stampCheckbox=$('stampEnabled');try{stampCheckbox.checked=localStorage.getItem('aburayaRewardStamp')!=='off'}catch(e){}stampCheckbox.addEventListener('change',()=>{try{localStorage.setItem('aburayaRewardStamp',stampCheckbox.checked?'on':'off')}catch(e){}});function showRewardStamp(){if(!stampCheckbox.checked)return;const node=$('rewardStamp');if(!node)return;clearTimeout(stampTimer);node.hidden=false;stampTimer=setTimeout(()=>{node.hidden=true},1850)}
 const phaseText=t=>t.phase==='paused'?'⏸ 中断中':t.phase==='running'?'▶ 進行中':'未着手';
 function notice(msg){$('toast').textContent=msg}
-function updateStats(){const active=state.tasks.filter(t=>!t.done&&!isProject(t)&&calendarEligible(t));const completedToday=state.doneHistory.filter(h=>h.cycle===currentCycle()).length;const total=active.length+completedToday;$('todaycount').textContent=active.length;$('donecount').textContent=completedToday;$('progress').style.width=(total?100*completedToday/total:0)+'%';}
+function updateStats(){
+ const active=state.tasks.filter(t=>!t.done&&!isProject(t)&&calendarEligible(t));
+ const completedToday=state.doneHistory.filter(h=>h.cycle===currentCycle()).length;
+ const total=active.length+completedToday;
+ const pct=total?Math.round(100*completedToday/total):0;
+ $('todaycount').textContent=active.length;$('donecount').textContent=completedToday;$('todayTotal').textContent=total;$('summaryPercent').textContent=pct+'%';
+ $('progress').style.width=pct+'%';$('progress').parentElement.setAttribute('aria-valuenow',String(pct));
+ document.querySelectorAll('[data-completion-pct]').forEach(el=>el.textContent=pct+'%');
+ document.querySelectorAll('[data-count-done]').forEach(el=>el.textContent=completedToday);
+ document.querySelectorAll('[data-count-total]').forEach(el=>el.textContent=total);
+ const doneLogs=state.doneHistory.filter(h=>h.cycle===currentCycle());
+ const groups=new Map();for(const h of doneLogs){const lane=validLane(h.lane)?h.lane:'unknown';groups.set(lane,(groups.get(lane)||0)+1)}
+ const ordered=[...defs.map(d=>d.key).filter(k=>groups.has(k)),...(groups.has('unknown')?['unknown']:[])];
+ let from=0;const slices=[];
+ for(const key of ordered){const to=from+100*(groups.get(key)||0)/Math.max(1,total);slices.push(`${laneColor(key)} ${from.toFixed(2)}% ${to.toFixed(2)}%`);from=to}
+ slices.push(`#ad9a91 ${from.toFixed(2)}% 100%`);
+ $('summaryRing').style.background=`conic-gradient(${slices.join(', ')})`;
+ $('summaryRing').setAttribute('aria-label',`今日の達成率 ${pct}%。完了 ${completedToday}件 / ${total}件`);
+ $('summaryLegend').innerHTML=ordered.map(k=>`<span class="summary-chip"><i style="background:${laneColor(k)}"></i>${esc(k==='unknown'?'以前の完了':laneLabel(k))} ${groups.get(k)}</span>`).join('');
+ $('summaryBlocks').innerHTML=Array.from({length:10},(_,i)=>'<span class="'+(i<pct/10?'filled':'')+'"></span>').join('');
+}
+function updateSummaryUI(){
+ const style='ring';state.summaryStyle='ring';
+ document.querySelectorAll('[data-summary-panel]').forEach(el=>el.classList.toggle('hidden',el.dataset.summaryPanel!==style));
+ document.querySelectorAll('[data-summary-style]').forEach(el=>{const on=el.dataset.summaryStyle===style;el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on));});
+}
+function updateAddUI(){
+ const opened=!!state.addExpanded;
+ $('addMore').classList.toggle('hidden',!opened);
+ $('toggleAddMore').setAttribute('aria-expanded',String(opened));
+ $('toggleAddMore').textContent=opened?'▴':'▾';
+}
+function showLanes(){return defs.filter(d=>state.visibleLanes.includes(d.key))}
+function updateLaneMenu(){
+ const hidden=defs.filter(d=>!state.visibleLanes.includes(d.key));
+ const items=hidden.map(d=>{const n=state.tasks.filter(t=>!t.done&&t.lane===d.key).length;return `<button type="button" class="btn lane-show-option" data-add-lane="${d.key}"><i class="lane-swatch" style="background:${d.color}"></i> ${esc(d.label)}${n?' · '+n+'件':''}</button>`}).join('');
+ const palette=LANE_PALETTE.map(p=>`<option value="${p.value}">${p.name}</option>`).join('');
+ $('laneMenu').innerHTML=`<div class="lane-menu-title">列を表示</div>${items||'<span class="lane-menu-empty">すべて表示中</span>'}<div class="lane-menu-title">新しい列を作成</div><input id="customLaneName" type="text" maxlength="24" placeholder="列の名前" aria-label="新しい列の名前"/><div class="lane-menu-create"><select id="customLaneColor" aria-label="列の色">${palette}</select><button type="button" class="btn primary" data-create-lane="true">＋ 作成</button></div>`;
+ $('addLaneButton').disabled=false;
+ const input=$('newlane');const keep=input.value;
+ input.innerHTML=defs.map(d=>`<option value="${d.key}">${esc(d.label)}</option>`).join('');
+ input.value=validLane(keep)?keep:'today';
+}
+
 function firstActionSentence(value){
  const first=String(value||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).find(Boolean)||'';
  if(!first)return '';
@@ -586,13 +724,13 @@ function sortByScheduledTime(items){return items.map((t,i)=>({t,i,rank:taskSched
 function boardItem(t){if(!isProject(t))return cardHTML(t);const children=sortByScheduledTime(projectChildren(t.id).filter(x=>!x.done));return `<div class="project-stack" data-project="${esc(t.id)}">${cardHTML(t)}${t.collapsed?'':`<div class="project-children">${children.map(cardHTML).join('')||'<div class="project-drop-note">既存のカードをここへドラッグ</div>'}</div>`}</div>`;}
 function listItem(t,child=false){return `<div class="list-row ${child?'nested':''} ${isProject(t)?'project-row':''} ${state.selected===t.id?'active':''}">${isProject(t)?`<button class="fold-btn" data-toggle-project="${esc(t.id)}" aria-expanded="${!t.collapsed}">${t.collapsed?'▸':'▾'}</button>`:''}<button class="finish" data-done="${esc(t.id)}" aria-label="完了">✓</button><button class="list-title" data-select="${esc(t.id)}">${isProject(t)?'▣ ':''}${esc(t.title)}<div class="list-sub">${isProject(t)?`${projectChildren(t.id).filter(x=>x.done).length}/${projectChildren(t.id).length} 子タスク`: `${t.daily?'↻ 毎日 · ':''}${phaseText(t)}${t.planTime?' · '+esc(t.planTime):''}`}</div></button></div>${isProject(t)&&!t.collapsed?sortByScheduledTime(projectChildren(t.id).filter(x=>!x.done)).map(x=>listItem(x,true)).join(''):''}`;}
 function setDone(t,completed){if(!t||t.done===completed)return;if(completed&&isProject(t)&&projectChildren(t.id).some(x=>!x.done)){notice('プロジェクトは子タスクがすべて完了した後に完了できます');return}
- t.done=completed;t.phase='idle';const now=Date.now();if(completed){showRewardStamp();t.doneAt=now;state.todayDoneOpen=true;state.doneHistory.push({id:t.id,title:t.title,at:now,cycle:currentCycle()});state.doneHistory=state.doneHistory.slice(-2000)}else{t.doneAt=null;const index=state.doneHistory.findLastIndex(h=>h.id===t.id&&h.cycle===currentCycle());if(index>=0)state.doneHistory.splice(index,1)}
+ t.done=completed;t.phase='idle';const now=Date.now();if(completed){showRewardStamp();t.doneAt=now;state.doneHistory.push({id:t.id,title:t.title,at:now,cycle:currentCycle(),lane:t.lane});state.doneHistory=state.doneHistory.slice(-2000)}else{t.doneAt=null;const index=state.doneHistory.findLastIndex(h=>h.id===t.id&&h.cycle===currentCycle());if(index>=0)state.doneHistory.splice(index,1)}
  if(t.done&&state.selected===t.id)state.selected=null;render();}
 function attachToProject(task,projectId){const project=find(projectId);if(!task||isProject(task)||!isProject(project)||task.id===projectId)return false;task.parentId=project.id;task.lane=project.lane;if(task.daily)task.homeLane=project.lane;project.collapsed=false;return true;}
 function detachFromProject(task){if(task)task.parentId=null;}
 function moveToLane(task,lane){if(!task||!validLane(lane))return;task.lane=lane;if(task.daily)task.homeLane=lane;if(task.parentId&&find(task.parentId)?.lane!==lane)detachFromProject(task);if(isProject(task)){for(const ch of projectChildren(task.id)){ch.lane=lane;if(ch.daily)ch.homeLane=lane;}}}
 function autoSize(el){if(!el)return;el.style.height='auto';el.style.height=Math.min(Math.max(el.scrollHeight+2,52),500)+'px';}
-function calCard(t){return `<div class="cal-card ${t.lane==='care_today'?'cal-care':'cal-work'} ${state.selected===t.id?'active':''}" data-id="${esc(t.id)}"><button class="drag-handle" data-handle="${esc(t.id)}" aria-label="時間帯へ移動">⠿</button><button data-select="${esc(t.id)}">${esc(t.title)}${t.daily?' <span class="daily-mark">↻</span>':''}</button><input type="checkbox" class="cal-task-check" data-cal-complete="${esc(t.id)}" aria-label="${esc(t.title)}を完了" title="完了にする"/></div>`}
+function calCard(t){return `<div class="cal-card ${t.lane==='care_today'||t.lane==='care_want'?'cal-care':'cal-regular'} ${state.selected===t.id?'active':''}" data-id="${esc(t.id)}"><button class="drag-handle" data-handle="${esc(t.id)}" aria-label="時間帯へ移動">⠿</button><button data-select="${esc(t.id)}">${esc(t.title)}${t.daily?' <span class="daily-mark">↻</span>':''}</button><input type="checkbox" class="cal-task-check" data-cal-complete="${esc(t.id)}" aria-label="${esc(t.title)}を完了" title="完了にする"/></div>`}
 function isScheduledHere(t){return !isProject(t)&&!t.done&&!!t.planTime&&t.planDate===state.calDate}
 const CAL_EVENT_LABEL={meal:'食事',bath:'お風呂',rest:'休憩',other:'予定'};
 const calendarEventById=id=>state.calendarEvents.find(e=>e.id===id);
@@ -603,13 +741,15 @@ function clockAt(slot){let min=(180+slot*30)%(24*60);return pad(Math.floor(min/6
 function offsetFor(time){if(!time)return -1;const p=time.split(':').map(Number);const min=p[0]*60+p[1];return (min+1440-180)%1440}
 function currentSlotIndex(){const n=new Date(),minutes=n.getHours()*60+n.getMinutes();return Math.floor(((minutes+1440-180)%1440)/30)}
 function scrollCalendarDefault(mode='now'){const timeline=$('calTimeline');if(mode==='start'||state.calDate!==currentCycle()){timeline.scrollTop=0;return}const slots=timeline.querySelectorAll('.cal-slot');const target=slots[currentSlotIndex()];if(target){const top=target.getBoundingClientRect().top-timeline.getBoundingClientRect().top+timeline.scrollTop;timeline.scrollTop=Math.max(0,top-1)}}
-function renderCalendar(){const date=currentCycle();state.calDate=date;ensureDailyRoutines(date);const timeline=$('calTimeline'),beforeScroll=timeline.scrollTop;timeline.style.setProperty('--cal-slot-height',calSlotHeight+'px');updateZoomLabel();
+function renderCalendar(){state.calDate=currentCycle();const date=state.calDate;ensureDailyRoutines(date);const timeline=$('calTimeline'),beforeScroll=timeline.scrollTop;timeline.style.setProperty('--cal-slot-height',calSlotHeight+'px');updateZoomLabel();
+$('calDate').value=date;const center=dateFromKey(date),weekday=center.getDay(),start=shiftDay(date,-((weekday+6)%7));
+$('calWeek').innerHTML=Array.from({length:7},(_,i)=>{const k=shiftDay(start,i);const d=dateFromKey(k);const label=['日','月','火','水','木','金','土'][d.getDay()];return `<button type="button" class="cal-day ${k===date?'on':''} ${k===currentCycle()?'today':''}" data-cal-day="${k}"><span>${label}</span>${d.getDate()}</button>`}).join('');
 const pool=state.tasks.filter(t=>!t.done&&calendarEligible(t)&&!t.planTime);$('unscheduledCount').textContent=pool.length+'件';$('calPool').innerHTML=pool.length?pool.map(calCard).join(''):'<span class="cal-empty">今日の未配置タスクはありません。時間枠からここへ戻すこともできます。</span>';
 $('calTimeline').classList.toggle('compact',calSlotHeight<=34);
 $('calTimeline').innerHTML=Array.from({length:48},(_,i)=>{const clock=clockAt(i),isCurrent=date===currentCycle()&&i===currentSlotIndex(),scheduled=state.tasks.filter(t=>isScheduledHere(t)&&offsetFor(t.planTime)>=i*30&&offsetFor(t.planTime)<(i+1)*30);const events=state.calendarEvents.filter(e=>e.date===date&&offsetFor(e.time)>=i*30&&offsetFor(e.time)<(i+1)*30);const total=scheduled.length+events.length;return `<div class="cal-slot ${i%2===0?'onhour hour-bg':''} ${isCurrent?'is-current':''}" data-slot="${clock}"><div class="cal-slot-time">${clock}</div><div class="cal-slot-body" style="--cal-cols:${Math.max(1,Math.min(total,4))}">${scheduled.map(calCard).join('')}${events.map(calendarOnlyCard).join('')}</div></div>`}).join('')+'<div class="cal-tail" aria-hidden="true"></div>';if(calendarScrollMode){scrollCalendarDefault(calendarScrollMode);calendarScrollMode=null}else timeline.scrollTop=beforeScroll;}
-function render(){updateStats();$('board').innerHTML=defs.map(d=>{const arr=state.tasks.filter(t=>!t.done&&t.lane===d.key);const roots=sortByScheduledTime(arr.filter(childDisplay));return `<section class="lane" data-lane="${d.key}"><div class="lane-heading"><span class="lane-name">${d.label}</span><span class="count">${arr.length}件</span></div><div class="lane-body">${roots.length?roots.map(boardItem).join(''):'<div class="empty">ここへドロップ</div>'}</div></section>`}).join('');
-$('listview').innerHTML=defs.map(d=>{const arr=state.tasks.filter(t=>!t.done&&t.lane===d.key);const roots=sortByScheduledTime(arr.filter(childDisplay));return `<div class="list-section">${d.label} · ${arr.length}</div>${roots.map(t=>listItem(t)).join('')}`}).join('');
-$('boardScroll').classList.toggle('hidden',state.view!=='board');$('listview').classList.toggle('hidden',state.view!=='list');$('calendar').classList.toggle('hidden',state.view!=='calendar');
+function render(){updateStats();updateSummaryUI();updateAddUI();updateLaneMenu();const lanes=showLanes();$('board').style.setProperty('--visible-lanes',String(lanes.length));$('board').innerHTML=lanes.map(d=>{const arr=state.tasks.filter(t=>!t.done&&t.lane===d.key);const roots=sortByScheduledTime(arr.filter(childDisplay));return `<section class="lane" data-lane="${d.key}" style="--lane-color:${d.color};--lane-ink:${d.ink}"><div class="lane-heading"><span class="lane-name">${esc(d.label)}</span><span class="count">${arr.length}件</span>${state.visibleLanes.length>1?`<button type="button" class="lane-hide" data-hide-lane="${d.key}" aria-label="${esc(d.label)}列を隠す" title="列を隠す">×</button>`:''}</div><div class="lane-body">${roots.length?roots.map(boardItem).join(''):'<div class="empty">ここへドロップ</div>'}</div></section>`}).join('');
+$('listview').innerHTML=defs.map(d=>{const arr=state.tasks.filter(t=>!t.done&&t.lane===d.key);const roots=sortByScheduledTime(arr.filter(childDisplay));return `<div class="list-section" style="border-left:4px solid ${d.color}">${esc(d.label)} · ${arr.length}</div>${roots.map(t=>listItem(t)).join('')}`}).join('');
+$('boardDock').classList.toggle('hidden',state.view!=='board');$('listview').classList.toggle('hidden',state.view!=='list');$('calendar').classList.toggle('hidden',state.view!=='calendar');
 $('showboard').classList.toggle('on',state.view==='board');$('showlist').classList.toggle('on',state.view==='list');$('showcalendar').classList.toggle('on',state.view==='calendar');
 $('tip').textContent=state.view==='board'?'⠿ 移動 / プロジェクト上にドロップで収納':state.view==='calendar'?'⠿ で時間帯に配置':'タップして編集';
 if(state.view==='calendar')renderCalendar();
@@ -636,11 +776,27 @@ if(isProject(t)){
  $('parentProject').innerHTML='<option value="">所属なし（通常カード）</option>'+state.tasks.filter(x=>isProject(x)&&!x.done).map(x=>`<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('');$('parentProject').value=t.parentId||'';
  }
 for(const el of [$('editNext'),$('editMemo')])autoSize(el);
-document.querySelectorAll('[data-stage]').forEach(b=>{b.classList.toggle('on',b.dataset.stage===t.lane);b.disabled=t.done});$('phaseLabel').textContent=phaseText(t);$('phaseButtons').innerHTML=(t.done?'':t.phase==='idle'?'<button class="btn primary" data-phase="running">▶ 着手する</button>':t.phase==='running'?'<button class="btn" data-phase="paused">⏸ 中断地点を保存</button>':'<button class="btn primary" data-phase="running">▶ ここから再開</button>')+'<button class="btn" data-phase="idle">作業状態をリセット</button>';
+$('detailStageButtons').innerHTML=defs.map(d=>`<button type="button" data-stage="${d.key}" class="${t.lane===d.key?'on':''}" style="border-left:4px solid ${d.color}" ${t.done?'disabled':''}>${esc(d.label)}</button>`).join('');$('phaseLabel').textContent=phaseText(t);$('phaseButtons').innerHTML=(t.done?'':t.phase==='idle'?'<button class="btn primary" data-phase="running">▶ 着手する</button>':t.phase==='running'?'<button class="btn" data-phase="paused">⏸ 中断地点を保存</button>':'<button class="btn primary" data-phase="running">▶ ここから再開</button>')+'<button class="btn" data-phase="idle">作業状態をリセット</button>';
 $('complete').textContent=t.done?'↩ 未完了に戻す':'✓ 完了にする';
 }
 function setSelected(id){state.selected=id;render();$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}
-function add(title,lane='today',daily=false,kind='task'){const t=normal({id:genId(),title,lane,homeLane:lane,daily:kind==='project'?false:daily,kind,phase:'idle',done:false});state.tasks.push(t);state.selected=t.id;render()}
+function add(title,lane='today',daily=false,kind='task'){if(!state.visibleLanes.includes(lane))state.visibleLanes.push(lane);const t=normal({id:genId(),title,lane,homeLane:lane,daily:kind==='project'?false:daily,kind,phase:'idle',done:false});state.tasks.push(t);state.selected=t.id;render()}
+
+$('toggleAddMore').onclick=()=>{state.addExpanded=!state.addExpanded;if(!state.addExpanded){$('newlane').value='today';$('newDaily').checked=false;}updateAddUI();save()};
+$('addLaneButton').onclick=()=>{const menu=$('laneMenu'),opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);$('addLaneButton').setAttribute('aria-expanded',String(opening));};
+$('laneMenu').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.addLane){const lane=b.dataset.addLane;if(!validLane(lane))return;if(!state.visibleLanes.includes(lane))state.visibleLanes.push(lane);}
+ else if(b.dataset.createLane){const name=($('customLaneName').value||'').trim();const color=$('customLaneColor').value;
+  if(!name){$('customLaneName').focus();return}if(defs.length>=BASE_LANE_COUNT+15){notice('追加できる列は15件までです');return}
+  const key='custom-'+genId().replace(/[^a-z0-9-]/gi,'-').toLowerCase();const item={key,label:name.slice(0,24),color:LANE_PALETTE.some(p=>p.value===color)?color:'#4d8cba'};
+  state.customLanes.push(item);syncCustomDefs(state.customLanes);state.visibleLanes.push(key);
+ }else return;
+ $('laneMenu').classList.add('hidden');$('addLaneButton').setAttribute('aria-expanded','false');render();
+});
+$('board').addEventListener('click',e=>{const b=e.target.closest('[data-hide-lane]');if(!b)return;e.stopPropagation();if(state.visibleLanes.length<=1)return;state.visibleLanes=state.visibleLanes.filter(k=>k!==b.dataset.hideLane);render()});
+document.querySelectorAll('[data-summary-style]').forEach(b=>b.addEventListener('click',()=>{state.summaryStyle=b.dataset.summaryStyle;updateSummaryUI();save()}));
+
 $('addform').addEventListener('submit',e=>{e.preventDefault();const v=$('newtitle').value.trim();if(!v)return;add(v,$('newlane').value,$('newDaily').checked);$('newtitle').value='';$('newtitle').focus()});
 $('newProjectBtn').onclick=()=>{const v=$('newtitle').value.trim();if(!v){$('newtitle').focus();$('newtitle').placeholder='プロジェクト名を入力して作成';return}add(v,$('newlane').value,false,'project');$('newtitle').value='';$('newDaily').checked=false};
 function setView(view){const entering=view==='calendar'&&state.view!=='calendar';state.view=view;if(entering){state.calDate=currentCycle();calendarScrollMode='now';}render()}
@@ -666,21 +822,22 @@ $('calZoomIn').onclick=()=>changeCalendarZoom(calSlotHeight+12);
 $('calZoomOut').onclick=()=>changeCalendarZoom(calSlotHeight-12);
 
 $('showboard').onclick=()=>setView('board');$('showlist').onclick=()=>setView('list');$('showcalendar').onclick=()=>setView('calendar');
-
+$('calPrev').onclick=()=>{state.calDate=shiftDay(state.calDate,-1);calendarScrollMode='start';render()};$('calNext').onclick=()=>{state.calDate=shiftDay(state.calDate,1);calendarScrollMode='start';render()};$('calToday').onclick=()=>{state.calDate=currentCycle();calendarScrollMode='now';render()};$('calNow').onclick=()=>{state.calDate=currentCycle();calendarScrollMode='now';render()};$('calDate').onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){state.calDate=e.target.value;calendarScrollMode='start';render()}};
 $('closeDetail').onclick=()=>{state.selected=null;render()};
 $('editTitle').addEventListener('input',e=>{const t=find(state.selected);if(t){t.title=e.target.value;save()}});$('editTitle').addEventListener('change',render);
 $('editNext').addEventListener('input',e=>{const t=find(state.selected);if(t){t.next=e.target.value;autoSize(e.target);save()}});$('editNext').addEventListener('change',()=>render());
 $('editMemo').addEventListener('input',e=>{const t=find(state.selected);if(t){t.memo=e.target.value;autoSize(e.target);save()}});
 $('projectAddChild').onclick=()=>{const p=find(state.selected),child=find($('projectPick').value);if(p&&child&&attachToProject(child,p.id))render()};
 $('parentProject').onchange=e=>{const task=find(state.selected);if(!task||isProject(task))return;if(e.target.value){attachToProject(task,e.target.value)}else detachFromProject(task);render()};
-$('editDaily').onchange=e=>{const t=find(state.selected);if(!t)return;t.daily=e.target.checked;if(t.daily)t.homeLane=t.lane;if(t.planTime)t.planDate=currentCycle();render()};
+$('editDaily').onchange=e=>{const t=find(state.selected);if(!t)return;t.daily=e.target.checked;if(t.daily)t.homeLane=t.lane;if(t.planTime&&!t.planDate)t.planDate=state.calDate;render()};
 $('editPlanDate').onchange=e=>{const t=find(state.selected);if(t&&!isProject(t)){t.planDate=e.target.value||null;render()}};
-$('editPlanTime').onchange=e=>{const t=find(state.selected);if(t){t.planTime=e.target.value||null;t.planDate=t.planTime?currentCycle():null;render()}};
+$('editPlanTime').onchange=e=>{const t=find(state.selected);if(t){t.planTime=e.target.value||null;if(t.planTime&&!t.planDate)t.planDate=state.calDate;render()}};
 $('clearPlan').onclick=()=>{const t=find(state.selected);if(t){t.planTime=null;t.planDate=null;render()}};
-document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target)return;const {select,done,restore,stage,phase,toggleProject,unlink,deleteEvent}=target.dataset;
+document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target)return;const {select,done,restore,stage,phase,calDay,toggleProject,unlink,deleteEvent}=target.dataset;
 if(deleteEvent){state.calendarEvents=state.calendarEvents.filter(x=>x.id!==deleteEvent);render();return}
 if(toggleProject){const p=find(toggleProject);if(p){p.collapsed=!p.collapsed;render()}return}
 if(unlink){const child=find(unlink);if(child){detachFromProject(child);render()}return}
+if(calDay){state.calDate=calDay;calendarScrollMode=calDay===currentCycle()?'now':'start';render();return}
 if(select){setSelected(select);return}if(done){setDone(find(done),true);return}
 if(restore){setDone(find(restore),false);return}
 if(stage&&state.selected){const t=find(state.selected);if(t&&!t.done&&validLane(stage)){moveToLane(t,stage);render()}return}

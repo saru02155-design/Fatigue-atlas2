@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#292235"/><title>油屋の帳場 — 今日のやること手帖 v2.0</title>
+<html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#292235"/><meta name="navigator-version" content="2.0.1"/><title>油屋の帳場 — 今日のやること手帖 v2.1（Navigator v2.0.1）</title>
 <style>
 :root{color-scheme:light dark;--bg:#f8fafc;--surface:#fff;--sub:#f1f5f9;--ink:#1d2939;--muted:#68778b;--line:#dfe5ed;--accent:#267c70;--tint:#e7f5f0;--shadow:0 8px 24px rgba(30,41,59,.06)}
 @media(prefers-color-scheme:dark){:root{--bg:#151a20;--surface:#20262f;--sub:#2a323d;--ink:#edf1f6;--muted:#a3b0c0;--line:#3b4653;--accent:#6cc5ad;--tint:#24483f;--shadow:none}}
@@ -545,6 +545,13 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 
 /* v1.1: mobile-first utility layout */
 #careDialog{width:min(760px,100%);background:#f7f8f6;max-height:100dvh;max-width:100%;border-radius:14px;overscroll-behavior:contain}#careDialog header{padding:10px 16px;min-height:58px;background:#f7f8f6}#careDialog h2{font-size:20px;line-height:1.2}#careDialog .cn-brand{font-size:11px;color:#52645a}#careDialog .cn-body{padding:10px 16px 20px;min-height:calc(100dvh - 150px)}#careDialog .cn-tabs{position:sticky;bottom:0;z-index:5;margin:0;padding:6px 8px max(6px,env(safe-area-inset-bottom));background:#f7f8f6;border-top:1px solid #ced9d0;gap:2px}#careDialog .cn-tabs button{min-width:0;border:0;border-radius:5px;font-size:13px;padding:8px 2px;min-height:46px}#careDialog button{min-height:44px}#careDialog button:focus-visible,#careDialog summary:focus-visible,#careDialog input:focus-visible,#careDialog select:focus-visible{outline:2px solid #365e55;outline-offset:2px}#careDialog .cn-date{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650}#careDialog .cn-date button{border:0;background:transparent}#careDialog .cn-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 0;gap:8px;border-bottom:1px solid #ced9d0}#careDialog .cn-summary>div{min-width:0}#careDialog .cn-summary span{font-size:12px;color:#495c50}#careDialog .cn-count{font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}#careDialog .cn-section{padding:12px 0;border-bottom:1px solid #ced9d0}#careDialog .cn-state-summary{font-size:16px;font-weight:700;overflow-wrap:anywhere;margin:4px 0 10px}#careDialog .cn-fold{border-top:1px solid #d9e0da}#careDialog details summary{min-height:42px;padding:11px 0;font-size:14px}#careDialog #cnQuickStates{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#careDialog .cn-state{min-height:44px;max-width:100%;text-align:left;font-size:13px}#careDialog .cn-warning{font-size:13px;line-height:1.4;margin:10px 0}#careDialog label{font-size:13px}#careDialog input:not([type=checkbox]),#careDialog select,#careDialog textarea{font-size:16px;min-height:44px}#careDialog .cn-grid>*{min-width:0}#careDialog .cn-muted,#careDialog .cn-status{font-size:12px;color:#4c5e52}#careDialog .cn-actions{padding-bottom:8px}#careDialog .cn-actions .cn-wide{margin:5px 0}#careDialog .cn-card{padding:12px 0;border:0;border-top:1px solid #d4dfd5;background:transparent;border-radius:0;margin:8px 0}#careDialog .cn-lib summary strong,#careDialog .cn-lib summary small,#careDialog .cn-lib summary .cn-kicker{display:block}#careDialog .cn-lib summary small{font-size:12px;color:#4c5e52}#careDialog .cn-lib summary strong{font-size:16px}#careDialog .cn-rank p{font-size:13px}#careDialog .cn-planrow{margin:5px 0}#careDialog .cn-block{min-height:44px}#careDialog #cnPageSettings h3{margin-top:18px}#careDialog #cnPageSettings input[type=file]{font-size:13px}#careDialog #cnPageInfo>label{margin-bottom:8px}#careDialog #cnResult{scroll-margin-top:80px}#careDialog .cn-defer{font-size:12px;padding:5px 8px;min-height:38px;margin-top:6px;background:transparent}#careDialog .cn-item{min-height:44px}#careDialog .cn-tag{white-space:normal;max-width:38%;overflow-wrap:anywhere}#careDialog #cnHistoryStatus{overflow-wrap:anywhere} @media(max-width:600px){#careDialog{width:100%;height:100dvh;margin:0;border-radius:0}#careDialog .cn-body{padding:8px 14px 20px}#careDialog header{padding:9px 14px}#careDialog header button{padding:7px 9px}#careDialog .cn-tabs button{font-size:12px}}@media(max-width:350px){#careDialog .cn-body{padding:8px 10px 16px}#careDialog header{padding:8px 10px}#careDialog h2{font-size:18px}#careDialog .cn-brand{font-size:10px}#careDialog .cn-grid{gap:6px}}@media(prefers-reduced-motion:reduce){#careDialog *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* v2.1 planning-only additions */
+.cal-card.cal-cognitive{border-left:4px solid #4d8cba;background:#eef4fa;color:#243b51}
+.pcn-paired{font-size:.73em;color:#315d81;font-weight:700}
+#careDialog .cn-parallel{display:block;margin:6px 0 1px;padding:6px 8px;border-left:3px solid #4d8cba;background:#e8f0f7;color:#263e53;border-radius:3px}
+#careDialog .cn-parallel small{color:inherit}
+#careDialog .cn-parallel-toggle{padding:3px 8px 8px 28px;font-size:12px;display:flex;align-items:center;gap:6px}
 </style><style>
 #cxLaunch{background:#315b4b;color:white;border:1px solid #315b4b;font-weight:700;padding:10px 14px;min-height:44px;border-radius:8px}#careLaunch{font-size:13px}
 #cxDialog{box-sizing:border-box;color:#22312b;background:#fafbf8;border:1px solid #c9d4cc;border-radius:15px;width:min(680px,calc(100% - 16px));max-height:calc(100dvh - 16px);padding:0;overflow:hidden;box-shadow:0 18px 65px #0003;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;font-size:14px;line-height:1.5}#cxDialog[open]{display:flex;flex-direction:column}#cxDialog::backdrop{background:#18251f7d}#cxDialog *{box-sizing:border-box}#cxDialog [hidden]{display:none!important}#cxDialog h2,#cxDialog h3,#cxDialog h4,#cxDialog p{margin:0}#cxDialog h2{font-size:19px;line-height:1.25;flex:1}#cxDialog h3{font-size:15px;font-weight:700}#cxDialog h3 small{font-size:12px;font-weight:500;color:#58665e;margin-left:6px}#cxDialog h4{font-size:13px;margin-top:10px}#cxDialog button,#cxDialog input,#cxDialog select,#cxDialog textarea{font:inherit;color:inherit}#cxDialog button{min-height:44px;border:1px solid #c2cec5;border-radius:8px;background:white;padding:7px 10px;cursor:pointer;line-height:1.3}#cxDialog button:disabled{opacity:.6;cursor:not-allowed}#cxDialog button:focus-visible,#cxDialog summary:focus-visible,#cxDialog input:focus-visible,#cxDialog select:focus-visible,#cxDialog textarea:focus-visible,#cxDialog a:focus-visible{outline:3px solid #176f9b;outline-offset:2px}#cxDialog .cx-header{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#fff;border-bottom:1px solid #d7ded8;flex:0 0 auto}#cxDialog .cx-header button{font-size:12px;padding:6px 8px}#cxScroll{overflow-y:auto;overscroll-behavior:contain;padding:11px 13px 18px;min-height:0;flex:1}#cxDialog .cx-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#44594b;margin-bottom:10px}#cxDialog .cx-section{margin:0 0 12px;padding:0 0 11px;border-bottom:1px solid #dce4dd}#cxDialog .cx-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#cxDialog .cx-quiet{border:0;background:transparent;color:#4d6255;font-size:12px;padding:3px 6px;min-height:34px}#cxDialog .cx-chips{display:flex;flex-wrap:wrap;gap:5px}#cxDialog .cx-chip{font-size:13px;text-align:left;min-height:40px;padding:7px 9px}#cxDialog .cx-chip[aria-pressed="true"]{background:#315b4b;color:#fff;border-color:#315b4b}#cxDialog .cx-chip small{font-size:11px;color:inherit}#cxDialog .cx-extra{margin:5px 0 6px;border-top:1px solid #dce4dd;padding:3px 0}#cxDialog .cx-extra>summary{cursor:pointer;min-height:36px;padding:8px 2px;font-weight:600;font-size:13px;color:#344e40}#cxDialog .cx-extra[open]{padding-bottom:9px}#cxDialog .cx-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px}#cxDialog .cx-fields label:last-child:nth-child(odd){grid-column:1/-1}#cxDialog label{display:block;font-size:12px;font-weight:600;color:#384c40}#cxDialog select,#cxDialog input:not([type=checkbox]),#cxDialog textarea{width:100%;max-width:100%;min-width:0;border:1px solid #b9c9bd;background:white;border-radius:7px;padding:8px;min-height:42px;margin-top:3px;color:#22312b;font-weight:400}#cxDialog input[type=file]{padding:7px;font-size:12px}#cxDialog .cx-checks{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:9px}#cxDialog .cx-check{display:flex;gap:6px;align-items:center;min-height:38px;font-size:13px}#cxDialog input[type=checkbox]{width:18px;height:18px;accent-color:#315b4b}#cxDialog .cx-actions{display:flex;gap:7px;margin:8px 0;align-items:stretch}#cxDialog .cx-primary{flex:1;color:#fff;background:#315b4b;border-color:#315b4b;font-weight:700;min-height:47px}#cxDialog .cx-note{font-size:12px;color:#435c4c;background:#edf3ee;padding:8px 9px;border-left:3px solid #5b8067;margin:8px 0}#cxDialog .cx-alert{background:#fff2e9;border-left:4px solid #9e4934;padding:12px;color:#713b2a}#cxDialog .cx-muted{font-size:12px;color:#536259;margin:6px 0}#cxDialog .cx-wrap{overflow-wrap:anywhere;font-size:13px}#cxDialog .cx-query{color:#344e40;font-size:13px;margin:5px 0 10px}#cxDialog .cx-result{border-bottom:1px solid #d9e2da}#cxDialog .cx-result>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:51px;padding:8px 2px}#cxDialog .cx-result>summary::-webkit-details-marker{display:none}#cxDialog .cx-result b{font-weight:650;overflow-wrap:anywhere;display:block;font-size:14px}#cxDialog .cx-result small{display:block;color:#52675a;font-size:12px;line-height:1.4;margin-top:2px}#cxDialog .cx-chev{font-size:20px;color:#5b7061}#cxDialog .cx-result[open] .cx-chev{transform:rotate(90deg)}#cxDialog .cx-detail{padding:3px 8px 10px;overflow-wrap:anywhere;font-size:13px}#cxDialog .cx-detail p{margin:5px 0}#cxDialog a{color:#235e80;text-decoration:underline}#cxDialog .cx-section h3{padding-bottom:4px}#cxDialog #cxLibraryCount{font-size:12px;color:#52675a;margin-top:10px}#cxDialog #cxStorageStatus{font-size:12px;color:#425b4a}#cxDialog #cxDataStatus{font-size:12px;margin-bottom:6px}#cxDialog #cxMemoStatus{font-size:12px;margin:4px 0}#cxDialog #cxDate{font-size:13px}@media(max-width:360px){#cxScroll{padding:9px 10px 14px}#cxDialog .cx-chip{font-size:12px;padding:6px 7px;min-height:39px}#cxDialog h2{font-size:17px}#cxDialog .cx-fields{gap:6px}}@media(prefers-reduced-motion:reduce){#cxDialog *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -597,7 +604,7 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 <button id="careLaunch" type="button">従来のケア計画</button>
 <dialog id="careDialog" aria-labelledby="cnTitle"><header><div><div class="cn-brand">油屋のやること手帖 / v1.6</div><h2 id="cnTitle">Care Navigator</h2></div><div class="cn-row"><button id="cnTabSettings" type="button" aria-label="設定">設定</button><button id="cnClose" type="button">閉じる ×</button></div></header><div class="cn-body">
 <section id="cnPageHome" role="tabpanel" aria-labelledby="cnTabHome"><div class="cn-date"><span id="cnHomeDate"></span><button id="cnRefresh" type="button">再取得</button></div><div class="cn-summary"><div><div class="cn-count" id="cnPendingCount">—</div><span>残タスク</span></div><div><div class="cn-count" id="cnCareCount">—</div><span>実施済みケア</span></div><div><div class="cn-count" id="cnHomeScore">—</div><span>朝体調 / 10</span></div></div><p id="cnSync" class="cn-status"></p><div class="cn-section"><h3>今の状態</h3><div id="cnHomeStates" class="cn-state-summary"></div><div class="cn-grid"><label>現在の余力<select id="cnMode"><option value="unknown">未確認</option><option value="normal">通常（本人判断）</option><option value="mid">中程度・やや不調</option><option value="bad">強い不調・回復優先</option></select></label><label>PEMの自己認識<select id="cnPem"><option value="unknown">未確認</option><option value="no">なし（本人確認）</option><option value="yes">あり</option></select></label></div><p id="cnSafetySummary" class="cn-warning" role="status"></p><details class="cn-fold" ><summary>State・体調を変更</summary><div id="cnQuickStates"></div><div class="cn-grid"><label>State（現行コード）<input id="cnState" placeholder="例：B1 D1 F2"/></label><label>朝の体調（任意）<input id="cnScore" max="10" min="0" placeholder="0〜10" step="0.5" type="number"/></label><label>睡眠時間（任意）<input id="cnSleep" max="24" min="0" step="0.25" type="number"/></label><label>安静時心拍（任意）<input id="cnRhr" max="180" min="30" type="number"/></label></div></details><details class="cn-fold" ><summary>通院・安全条件の詳細</summary><div class="cn-grid"><label>病院SGB（当日）<select id="cnSgb"><option value="unknown">未確認</option><option value="no">なし・中止確認済</option><option value="yes">実施済／予定</option></select></label><label>TMS（当日）<select id="cnTms"><option value="unknown">未確認</option><option value="no">なし・中止確認済</option><option value="yes">実施済／予定</option></select></label><label>昼食・外食後帰宅<select id="cnLunch"><option value="unknown">未確認</option><option value="before">まだ</option><option value="after">終了・帰宅済</option><option value="away">外食・帰宅時刻を指定</option></select></label><label>起床時刻（任意）<input id="cnWake" type="time"/></label></div><label class="cn-chip"><input id="cnHeat" type="checkbox"/> 温熱済み</label><label class="cn-chip"><input id="cnLate" type="checkbox"/> 回復動線開始済み</label><label class="cn-item"><input id="cnStop" type="checkbox"/><span>急変・医師の中止指示・安全上の懸念あり</span></label></details><details><summary>State Matcher用メモ（貼り付け・確認）</summary><textarea id="cnMemo" placeholder="今日の時系列メモを貼り付け。原文は送信されません。"></textarea><button id="cnExtract" type="button">メモの照合候補を抽出</button><div class="cn-muted">一致したケア名を候補として表示。予定・否定・中止も検出し得るため、実施済みを本人が確認してください。</div><div id="cnMemoHits"></div><p class="cn-muted" id="cnMemoState"></p><button hidden="" id="cnUseMemoState" type="button">抽出したStateを反映</button><p class="cn-muted"><a href="https://docs.google.com/document/d/14IVlMAlwF9VIlSL_TYCYWvmi7SGocCsDdke2eSG24XY/edit" rel="noopener noreferrer" target="_blank">元のState Matcherメモを開く</a></p></details></div><div class="cn-section cn-actions"><h3>これから</h3><label>計画時間<select id="cnDuration"><option value="60">1時間</option><option value="90">1.5時間</option><option selected="" value="120">2時間</option><option value="180">3時間</option><option value="240">4時間</option><option value="360">6時間</option><option value="until">終了時刻まで</option></select></label><button class="cn-primary cn-wide" id="cnGenerate" type="button">スケジュールを組む</button><button type="button" id="cnHomeRank" class="cn-wide">次のケア候補を見る</button></div><details class="cn-fold" ><summary>実施済み・完了履歴</summary><div id="cnCompleted"></div></details><p class="cn-muted">予定は達成目標ではありません。状態未確認・悪化時は追加負荷を控えます。</p></section>
-<section id="cnPagePlan" hidden role="tabpanel" aria-labelledby="cnTabPlan"><div class="cn-section"><h3>残りの時間割</h3><button type="button" id="cnPlanGenerate" class="cn-primary cn-wide">現在の条件で予定を生成</button><details class="cn-fold" ><summary>タスク・計画の詳細設定</summary><h3>残タスク</h3><div class="cn-list" id="cnTasks"></div><div class="cn-grid"><label>開始時刻<input id="cnStart" type="time"/></label><label>終了時刻（任意）<input id="cnEnd" type="time" value="02:30"/></label><label>家事枠の上限<select id="cnBudget"><option value="0">0枠</option><option selected="" value="1">1枠</option><option value="2">2枠</option><option value="3">3枠</option><option value="4">4枠</option></select></label><label>ケア・休息枠<select id="cnSlot"><option value="15">15分</option><option selected="" value="30">30分</option></select></label></div>
+<section id="cnPagePlan" hidden role="tabpanel" aria-labelledby="cnTabPlan"><div class="cn-section"><h3>残りの時間割</h3><button type="button" id="cnPlanGenerate" class="cn-primary cn-wide">現在の条件で予定を生成</button><details class="cn-fold" ><summary>タスク・計画の詳細設定</summary><h3>残タスク</h3><p class="cn-muted">家事は別カードを2枠まで優先。認知タスク列は併用可能なケアに重ねるため、単独枠を作りません。</p><button type="button" id="cnToCareSelection">併用するボディケアを選ぶ</button><div class="cn-list" id="cnTasks"></div><div class="cn-grid"><label>開始時刻（次の15分刻み）<input id="cnStart" type="time" step="900"/></label><label>終了時刻（任意）<input id="cnEnd" type="time" value="02:30"/></label><label>家事枠の上限（標準2枠・生活維持は別）<select id="cnBudget"><option value="0">0枠</option><option value="1">1枠</option><option selected="" value="2">2枠</option><option value="3">3枠</option><option value="4">4枠</option></select></label><label>ケア・休息枠<select id="cnSlot"><option value="15">15分</option><option selected="" value="30">30分</option></select></label></div>
 <details class="cn-fold"><summary>生活日・回復・外出の詳細</summary>
 <div class="cn-grid">
 <label>生活日（深夜の見直し用）<input id="cnDateForPlan" type="date"></label>
@@ -608,7 +615,7 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 <label>直近48時間の高負荷<select id="cnRecentLoad"><option value="">未確認</option><option value="high">あり</option><option value="no">なし（本人確認）</option></select></label>
 <label>任意の待機上限（分）<input type="number" id="cnWaitLimit" value="30" min="0" max="180"></label>
 </div></details><div class="cn-muted" id="cnFixedList"></div><p class="cn-muted">固定予約は維持。ケア計画が設定した時刻は再計画の対象です。</p></details><p class="cn-muted" id="cnPlanEmpty">今日の画面から計画時間を選んで生成できます。</p></div><section class="cn-card" hidden="" id="cnResult"><h3>スケジュール案</h3><label>案の負荷 <select id="cnPlanMode"><option value="auto">体調に合わせる</option><option value="minimal">最小限</option><option value="standard">標準</option><option value="extra">余力あり</option></select></label><div class="cn-muted" id="cnPlanMeta" aria-live="polite"></div><div id="cnPlan"></div><div class="cn-muted" id="cnDeferred"></div><div class="cn-row"><button id="cnCopy" type="button">予定をコピー</button><button id="cnExport" type="button">予定JSON保存</button><button id="cnWorse" type="button">悪化した → 縮小</button><button id="cnReplan" type="button">今から組み直す</button><button id="cnPlanRestore" type="button" hidden>前の案を見る</button></div><button class="cn-primary cn-wide" id="cnApply" type="button">手帖へ反映・再計画を確定</button><button hidden="" id="cnUndo" type="button">直前の反映を取り消す</button><p class="cn-muted" id="cnApplyStatus">反映対象は選んだ既存タスクのみ。完了・列・定期設定は変更しません。ケア枠・休息は本画面に保持。既存カレンダーは30分表示です。</p></section></section>
-<section id="cnPageCare" hidden role="tabpanel" aria-labelledby="cnTabCare"><h3>次の30分の参考候補</h3><p class="cn-muted">手帖・類似日の観察を比較。未確認の刺激・新規条件を自動実施しません。</p><button class="cn-primary cn-wide" id="cnRank" type="button">ケア候補を更新</button><div class="cn-muted" id="cnFixedCare"></div><div id="cnRankResult"></div><details class="cn-fold" ><summary>予定に使う手帖のケアを選択（検索とは別）</summary><div class="cn-list" id="cnCares"></div><label class="cn-item"><input id="cnApproved" type="checkbox"/><span>選択した既存ケアのうち、医療者と確認済みのものだけ仮の確認枠として配置（刺激設定・実施指示ではない）</span></label><p class="cn-muted">医療者確認済みの既存ケアのみ確認枠として扱います。</p></details></section>
+<section id="cnPageCare" hidden role="tabpanel" aria-labelledby="cnTabCare"><h3>次の30分の参考候補</h3><p class="cn-muted">手帖・類似日の観察を比較。未確認の刺激・新規条件を自動実施しません。</p><button class="cn-primary cn-wide" id="cnRank" type="button">ケア候補を更新</button><div class="cn-muted" id="cnFixedCare"></div><div id="cnRankResult"></div><details class="cn-fold" ><summary>予定に使う手帖のケアを選択（検索とは別）</summary><div class="cn-list" id="cnCares"></div><label class="cn-item"><input id="cnApproved" type="checkbox"/><span>選択した既存ケアのうち、医療者と確認済みのものだけ仮の確認枠として配置（刺激設定・実施指示ではない）</span></label><p class="cn-muted">医療者確認済みの既存ケアのみ確認枠として扱います。認知タスクは選択した通常ケア（休息・集中・刺激等を除く）に併用します。重要なケアを認知作業から守りたい時は、そのケアの併用を外してください。医療ケアは併用も確認済みの場合だけ確認枠に表示し、手帖には自動反映しません。</p></details></section>
 <section id="cnPageInfo" hidden role="tabpanel" aria-labelledby="cnTabInfo"><h3>治療探索</h3><label class="cn-searchlabel">治療名・分類・State<input id="cnSearch" placeholder="治療名・分類・Stateで検索"/></label><label>カテゴリ<select id="cnCategory"><option value="">すべて</option></select></label><p class="cn-muted" id="cnLibCount"></p><div id="cnLibrary"></div></section>
 <section id="cnPageMatch" hidden role="tabpanel" aria-labelledby="cnTabMatch"><h3>類似Stateの分析</h3><p id="cnMatchStatus" class="cn-muted"></p><button class="cn-primary cn-wide" id="cnRunMatch" type="button">類似日を照合</button><div id="cnMatches"></div><div id="cnEvidence"></div><p class="cn-muted">観察と因果を分離。未評価は0として扱いません。</p><button id="cnToSettings" type="button">履歴の取込・設定</button></section>
 <section id="cnPageSettings" hidden role="tabpanel" aria-labelledby="cnTabSettings"><h3>履歴データ</h3><p class="cn-status" id="cnHistoryStatus">履歴未接続。架空の類似日・効果点は表示しません。</p><label>履歴JSON<input accept=".json,application/json" id="cnHistoryFile" type="file"/></label><div class="cn-grid"><label>日次CSV（新旧いずれも可）<input accept=".csv,text/csv" id="cnDailyCsv" multiple="" type="file"/></label><label>介入CSV（新旧いずれも可）<input accept=".csv,text/csv" id="cnInterCsv" multiple="" type="file"/></label></div><div class="cn-row"><button id="cnCsvLoad" type="button">CSVを読み込む</button><button id="cnExample" type="button">入力形式の見本を保存</button></div><label class="cn-item"><input id="cnPersist" type="checkbox"/><span>履歴・当日のメモをこの端末に保存する（任意）</span></label><button id="cnForget" type="button">保存したケア情報を消去</button><h3>追加列の役割</h3><div id="cnMappings"></div><h3>連携状況</h3><p>手帖と同一HTML内で連携。Notion・Airtable・Google Docのライブ同期は未接続。履歴とメモは端末内のみ。</p><details class="cn-fold" ><summary>Notion正本・参照先</summary><div id="cnSources"></div></details></section></div><nav class="cn-tabs" role="tablist" aria-label="ケア画面"><button type="button" role="tab" aria-controls="cnPageHome" aria-selected="true" id="cnTabHome">今日</button><button type="button" role="tab" aria-controls="cnPagePlan" aria-selected="false" id="cnTabPlan">予定</button><button type="button" role="tab" aria-controls="cnPageCare" aria-selected="false" id="cnTabCare">予定用ケア</button><button type="button" role="tab" aria-controls="cnPageInfo" aria-selected="false" id="cnTabInfo">探索</button><button type="button" role="tab" aria-controls="cnPageMatch" aria-selected="false" id="cnTabMatch">分析</button></nav></dialog>
@@ -671,6 +678,7 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 const KEY='dailyBoardManualV06',OLD_KEYS=['dailyBoardManualV05','dailyBoardManualV04','dailyBoardManualV03','dailyBoardManualV02'];
 const defs=[
  {key:'today',label:'今日やる',color:'#b6544f',ink:'#fff8ed'},
+ {key:'cognitive',label:'認知タスク',color:'#4d8cba',ink:'#ffffff'},
  {key:'next',label:'余裕があれば',color:'#e4bb58',ink:'#4a3920'},
  {key:'later',label:'保留',color:'#85848e',ink:'#ffffff'},
  {key:'care_today',label:'今日やるボディケア',color:'#5b9a70',ink:'#ffffff'},
@@ -695,7 +703,7 @@ function syncCustomDefs(lanes){
 }
 
 const samples=['Fatigue Atlasの追加候補を確認','Notion監査の未解決項目を整理','明日のタスクを1件選ぶ'];
-let state={tasks:[],calendarEvents:[],defaultDates:[],selected:null,view:'board',doneOpen:false,todayDoneOpen:false,doneHistory:[],lastCycle:null,calDate:null,visibleLanes:['today','next','later'],customLanes:[],summaryStyle:'ring',addExpanded:false},drag=null;
+let state={tasks:[],calendarEvents:[],defaultDates:[],selected:null,view:'board',doneOpen:false,todayDoneOpen:false,doneHistory:[],lastCycle:null,calDate:null,visibleLanes:['today','cognitive','next','later'],laneSchema:1,customLanes:[],summaryStyle:'ring',addExpanded:false},drag=null;
 let ready=false,localOK=false,dbOK=false,saveTime=0,db=null,dbTimer=null,calendarScrollMode=null;
 let calSlotHeight=52;const CAL_SLOT_MIN=24,CAL_SLOT_MAX=148;let calendarPinch=null;
 const $=id=>document.getElementById(id);
@@ -708,7 +716,7 @@ const isProject=t=>t&&t.kind==='project';
 const projectChildren=id=>state.tasks.filter(t=>t.parentId===id);
 const childDisplay=t=>!t.parentId||!(find(t.parentId)&&isProject(find(t.parentId)));
 
-const calendarEligible=t=>!isProject(t)&&(t.lane==='today'||t.lane==='care_today');
+const calendarEligible=t=>!isProject(t)&&['today','care_today','cognitive'].includes(t.lane);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dateFromKey=k=>{const [y,m,d]=String(k).split('-').map(Number);return new Date(y,m-1,d,12,0,0)};
@@ -773,6 +781,7 @@ const normal=t=>({
  deadline:storedClock(t.deadline), importance:storedInt(t.importance,1,3),
  scheduleOrigin:t.scheduleOrigin === null ? null : (t.scheduleOrigin && storedDay(t.scheduleOrigin.day) && storedClock(t.scheduleOrigin.time) ? {
    day:t.scheduleOrigin.day,time:t.scheduleOrigin.time,originalDate:storedDay(t.scheduleOrigin.originalDate),originalTime:storedClock(t.scheduleOrigin.originalTime),
+   ...(typeof t.scheduleOrigin.parallelWith==='string'&&t.scheduleOrigin.parallelWith?{parallelWith:t.scheduleOrigin.parallelWith}:{}),
  } : undefined),
  collapsed:!!t.collapsed,doneAt:Number.isFinite(Number(t.doneAt))&&t.doneAt?Number(t.doneAt):null
 });
@@ -784,7 +793,7 @@ function normalizeState(s){
  const history=Array.isArray(s.doneHistory)?s.doneHistory.filter(h=>h&&typeof h.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.cycle||'')&&Number.isFinite(h.at)).slice(-2000).map(h=>({id:String(h.id||''),title:String(h.title).slice(0,250),cycle:h.cycle,at:h.at,lane:validLane(h.lane)?h.lane:(tasks.find(t=>t.id===h.id)?.lane||'unknown')})):[];
  const calendarEvents=(Array.isArray(s.calendarEvents)?s.calendarEvents:[]).slice(-180)
    .filter(e=>e&&typeof e==='object'&&storedDay(e.date)&&(storedClock(e.time)||['unknown','unavailable','canceled'].includes(e.bookingStatus))).map(normalizeCalendarEvent);
- return {tasks,calendarEvents,defaultDates:Array.isArray(s.defaultDates)?s.defaultDates.filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).slice(-90):[],doneHistory:history,selected:s.selected??null,view:['board','list','calendar'].includes(s.view)?s.view:'board',doneOpen:!!s.doneOpen,todayDoneOpen:!!s.todayDoneOpen,lastCycle:/^\d{4}-\d{2}-\d{2}$/.test(s.lastCycle||'')?s.lastCycle:currentCycle(),calDate:currentCycle(),visibleLanes:Array.isArray(s.visibleLanes)&&s.visibleLanes.some(k=>validLane(k))?defs.filter(d=>s.visibleLanes.includes(d.key)).map(d=>d.key):['today','next','later'],customLanes:defs.slice(BASE_LANE_COUNT).map(d=>({key:d.key,label:d.label,color:d.color})),summaryStyle:'ring',addExpanded:!!s.addExpanded};
+ return {tasks,calendarEvents,defaultDates:Array.isArray(s.defaultDates)?s.defaultDates.filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).slice(-90):[],doneHistory:history,selected:s.selected??null,view:['board','list','calendar'].includes(s.view)?s.view:'board',doneOpen:!!s.doneOpen,todayDoneOpen:!!s.todayDoneOpen,lastCycle:/^\d{4}-\d{2}-\d{2}$/.test(s.lastCycle||'')?s.lastCycle:currentCycle(),calDate:currentCycle(),laneSchema:1,visibleLanes:Array.isArray(s.visibleLanes)&&s.visibleLanes.some(k=>validLane(k))?defs.filter(d=>s.visibleLanes.includes(d.key)||(d.key==='cognitive'&&s.laneSchema!==1)).map(d=>d.key):['today','cognitive','next','later'],customLanes:defs.slice(BASE_LANE_COUNT).map(d=>({key:d.key,label:d.label,color:d.color})),summaryStyle:'ring',addExpanded:!!s.addExpanded};
 }
 function saveBadge(){if(!ready)return;const good=localOK||dbOK;$('saveStatus').textContent=good?'✓ 端末内に自動保存 · バックアップ推奨':'⚠ この環境では自動保存できません';$('saveStatus').className=good?'ok':'warn';$('saveTip').textContent=good?'端末内の保存は保証されません。「バックアップ」でJSONファイルを保存できます。':'データが消える可能性があります。今すぐ「バックアップ」でファイルを保存してください。';const warn=$('storageWarning');if(warn)warn.hidden=true;const backup=$('quickExport');if(backup){backup.textContent=good?'⬇ バックアップ':'⚠ バックアップ';backup.title=good?'バックアップをダウンロード':'自動保存できない環境です。変更後はバックアップを保存してください。';backup.classList.toggle('needs-backup',!good)}}
 function dbOpen(){return new Promise(resolve=>{try{if(!window.indexedDB)return resolve(null);const q=indexedDB.open('DailyTaskWorkspace',1);q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains('snapshots'))db.createObjectStore('snapshots')};q.onsuccess=()=>resolve(q.result);q.onerror=()=>resolve(null);q.onblocked=()=>resolve(null)}catch(e){resolve(null)}})}
@@ -866,9 +875,10 @@ function setDone(t,completed){if(!t||t.done===completed)return;if(completed&&isP
  if(t.done&&state.selected===t.id)state.selected=null;render();}
 function attachToProject(task,projectId){const project=find(projectId);if(!task||isProject(task)||!isProject(project)||task.id===projectId)return false;task.parentId=project.id;task.lane=project.lane;if(task.daily)task.homeLane=project.lane;project.collapsed=false;return true;}
 function detachFromProject(task){if(task)task.parentId=null;}
-function moveToLane(task,lane){if(!task||!validLane(lane))return;task.lane=lane;if(task.daily)task.homeLane=lane;if(task.parentId&&find(task.parentId)?.lane!==lane)detachFromProject(task);if(isProject(task)){for(const ch of projectChildren(task.id)){ch.lane=lane;if(ch.daily)ch.homeLane=lane;}}}
+function releaseParallelChildren(task){if(!task)return;for(const child of state.tasks){const o=child.scheduleOrigin;if(child.done||!o||o.parallelWith!==task.id)continue;if(child.planDate===o.day&&child.planTime===o.time){child.planDate=o.originalDate??null;child.planTime=o.originalTime??null;child.scheduleOrigin=null;}}}
+function moveToLane(task,lane){if(!task||!validLane(lane))return;if(task.lane!==lane){releaseParallelChildren(task);if(task.scheduleOrigin?.parallelWith){task.planDate=task.scheduleOrigin.originalDate??null;task.planTime=task.scheduleOrigin.originalTime??null;task.scheduleOrigin=null;}}task.lane=lane;if(task.daily)task.homeLane=lane;if(task.parentId&&find(task.parentId)?.lane!==lane)detachFromProject(task);if(isProject(task)){for(const ch of projectChildren(task.id)){ch.lane=lane;if(ch.daily)ch.homeLane=lane;}}}
 function autoSize(el){if(!el)return;el.style.height='auto';el.style.height=Math.min(Math.max(el.scrollHeight+2,52),500)+'px';}
-function calCard(t){return `<div class="cal-card ${t.lane==='care_today'||t.lane==='care_want'?'cal-care':'cal-regular'} ${state.selected===t.id?'active':''}" data-id="${esc(t.id)}"><button class="drag-handle" data-handle="${esc(t.id)}" aria-label="時間帯へ移動">⠿</button><button data-select="${esc(t.id)}">${t.planTime?'<small class="cn-card-time">'+esc(t.planTime)+'</small> ':''}${esc(t.title)}${t.daily?' <span class="daily-mark">↻</span>':''}</button><input type="checkbox" class="cal-task-check" data-cal-complete="${esc(t.id)}" aria-label="${esc(t.title)}を完了" title="完了にする"/></div>`}
+function calCard(t){return `<div class="cal-card ${t.lane==='cognitive'?'cal-cognitive':t.lane==='care_today'||t.lane==='care_want'?'cal-care':'cal-regular'} ${state.selected===t.id?'active':''}" data-id="${esc(t.id)}"><button class="drag-handle" data-handle="${esc(t.id)}" aria-label="時間帯へ移動">⠿</button><button data-select="${esc(t.id)}">${t.planTime?'<small class="cn-card-time">'+esc(t.planTime)+'</small> ':''}${esc(t.title)}${t.scheduleOrigin?.parallelWith?' <span class="pcn-paired">併用</span>':''}${t.daily?' <span class="daily-mark">↻</span>':''}</button><input type="checkbox" class="cal-task-check" data-cal-complete="${esc(t.id)}" aria-label="${esc(t.title)}を完了" title="完了にする"/></div>`}
 function isScheduledHere(t){return !isProject(t)&&!t.done&&!!t.planTime&&t.planDate===state.calDate}
 const CAL_EVENT_LABEL={meal:'食事',bath:'お風呂',rest:'休憩',recovery:'回復動線',outing:'外出',other:'予定'};
 const calendarEventById=id=>state.calendarEvents.find(e=>e.id===id);
@@ -883,7 +893,7 @@ const scheduleEventInput = key => $('scheduleEvent' + key);
 let editedScheduleEvent = null;
 function openScheduleEvent(event) {
   const next = new Date();
-  next.setMinutes(next.getMinutes() < 30 ? 30 : 60, 0, 0);
+  next.setMinutes((Math.floor(next.getMinutes()/15)+1)*15, 0, 0);
   const value = event ?? {title: '', date: state.calDate, time: `${pad(next.getHours())}:${pad(next.getMinutes())}`, kind: 'other', importance: 2};
   editedScheduleEvent = event?.id ?? null;
   for (const [input, field] of Object.entries(scheduleEventFields)) {
@@ -923,9 +933,9 @@ $('scheduleEventForm').onsubmit = e => {
 
 function calendarOnlyCard(e){return `<div class="cal-card cal-event" data-kind="${esc(e.kind)}" data-event-id="${esc(e.id)}" title="${esc(e.title)} · ${esc(e.time)}"><button class="drag-handle" data-handle="${esc(e.id)}" aria-label="${esc(e.title)}を移動">⠿</button><button type="button" class="cal-event-name" data-edit-event="${esc(e.id)}"><small>${esc(e.time??'時刻未確認')}${e.durationMinutes ? ' · '+e.durationMinutes+'分' : ''}</small> ${esc(e.title)}${e.bookingStatus&&e.bookingStatus!=='fixed'?' · '+esc(({option:'候補',unknown:'未確認',unavailable:'空きなし',canceled:'取消'})[e.bookingStatus]||''):''}</button><button class="event-remove" type="button" data-delete-event="${esc(e.id)}" aria-label="${esc(e.title)}を今日の時間割から削除">×</button></div>`}
 
-function clockAt(slot){let min=(180+slot*30)%(24*60);return pad(Math.floor(min/60))+':'+pad(min%60)}
+function clockAt(slot){let min=(180+slot*15)%(24*60);return pad(Math.floor(min/60))+':'+pad(min%60)}
 function offsetFor(time){if(!time)return -1;const p=time.split(':').map(Number);const min=p[0]*60+p[1];return (min+1440-180)%1440}
-function currentSlotIndex(){const n=new Date(),minutes=n.getHours()*60+n.getMinutes();return Math.floor(((minutes+1440-180)%1440)/30)}
+function currentSlotIndex(){const n=new Date(),minutes=n.getHours()*60+n.getMinutes();return Math.floor(((minutes+1440-180)%1440)/15)}
 function scrollCalendarDefault(mode='now'){const timeline=$('calTimeline');if(mode==='start'||state.calDate!==currentCycle()){timeline.scrollTop=0;return}const slots=timeline.querySelectorAll('.cal-slot');const target=slots[currentSlotIndex()];if(target){const top=target.getBoundingClientRect().top-timeline.getBoundingClientRect().top+timeline.scrollTop;timeline.scrollTop=Math.max(0,top-1)}}
 function renderCalendar(){const date=state.calDate||currentCycle();ensureDailyRoutines(date);const timeline=$('calTimeline'),beforeScroll=timeline.scrollTop;timeline.style.setProperty('--cal-slot-height',calSlotHeight+'px');updateZoomLabel();
 $('calDate').value=date;const center=dateFromKey(date),weekday=center.getDay(),start=shiftDay(date,-((weekday+6)%7));
@@ -934,8 +944,9 @@ const undated=state.calendarEvents.filter(e=>e.date===date&&!e.time);
 $('calUnconfirmed').hidden=!undated.length;$('calUnconfirmed').innerHTML=undated.map(calendarOnlyCard).join('');
 const pool=state.tasks.filter(t=>!t.done&&calendarEligible(t)&&!t.planTime);$('unscheduledCount').textContent=pool.length+'件';$('calPool').innerHTML=pool.length?pool.map(calCard).join(''):'<span class="cal-empty">今日の未配置タスクはありません。時間枠からここへ戻すこともできます。</span>';
 $('calTimeline').classList.toggle('compact',calSlotHeight<=34);
-$('calTimeline').innerHTML=Array.from({length:48},(_,i)=>{const clock=clockAt(i),isCurrent=date===currentCycle()&&i===currentSlotIndex(),scheduled=state.tasks.filter(t=>isScheduledHere(t)&&offsetFor(t.planTime)>=i*30&&offsetFor(t.planTime)<(i+1)*30);const events=state.calendarEvents.filter(e=>e.date===date&&offsetFor(e.time)>=i*30&&offsetFor(e.time)<(i+1)*30);const total=scheduled.length+events.length;return `<div class="cal-slot ${i%2===0?'onhour hour-bg':''} ${isCurrent?'is-current':''}" data-slot="${clock}"><div class="cal-slot-time">${clock}</div><div class="cal-slot-body" style="--cal-cols:${Math.max(1,Math.min(total,4))}">${scheduled.map(calCard).join('')}${events.map(calendarOnlyCard).join('')}</div></div>`}).join('')+'<div class="cal-tail" aria-hidden="true"></div>';if(calendarScrollMode){scrollCalendarDefault(calendarScrollMode);calendarScrollMode=null}else timeline.scrollTop=beforeScroll;}
-function render(){updateStats();updateSummaryUI();updateAddUI();updateLaneMenu();const lanes=showLanes();$('board').style.setProperty('--visible-lanes',String(lanes.length));$('board').innerHTML=lanes.map(d=>{const arr=state.tasks.filter(t=>!t.done&&t.lane===d.key);const roots=sortByScheduledTime(arr.filter(childDisplay));return `<section class="lane" data-lane="${d.key}" style="--lane-color:${d.color};--lane-ink:${d.ink}"><div class="lane-heading"><span class="lane-name">${esc(d.label)}</span><span class="count">${arr.length}件</span>${state.visibleLanes.length>1?`<button type="button" class="lane-hide" data-hide-lane="${d.key}" aria-label="${esc(d.label)}列を隠す" title="列を隠す">×</button>`:''}</div><div class="lane-body">${roots.length?roots.map(boardItem).join(''):'<div class="empty">ここへドロップ</div>'}</div></section>`}).join('');
+$('calTimeline').innerHTML=Array.from({length:96},(_,i)=>{const clock=clockAt(i),isCurrent=date===currentCycle()&&i===currentSlotIndex(),scheduled=state.tasks.filter(t=>isScheduledHere(t)&&offsetFor(t.planTime)>=i*15&&offsetFor(t.planTime)<(i+1)*15);const events=state.calendarEvents.filter(e=>e.date===date&&offsetFor(e.time)>=i*15&&offsetFor(e.time)<(i+1)*15);const total=scheduled.length+events.length;return `<div class="cal-slot ${i%4===0?'onhour hour-bg':''} ${isCurrent?'is-current':''}" data-slot="${clock}"><div class="cal-slot-time">${clock}</div><div class="cal-slot-body" style="--cal-cols:${Math.max(1,Math.min(total,4))}">${scheduled.map(calCard).join('')}${events.map(calendarOnlyCard).join('')}</div></div>`}).join('')+'<div class="cal-tail" aria-hidden="true"></div>';if(calendarScrollMode){scrollCalendarDefault(calendarScrollMode);calendarScrollMode=null}else timeline.scrollTop=beforeScroll;}
+function reconcileParallelPlacements(){for(const t of state.tasks){const o=t.scheduleOrigin;if(t.done||!o?.parallelWith||t.planDate!==o.day||t.planTime!==o.time)continue;const parent=find(o.parallelWith);if(!parent||parent.done||parent.lane!=='care_today'||parent.planDate!==t.planDate||parent.planTime!==t.planTime||t.lane!=='cognitive'){t.planDate=o.originalDate??null;t.planTime=o.originalTime??null;t.scheduleOrigin=null;}}}
+function render(){reconcileParallelPlacements();updateStats();updateSummaryUI();updateAddUI();updateLaneMenu();const lanes=showLanes();$('board').style.setProperty('--visible-lanes',String(lanes.length));$('board').innerHTML=lanes.map(d=>{const arr=state.tasks.filter(t=>!t.done&&t.lane===d.key);const roots=sortByScheduledTime(arr.filter(childDisplay));return `<section class="lane" data-lane="${d.key}" style="--lane-color:${d.color};--lane-ink:${d.ink}"><div class="lane-heading"><span class="lane-name">${esc(d.label)}</span><span class="count">${arr.length}件</span>${state.visibleLanes.length>1?`<button type="button" class="lane-hide" data-hide-lane="${d.key}" aria-label="${esc(d.label)}列を隠す" title="列を隠す">×</button>`:''}</div><div class="lane-body">${roots.length?roots.map(boardItem).join(''):'<div class="empty">ここへドロップ</div>'}</div></section>`}).join('');
 $('listview').innerHTML=defs.map(d=>{const arr=state.tasks.filter(t=>!t.done&&t.lane===d.key);const roots=sortByScheduledTime(arr.filter(childDisplay));return `<div class="list-section" style="border-left:4px solid ${d.color}">${esc(d.label)} · ${arr.length}</div>${roots.map(t=>listItem(t)).join('')}`}).join('');
 $('boardDock').classList.toggle('hidden',state.view!=='board');$('listview').classList.toggle('hidden',state.view!=='list');$('calendar').classList.toggle('hidden',state.view!=='calendar');
 $('showboard').classList.toggle('on',state.view==='board');$('showlist').classList.toggle('on',state.view==='list');$('showcalendar').classList.toggle('on',state.view==='calendar');
@@ -1021,9 +1032,9 @@ $('editMemo').addEventListener('input',e=>{const t=find(state.selected);if(t){t.
 $('projectAddChild').onclick=()=>{const p=find(state.selected),child=find($('projectPick').value);if(p&&child&&attachToProject(child,p.id))render()};
 $('parentProject').onchange=e=>{const task=find(state.selected);if(!task||isProject(task))return;if(e.target.value){attachToProject(task,e.target.value)}else detachFromProject(task);render()};
 $('editDaily').onchange=e=>{const t=find(state.selected);if(!t)return;t.daily=e.target.checked;if(t.daily)t.homeLane=t.lane;if(t.planTime&&!t.planDate)t.planDate=state.calDate;render()};
-$('editPlanDate').onchange=e=>{const t=find(state.selected);if(t&&!isProject(t)){t.planDate=e.target.value||null;t.scheduleOrigin=null;render()}};
-$('editPlanTime').onchange=e=>{const t=find(state.selected);if(t){t.planTime=e.target.value||null;t.scheduleOrigin=null;if(t.planTime&&!t.planDate)t.planDate=state.calDate;render()}};
-$('clearPlan').onclick=()=>{const t=find(state.selected);if(t){t.planTime=null;t.planDate=null;t.scheduleOrigin=null;render()}};
+$('editPlanDate').onchange=e=>{const t=find(state.selected);if(t&&!isProject(t)){releaseParallelChildren(t);t.planDate=e.target.value||null;t.scheduleOrigin=null;render()}};
+$('editPlanTime').onchange=e=>{const t=find(state.selected);if(t){releaseParallelChildren(t);t.planTime=e.target.value||null;t.scheduleOrigin=null;if(t.planTime&&!t.planDate)t.planDate=state.calDate;render()}};
+$('clearPlan').onclick=()=>{const t=find(state.selected);if(t){releaseParallelChildren(t);t.planTime=null;t.planDate=null;t.scheduleOrigin=null;render()}};
 $('editEssential').onchange=e=>{const t=find(state.selected);if(t){t.essential=e.target.checked;render();}};
 for(const [id,key,min,max] of [['editPlanDuration','durationMinutes',1,720],['editPlanMinimum','minMinutes',1,15],['editPlanImportance','importance',1,3]]) {
   $(id).onchange=e=>{const t=find(state.selected);if(t){t[key]=storedInt(e.target.value,min,max);render();}};
@@ -1061,7 +1072,7 @@ const node=document.elementFromPoint(drag.x,drag.y);document.querySelectorAll('.
 function moveDrag(e){if(calendarPinch&&e.pointerType==='touch')return;if(!drag)return;drag.x=e.clientX;drag.y=e.clientY;if(!drag.ghost&&Math.hypot(e.clientX-drag.originX,e.clientY-drag.originY)>7){const r=drag.el.getBoundingClientRect();drag.ghost=drag.el.cloneNode(true);drag.ghost.classList.add('drag-ghost');drag.ghost.style.width=r.width+'px';drag.ghost.style.height=r.height+'px';document.body.appendChild(drag.ghost);drag.el.style.opacity='.28';drag.frame=requestAnimationFrame(moveGhost)}e.preventDefault()}
 function endDrag(e){if(!drag)return;const active=drag;drag=null;if(active.frame)cancelAnimationFrame(active.frame);document.querySelectorAll('.lane,.cal-slot,.cal-unscheduled').forEach(l=>l.classList.remove('over'));if(!active.ghost)return;active.ghost.remove();active.el.style.opacity='';const node=document.elementFromPoint(e.clientX,e.clientY);if(!node)return;const event=calendarEventById(active.id),moving=find(active.id);
 if(active.mode==='calendar'){const slot=node.closest('[data-slot]'),pool=node.closest('[data-calendar-pool]');if(event){if(slot){event.time=slot.dataset.slot;event.date=state.calDate;render()}return}if(!moving||isProject(moving))return;
- if(slot){moving.scheduleOrigin=null;moving.planTime=slot.dataset.slot;moving.planDate=state.calDate;render()}else if(pool){moving.scheduleOrigin=null;moving.planTime=null;moving.planDate=null;render()}return;
+ if(slot){releaseParallelChildren(moving);moving.scheduleOrigin=null;moving.planTime=slot.dataset.slot;moving.planDate=state.calDate;render()}else if(pool){releaseParallelChildren(moving);moving.scheduleOrigin=null;moving.planTime=null;moving.planDate=null;render()}return;
 }
 if(!moving)return;
 const laneEl=node.closest('.lane');if(!laneEl)return;const lane=laneEl.dataset.lane,hit=node.closest('.task-card'),hitId=hit?.dataset.id;if(hitId===moving.id)return;const targetProject=find(hitId);if(targetProject&&isProject(targetProject)&&!isProject(moving)){attachToProject(moving,targetProject.id);render();return;}
@@ -1077,6 +1088,7 @@ const ScheduleEngine = (() => {
     const m = minute(value);
     return m !== null && m < boundary ? m + 1440 : m;
   };
+  const up = m => Math.ceil(m/15)*15, down = m => Math.floor(m/15)*15;
   const fmt = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   const overlap = (a, b) => a.start < b.end && b.start < a.end;
   const number = (value, min, max) => value == null || String(value).trim() === '' ||
@@ -1089,7 +1101,7 @@ const ScheduleEngine = (() => {
   const careType = (title, type = '') => type || (/\b(?:r?tms|itbs)\b/i.test(title) ? 'tms'
     : /\bsgb\b|星状神経節ブロック/i.test(title) ? 'sgb' : '');
   const canceled = e => booking(e.bookingStatus) === 'canceled' || /(?:中止|キャンセル)(?:[・／/\s]*未実施|[・／/\s]*確定)$/.test(e.title);
-  const priority = t => t.essential ? 100 : t.category === 'rehab' ? 40
+  const priority = t => t.essential ? 100 : t.role==='must' && t.category==='house' && /家事/.test(t.title) ? 80 : t.category === 'rehab' ? 40
     : t.category === 'study' ? 30 : t.category === 'review' ? 10 : t.role === 'must' ? 60 : 20;
 
   function visitStatus(entries, completed, reported) {
@@ -1229,14 +1241,15 @@ const ScheduleEngine = (() => {
 
   function generate(input) {
     const {start, end, boundary, events, tasks, cares, c, budget, slot, mode, gateCare, waitLimit} = input;
+    const cognitive = [...(input.cognitive ?? [])];
     const ability = capacity(c);
     const activeLevel = Math.min(mode, ability.max);
     const issues = [], notices = [], busy = [], deferred = [];
     const addIssue = (text, actions = []) => issues.push({text, actions});
     const fixedEvents = events.filter(e => booking(e.bookingStatus) === 'fixed' && !canceled(e));
     const restEvents = fixedEvents.filter(e => e.kind === 'recovery' || /回復動線/.test(e.title));
-    const night = c.recoveryStarted ? start : Math.min(end, ...restEvents.map(e => clock(e.time, boundary) ?? end), input.night ?? end);
-    const workStart = Math.max(start, input.wake ?? start);
+    const night = c.recoveryStarted ? start : Math.min(end, ...restEvents.map(e => clock(e.time, boundary) ?? end), down(input.night ?? end));
+    const workStart = up(Math.max(start, input.wake ?? start));
     const window = {start, end};
     const fixed = fixedEvents.map(e => eventInterval(e, boundary)).filter(Boolean);
     for (const f of fixed) {
@@ -1321,11 +1334,11 @@ const ScheduleEngine = (() => {
       else if (c.codes.includes('E') || c.heat) notices.push('昼食後の固定ケアは現在の状態・温熱重複を確認');
       else if (input.lunch === 'away' && input.lunchEnd === null) notices.push('外食後の帰宅時刻を確認');
       else {
-        const fixedStart = Math.max(workStart, lunchAt);
+        const fixedStart = up(Math.max(workStart, lunchAt));
         const fallback = () => {
           let time = fixedStart;
           for (const item of [...busy].sort((a, b) => a.start - b.start)) {
-            if (overlap({start: time, end: time + 15}, item)) time = item.end;
+            if (overlap({start: time, end: time + 15}, item)) time = up(item.end);
           }
           return time;
         };
@@ -1355,17 +1368,19 @@ const ScheduleEngine = (() => {
     const selectedCare = [...cares];
     const rejected = new Map();
     const maxWork = activeLevel === 2 ? budget : activeLevel === 1 ? Math.min(2, budget) : 0;
-    let used = 0, essentialUsed = 0, cursor = workStart, preferCare = activeLevel === 0 || c.mode !== 'normal' || start >= 1020;
+    let used = 0, essentialUsed = 0, cursor = workStart, preferCare = activeLevel === 0 || c.mode !== 'normal';
+    let lastHouseEnd = null;
     let hadWork = false;
     while (cursor < Math.min(end, night)) {
       const hit = busy.filter(f => f.start <= cursor && cursor < f.end);
       if (hit.length) {
-        cursor = Math.max(...hit.map(x => x.end));
-        preferCare = true;
+        cursor = up(Math.max(...hit.map(x => x.end)));
+        // Fixed time does not automatically trigger another elective care block. Keep the existing post-house pause if still needed.
+        if (lastHouseEnd!==null && cursor-lastHouseEnd>=slot && hit.every(x=>x.kind==='protected'||x.event?.kind==='rest')) preferCare=false;
         continue;
       }
       const edge = Math.min(end, night, ...busy.filter(f => f.start > cursor).map(f => f.start));
-      const room = edge - cursor;
+      const room = down(edge) - cursor;
       const eligible = remaining.filter(t => {
         if (t.category === 'rehab') {
           rejected.set(t.id, '運動制限・既存ケアの適格性確認が必要');
@@ -1380,7 +1395,7 @@ const ScheduleEngine = (() => {
       });
       const estimatedDuration = t => t.essential && (activeLevel === 0 || ability.uncertain) ? t.minimum : t.duration;
       const candidate = eligible.find(t => {
-        const length = estimatedDuration(t);
+        const length = up(estimatedDuration(t));
         const deadline = clock(t.deadline,boundary);
         if (deadline !== null && cursor + length > deadline) {
           rejected.set(t.id,'締切までの時間不足');
@@ -1393,21 +1408,23 @@ const ScheduleEngine = (() => {
         return true;
       });
       const usual = candidate?.duration;
-      const taskTime = candidate ? estimatedDuration(candidate) : null;
+      const actualTaskTime = candidate ? estimatedDuration(candidate) : null;
+      const taskTime = candidate ? up(actualTaskTime) : null;
       if (candidate && (!preferCare || (!hadWork && candidate.essential && room < 15 + taskTime))) {
-        const short = taskTime < usual || candidate.essential && (activeLevel === 0 || ability.uncertain);
+        const short = actualTaskTime < usual || candidate.essential && (activeLevel === 0 || ability.uncertain);
         rows.push({start: cursor, end: cursor + taskTime, title: candidate.title, kind: short ? 'essential' : 'house',
-          note: short ? '生活維持の短縮案・分割や支援も可' : candidate.role === 'optional' ? '余力列・時間割に表示のみ' : '本人選択・中止可',
+          note: (short ? '生活維持の短縮案・分割や支援も可' : candidate.role === 'optional' ? '余力列・時間割に表示のみ' : '本人選択・中止可') + (taskTime!==actualTaskTime?' · 実作業目安'+actualTaskTime+'分（残りは余白）':''),
           taskId: short || candidate.role === 'optional' ? null : candidate.id});
         remaining.splice(remaining.indexOf(candidate), 1);
         if (candidate.essential) essentialUsed++;
         else used++;
         hadWork = true;
         cursor += taskTime;
+        lastHouseEnd=cursor;
         preferCare = true;
         continue;
       }
-      if (room < 15) { cursor = edge; continue; }
+      if (room < 15) { cursor = up(edge); continue; }
       const duration = room >= slot ? slot : 15;
       let picked = null;
       if (activeLevel > 0 && !ability.uncertain) {
@@ -1419,12 +1436,19 @@ const ScheduleEngine = (() => {
         }
       }
       if (activeLevel > 0 || candidate) {
-        rows.push({start: cursor, end: cursor + duration, title: picked?.label || (activeLevel ? 'ボディケア・休息の余白' : '回復の余白'),
-          kind: activeLevel ? 'care' : 'rest', note: picked?.note || '内容は本人判断', taskId: picked?.taskId ?? null});
+        const row={start:cursor,end:cursor+duration,title:picked?.label||'休息・ケアの余白',
+          kind:picked?'care':'rest',note:picked?.note||'休息を優先・未指定のケアを追加する義務なし',taskId:picked?.taskId??null};
+        rows.push(row);
+        // Lane membership declares desired cognitive use; care compatibility and health gates still apply.
+        if(picked?.parallelOk && (picked.taskId||picked.previewParent) && activeLevel>0 && !ability.uncertain && !ability.core && !c.intense && !c.codes.includes('C3') && !c.codes.includes('D1') && c.fatigue!==3){
+          const t=cognitive.find(t=>up(t.duration)<=Math.min(duration,picked.parallelMinutes??duration) && (clock(t.deadline,boundary)??Infinity)>=cursor+up(t.duration));
+          if(t){const length=up(t.duration);row.parallel={taskId:t.id,title:t.title,start:cursor,end:cursor+length,minutes:t.duration,parallelWith:picked.taskId??picked.previewParent,previewOnly:!picked.taskId};
+            cognitive.splice(cognitive.indexOf(t),1);}
+        }
         cursor += duration;
         preferCare = false;
       } else {
-        cursor = edge;
+        cursor = up(edge);
       }
     }
     for (const task of remaining) {
@@ -1433,21 +1457,25 @@ const ScheduleEngine = (() => {
       deferred.push({title: task.title, reason});
     }
     for (const item of selectedCare) deferred.push({title: item.title, reason: '時間・当日の体調条件'});
+    for(const t of cognitive)deferred.push({title:t.title,reason:activeLevel===0||ability.uncertain||c.intense||c.codes.includes('C3')||c.codes.includes('D1')||c.fatigue===3?'体調・認知負荷を優先':'併用できるボディケア枠または時間が不足（単独配置しない）'});
     rows.sort((a, b) => a.start - b.start || a.end - b.end);
-    return {rows, issues, notices, deferred, ability, activeLevel, outings, houseCount: used + essentialUsed};
+    const compact=[];
+    for(const row of rows){const prev=compact.at(-1);if(prev&&prev.kind==='rest'&&row.kind==='rest'&&prev.end===row.start&&prev.title===row.title&&prev.note===row.note&&!prev.taskId&&!row.taskId&&!prev.parallel&&!row.parallel)prev.end=row.end;else compact.push(row);}
+    return {rows:compact, issues, notices, deferred, ability, activeLevel, outings, houseCount: used + essentialUsed, cognitiveCount:rows.filter(r=>r.parallel).length};
   }
 
-  return {minute, clock, fmt, overlap, number, integer, booking, canceled, careType, capacity, eventInterval, visitStatus, generate};
+  return {minute, clock, fmt, up, down, overlap, number, integer, booking, canceled, careType, capacity, eventInterval, visitStatus, generate};
 })();
 
 /* Care Navigator v1 — task board integration; private, local analysis. */
 const CN=(()=>{
 const el=id=>document.getElementById(id),dlg=el('careDialog');
-const roles={today:'must',next:'optional',later:'ignore',care_today:'care',care_want:'care'},KEY_CN='careNavigator.private.v1';
+const roles={today:'must',next:'optional',later:'ignore',care_today:'care',care_want:'care',cognitive:'cognitive'},KEY_CN='careNavigator.private.v1';
 let managed={};try{managed=JSON.parse(localStorage.getItem("careNavigator.managed.v1")||"{}")||{}}catch(e){}
 const origin=t=>t.scheduleOrigin===undefined?managed[t.id]:t.scheduleOrigin;
 const owned=t=>{let r=origin(t);return !!(r&&r.day===currentCycle()&&t.planDate===r.day&&t.planTime===r.time)};
 function saveManaged(){try{localStorage.setItem("careNavigator.managed.v1",JSON.stringify(managed))}catch(e){}}
+let parallelBlocked=new Set(),parallelConfirmed=new Set();try{parallelBlocked=new Set(JSON.parse(localStorage.getItem('careNavigator.parallelBlocked.v1')||'[]'));parallelConfirmed=new Set(JSON.parse(localStorage.getItem('careNavigator.parallelConfirmed.v1')||'[]'))}catch(e){}
 let custom={},selected=new Set(),chosen=new Set(),memoConfirmed=new Map(),memoHits=[],memoState=null,days=[],plan=[],lastSnapshot=null,opened=false,lastDay=null,undo=null,historyMeta='',matchRows=[];
 try{custom=JSON.parse(localStorage.getItem('careNavigator.roles.v1')||'{}')||{}}catch(e){}
 const role=k=>roles[k]||custom[k]||'ignore', norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\s・\-–—_]/g,''), list=x=>Array.isArray(x)?x:[], finite=x=>typeof x==='number'&&Number.isFinite(x), num=x=>x==null||typeof x==='string'&&!x.trim()?null:Number.isFinite(Number(x))?Number(x):null;
@@ -1465,8 +1493,8 @@ function confirmedDone(){let x=new Map();for(const h of lastSnapshot?.done||[]){
 function snap(){const day=currentCycle();return {day,tasks:state.tasks.filter(t=>!isProject(t)&&!t.done).map(t=>({...t})),done:state.doneHistory.filter(h=>h.cycle===day).map(h=>({...h})),events:state.calendarEvents.filter(e=>e.date===day).map(e=>({...e})),lanes:defs.map(d=>({...d}))}}
 function setStatus(s){el('cnApplyStatus').textContent=s}
 function invalidate(){plan=[];el('cnResult').hidden=true;el('cnRankResult').innerHTML='';el('cnFixedCare').textContent='';}
-function resetDay(day){if(lastDay===day)return;lastDay=day;drawnPlan=null;previewBefore=null;restoredPreview=false;for(const id of ['cnDateForPlan','cnNight','cnLunchAt','cnFatigue','cnRecentLoad'])el(id).value='';el('cnBedtime').value='03:00';el('cnPlanMode').value='auto';memoConfirmed.clear();memoHits=[];memoState=null;for(const id of ['cnState','cnScore','cnSleep','cnRhr','cnWake','cnMemo'])el(id).value='';for(const id of ['cnMode','cnPem','cnSgb','cnTms','cnLunch'])el(id).value='unknown';for(const id of ['cnStop','cnHeat','cnLate','cnApproved'])el(id).checked=false;el('cnMemoHits').innerHTML='';el('cnMemoState').textContent='';el('cnUseMemoState').hidden=true;el('cnStart').value=fmt(nowMin());chosen.clear();undo=null;el('cnUndo').hidden=true;invalidate();}
-function refresh(reset=false){if(!ready){el('cnSync').textContent='手帖を初期化中です。再取得してください。';return;}const s=snap();if(lastDay!==s.day){resetDay(s.day);reset=true;}lastSnapshot=s;const ts=s.tasks,valid=new Set(ts.map(t=>t.id));selected=new Set([...selected].filter(x=>valid.has(x)));chosen=new Set([...chosen].filter(x=>valid.has(x)));if(reset)selected=new Set(ts.filter(t=>t.essential||role(t.lane)==='must').map(t=>t.id));const pending=ts.filter(t=>t.essential||['must','optional'].includes(role(t.lane))),care=ts.filter(t=>role(t.lane)==='care'&&CareSearch.legacyHomeName(t.title)),done=confirmedDone();el('cnPendingCount').textContent=pending.length;el('cnCareCount').textContent=done.length;el('cnSync').textContent=`${fmt(nowMin())} 取得 · メモ確認 ${memoConfirmed.size}件（手帖3時区切り）`;el('cnCompleted').innerHTML=done.length?done.map(h=>`<div class="cn-item"><span class="cn-tag">${esc(h.source)}</span><span>${esc(h.title)}</span><span class="cn-muted">${esc(h.time)}</span></div>`).join(''):'<p class="cn-muted">今日のケア完了記録なし（未記録の実施は不明）</p>';el('cnTasks').innerHTML=pending.length?pending.map(t=>`<label class="cn-item"><input type="checkbox" data-cn-task="${esc(t.id)}" ${selected.has(t.id)?'checked':''}><span>${esc(t.title)}</span><span class="cn-tag">${t.planDate===s.day&&t.planTime?esc(t.planTime)+(owned(t)?' · 再計画可':' · 固定'):t.essential?'生活維持':role(t.lane)==='must'?'今日':'余力'}</span></label>`).join(''):'<p class="cn-muted">残タスクなし</p>';el('cnCares').innerHTML=care.length?care.map(t=>{let d=done.find(h=>overlaps(h.title,t.title));if(d)chosen.delete(t.id);return `<label class="cn-item"><input type="checkbox" data-cn-care="${esc(t.id)}" ${chosen.has(t.id)?'checked':''} ${d?'disabled':''}><span>${esc(t.title)}</span><span class="cn-tag">${d?'重複確認':esc(laneLabel(t.lane))}</span></label>`}).join(''):'<p class="cn-muted">手帖に未完了のケア候補なし</p>';el('cnFixedList').textContent=[...s.events.filter(e=>ScheduleEngine.booking(e.bookingStatus)==='fixed'&&!ScheduleEngine.canceled(e)).map(e=>`${e.time} ${e.title}（${e.durationMinutes ? e.durationMinutes+'分' : e.endTime ? e.endTime+'まで' : '時間未確認'}）`),...ts.filter(t=>t.planDate===s.day&&t.planTime).map(t=>`${t.planTime} ${t.title}（${owned(t)?'再計画可':'既存タスク'}）`)].join(' ／ ')||'固定予定なし';el('cnMappings').innerHTML=s.lanes.filter(l=>!roles[l.key]).map(l=>`<label class="cn-item"><span>${esc(l.label)}</span><select data-cn-role="${esc(l.key)}">${[['ignore','対象外'],['must','必須家事'],['optional','余力タスク'],['care','ケア候補']].map(([k,v])=>`<option value="${k}" ${role(l.key)===k?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')||'<p class="cn-muted">追加列なし</p>';renderQuick();}
+function resetDay(day){if(lastDay===day)return;lastDay=day;drawnPlan=null;previewBefore=null;restoredPreview=false;for(const id of ['cnDateForPlan','cnNight','cnLunchAt','cnFatigue','cnRecentLoad'])el(id).value='';el('cnBedtime').value='03:00';el('cnPlanMode').value='auto';memoConfirmed.clear();memoHits=[];memoState=null;for(const id of ['cnState','cnScore','cnSleep','cnRhr','cnWake','cnMemo'])el(id).value='';for(const id of ['cnMode','cnPem','cnSgb','cnTms','cnLunch'])el(id).value='unknown';for(const id of ['cnStop','cnHeat','cnLate','cnApproved'])el(id).checked=false;el('cnMemoHits').innerHTML='';el('cnMemoState').textContent='';el('cnUseMemoState').hidden=true;el('cnStart').value=fmt(Math.ceil(nowMin()/15)*15);chosen.clear();undo=null;el('cnUndo').hidden=true;invalidate();}
+function refresh(reset=false){if(!ready){el('cnSync').textContent='手帖を初期化中です。再取得してください。';return;}const s=snap();if(lastDay!==s.day){resetDay(s.day);reset=true;}const previousTasks=new Map((lastSnapshot?.tasks??[]).map(t=>[t.id,t]));lastSnapshot=s;const ts=s.tasks,valid=new Set(ts.map(t=>t.id));selected=new Set([...selected].filter(x=>valid.has(x)));chosen=new Set([...chosen].filter(x=>valid.has(x)));if(reset)selected=new Set(ts.filter(t=>t.essential||['must','cognitive'].includes(role(t.lane))).map(t=>t.id));else for(const t of ts)if((!previousTasks.has(t.id)||role(previousTasks.get(t.id).lane)!==role(t.lane))&&(t.essential||['must','cognitive'].includes(role(t.lane))))selected.add(t.id);const pending=ts.filter(t=>t.essential||['must','optional','cognitive'].includes(role(t.lane))),care=ts.filter(t=>role(t.lane)==='care'&&plannerCareName(t.title)),done=confirmedDone();el('cnPendingCount').textContent=pending.length;el('cnCareCount').textContent=done.length;el('cnSync').textContent=`${fmt(nowMin())} 取得 · メモ確認 ${memoConfirmed.size}件（手帖3時区切り）`;el('cnCompleted').innerHTML=done.length?done.map(h=>`<div class="cn-item"><span class="cn-tag">${esc(h.source)}</span><span>${esc(h.title)}</span><span class="cn-muted">${esc(h.time)}</span></div>`).join(''):'<p class="cn-muted">今日のケア完了記録なし（未記録の実施は不明）</p>';el('cnTasks').innerHTML=pending.length?pending.map(t=>`<label class="cn-item"><input type="checkbox" data-cn-task="${esc(t.id)}" ${selected.has(t.id)?'checked':''}><span>${esc(t.title)}</span><span class="cn-tag">${t.planDate===s.day&&t.planTime?esc(t.planTime)+(owned(t)?' · 再計画可':' · 固定'):role(t.lane)==='cognitive'?'認知・併用のみ':t.essential?'生活維持':role(t.lane)==='must'?'今日':'余力'}</span></label>`).join(''):'<p class="cn-muted">残タスクなし</p>';el('cnCares').innerHTML=care.length?care.map(t=>{let d=done.find(h=>overlaps(h.title,t.title));if(d)chosen.delete(t.id);return `<label class="cn-item"><input type="checkbox" data-cn-care="${esc(t.id)}" ${chosen.has(t.id)?'checked':''} ${d?'disabled':''}><span>${esc(t.title)}</span><span class="cn-tag">${d?'重複確認':esc(laneLabel(t.lane))}</span></label>${compatibleCare(t.title)&&calendarEligible(t)?`<label class="cn-parallel-toggle"><input type="checkbox" data-cn-parallel="${esc(t.id)}" ${parallelBlocked.has(t.id)?'':'checked'}>認知タスク併用可</label>`:canConfirmParallel(t.title)&&calendarEligible(t)?`<label class="cn-parallel-toggle"><input type="checkbox" data-cn-parallel-confirm="${esc(t.id)}" ${parallelConfirmed.has(t.id)?'checked':''}>認知併用も確認済み（確認枠のみ）</label>`:''}`}).join(''):'<p class="cn-muted">手帖に未完了のケア候補なし</p>';el('cnFixedList').textContent=[...s.events.filter(e=>ScheduleEngine.booking(e.bookingStatus)==='fixed'&&!ScheduleEngine.canceled(e)).map(e=>`${e.time} ${e.title}（${e.durationMinutes ? e.durationMinutes+'分' : e.endTime ? e.endTime+'まで' : '時間未確認'}）`),...ts.filter(t=>t.planDate===s.day&&t.planTime).map(t=>`${t.planTime} ${t.title}（${owned(t)?'再計画可':'既存タスク'}）`)].join(' ／ ')||'固定予定なし';el('cnMappings').innerHTML=s.lanes.filter(l=>!roles[l.key]).map(l=>`<label class="cn-item"><span>${esc(l.label)}</span><select data-cn-role="${esc(l.key)}">${[['ignore','対象外'],['must','必須家事'],['optional','余力タスク'],['care','ケア候補']].map(([k,v])=>`<option value="${k}" ${role(l.key)===k?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')||'<p class="cn-muted">追加列なし</p>';renderQuick();}
 function renderQuick(){let raw=el('cnState').value,active=stateCodes(raw);el('cnQuickStates').innerHTML=Object.keys(codeNames).map(k=>`<button type="button" class="cn-state" data-cn-state="${k}" aria-pressed="${active.includes(k)}">${k} ${esc(codeNames[k])}</button>`).join('');el('cnHomeStates').textContent=raw||'State 未入力';el('cnHomeScore').textContent=el('cnScore').value||'—';el('cnHomeDate').textContent=lastDay||currentCycle();let c=context();el('cnSafetySummary').textContent=c.stop?'安全上の懸念あり：追加ケア保留':`TMS ${c.tms==='unknown'?'未確認':c.tms==='yes'?'当日あり':'なし確認'} / SGB ${c.sgb==='unknown'?'未確認':c.sgb==='yes'?'当日あり':'なし確認'}${limited(c)?' · 回復優先／条件未確認':''}`;el('cnMatchStatus').textContent=el('cnHistoryStatus').textContent;}
 function extract(){const raw=el('cnMemo').value,lines=raw.split(/\r?\n/);let header=lines.findIndex(l=>/^[\s️⭕〇○■]*(?:20\d{2}[-/])?\d{1,2}[月/\-]\d{1,2}(?:日)?\s+/.test(l));let body=lines;if(header>=0){let h=lines[header].match(/(?:20(\d{2})[-/])?(\d{1,2})[月/\-](\d{1,2})(?:日)?\s+(.*)/);if(h){let ds=currentCycle(),expected=`${h[1]?'20'+h[1]:ds.slice(0,4)}-${String(h[2]).padStart(2,'0')}-${String(h[3]).padStart(2,'0')}`;if(expected!==ds){el('cnMemoState').textContent=`メモの日付 ${expected} は今日 ${ds} と異なります。今日の実施済み情報には反映しません。`;memoHits=[];memoConfirmed.clear();memoState=null;el('cnUseMemoState').hidden=true;el('cnMemoHits').innerHTML='';refresh();invalidate();return;}memoState={state:h[4],score:null};body=lines.slice(header+1);let end=body.findIndex(l=>/^[\s️⭕〇○■]*(?:20\d{2}[-/])?\d{1,2}[月/\-]\d{1,2}(?:日)?\s+/.test(l));if(end>=0)body=body.slice(0,end);}}else memoState=null;let score=body.join('\n').match(/朝の体調(?:スコア)?\s*([0-9]+(?:\.[0-9]+)?)/);if(memoState&&score)memoState.score=Number(score[1]);let hits=[];for(const line of body){let m=line.trim().match(/^(\d{1,2}[:：]\d{2})\s+(.+)/);if(!m)continue;let title=m[2].trim();if(!parts(title).size)continue;hits.push({title,time:m[1].replace('：',':'),id:m[1]+'|'+title});}memoHits=hits;memoConfirmed=new Map([...memoConfirmed].filter(([k])=>hits.some(h=>h.id===k)));el('cnMemoHits').innerHTML=hits.length?hits.map(h=>`<label class="cn-item"><input type="checkbox" data-cn-memo="${esc(h.id)}" ${memoConfirmed.has(h.id)?'checked':''}><span>${esc(h.time+' '+h.title)}</span><span class="cn-tag">実施確認</span></label>`).join(''):'<p class="cn-muted">時刻付きケア記録なし。未実施とは判定しません。</p>';el('cnMemoState').textContent=memoState?`日頭State（現在の状態とは限らない）：${memoState.state} ／ 朝スコア ${memoState.score??'不明'}`:'日付・日頭Stateの抽出なし。';el('cnUseMemoState').hidden=!memoState;refresh();invalidate();persist();}
 function context(at=cycleMin(timeMin(el('cnStart').value)??nowMin())){
@@ -1480,6 +1508,11 @@ function context(at=cycleMin(timeMin(el('cnStart').value)??nowMin())){
 function fixedGate(title,c){let a=parts(title),n=norm(title);if(CareLib.home.externalLabel(title))return '通院・施設・訪問施術：自宅ケア候補外';if(c.stop)return '急変・医療上の中止条件';if(c.done.some(x=>overlaps(x.title,title)))return '本日の実施済み成分と重複';if(c.sgb==='yes'&&(a.has('頭皮スター')||a.has('SGケア')))return '病院SGB当日：SG標的除外';if(c.tms==='yes'&&(a.has('頭皮スター')||['tACS','tDCS','tRNS','tTIS'].some(x=>a.has(x))))return 'TMS当日：頭皮スター／tES除外';if(c.sgb==='unknown'&&(a.has('頭皮スター')||a.has('SGケア')))return '病院SGB予定未確認';if(c.tms==='unknown'&&(a.has('頭皮スター')||['tACS','tDCS','tRNS','tTIS'].some(x=>a.has(x))))return 'TMS予定未確認';if(c.heat&&a.has('温熱'))return '温熱重複回避';if(c.at>=960&&a.has('感覚遮断昼寝'))return '16時以降の除外';if(c.late)return '回復動線開始後';if(/mcc/i.test(n)&&!a.has('MCC'))return '別機器の可能性：要確認';return null;}
 // No automated prescription of medical devices, medicines or new procedures. A user-selected board care can be represented as a confirmation-only plan entry.
 function medical(title){return /tacs|tdcs|trns|ttis|tms|sgb|sgl|sgケア|スター|脊髄|ric|hifu|鍼|酸素|温熱|gvs|genus|pbm|vns|tns|teas|超音波|磁気|電気|刺激|リハ|ロシアン|干渉波|水素|光照射|医療|薬|サプリ|加圧|マイクロカレント|mcc|カッピング|pemf|冷水/i.test(norm(title))}
+function ordinaryBoardCare(name){return !medical(name)&&!CareLib.home.externalLabel(name)&&/^(?:スキンケア|フェイスパック|保湿|ボディクリーム|ハンドクリーム|足マッサージ機|足マッサージャー|ヘアケア|アロマ|ボディケア)(?:$|[（(・＋+\s])/i.test(String(name).trim());}
+function plannerCareName(name){return CareSearch.legacyHomeName(name)||ordinaryBoardCare(name);}
+function attentionCare(name){return /休息|休憩|瞑想|呼吸|昼寝|睡眠|nsdr|ヨガ|入浴|風呂|サウナ|温冷|冷却|ストレッチ|リハ|運動|観察|バイオフィードバック|\bbf\b|回復動線|マッサージ(?!機)/i.test(name);}
+function compatibleCare(name){return !medical(name)&&!attentionCare(name);}
+function canConfirmParallel(name){return medical(name)&&!attentionCare(name)&&!/新規|初回|検証|温熱|高出力|加圧|鍼|リハ|運動|TMS|SGB|薬|冷水|RIC|カッピング|刺激/i.test(name);}
 function limited(c){return c.stop||c.late||c.mode==='unknown'||c.mode==='bad'||c.pem!=='no'||c.codes.includes('A')}
 function similarity(a,b){if(!a.length||!b.length)return null;let aa=new Set(a),bb=new Set(b),exact=[...aa].filter(x=>bb.has(x)).length,remainA=[...aa].filter(x=>!bb.has(x)),remainB=[...bb].filter(x=>!aa.has(x)),partial=0;for(const x of remainA){let j=remainB.findIndex(y=>x[0]===y[0]&&(x.length===1||y.length===1));if(j>=0){partial+=.45;remainB.splice(j,1)}}return (exact+partial)/(aa.size+bb.size-exact-partial)}
 function getMatches(){let target=stateCodes(el('cnState').value);if(!target.length)return [];const score=num(el('cnScore').value),sleep=num(el('cnSleep').value),rhr=num(el('cnRhr').value);return days.filter(d=>d.date!==currentCycle()).map(d=>{let codes=stateCodes(d.state),rank=similarity(target,codes);let ds=[];for(const [x,y,scale] of [[score,d.score,5],[sleep,d.sleep,6],[rhr,d.rhr,30]])if(finite(x)&&finite(y))ds.push(Math.min(Math.abs(x-y)/scale,1));return {d,codes,rank,delta:ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:null,common:target.filter(x=>codes.includes(x))}}).filter(x=>x.rank>0).sort((a,b)=>b.rank-a.rank||(a.delta??Infinity)-(b.delta??Infinity)||String(b.d.date).localeCompare(String(a.d.date))).slice(0,5)}
@@ -1549,7 +1582,7 @@ function makePlan() {
   const raw = clock(el('cnStart').value, boundary);
   if (raw === null) return {error: '開始時刻を指定してください。'};
   const current = actual + (date < ymd(now) ? 1440 : 0);
-  const start = Math.max(raw, current);
+  const start = ScheduleEngine.up(Math.max(raw, current));
   const wake = clock(el('cnWake').value, boundary);
   if (includeLateTail && (date !== shiftDay(ymd(now), -1) || actual >= boundary || actual >= 420)) {
     return {error: '前の生活日の主睡眠時刻を過ぎています。'};
@@ -1557,19 +1590,21 @@ function makePlan() {
   const duration = el('cnDuration').value;
   let limit = clock(el('cnEnd').value, boundary);
   if (limit !== null && limit <= start && minute(el('cnEnd').value) < 720 && limit < 1440) limit += 1440;
-  const end = Math.min(endOfDay, duration === 'until' ? limit ?? start : start + Number(duration));
+  const end = ScheduleEngine.down(Math.min(endOfDay, duration === 'until' ? limit ?? start : start + Number(duration)));
   if (!Number.isFinite(end) || end <= start) return {error: '終了時刻は開始より後、主睡眠の時刻までにしてください。'};
 
   const c = planningContext(start, date, wake);
   const clockForPlan = value => clock(value, boundary);
   const pending = state.tasks.filter(t => !t.done && !isProject(t));
   const allowed = t => !t.planDate || !t.planTime || owned(t);
-  const tasks = pending.filter(t => selected.has(t.id) && (t.essential || ['must','optional'].includes(role(t.lane))) && allowed(t))
+  const tasks = pending.filter(t => selected.has(t.id) && role(t.lane)!=='cognitive' && (t.essential || ['must','optional'].includes(role(t.lane))) && allowed(t))
     .map(t => ({...t, role: t.essential ? 'must' : role(t.lane),
       minimum: Math.min(t.minMinutes ?? 5, t.durationMinutes ?? 15), duration: t.durationMinutes ?? 15,
       category: /リハ|運動|トレーニング/.test(t.title) ? 'rehab' : /勉強|GENUS/i.test(t.title) ? 'study'
         : /返信|レビュー|SNS|調べ物/i.test(t.title) ? 'review' : 'house'}));
-  const cares = pending.filter(t => chosen.has(t.id) && role(t.lane) === 'care' && allowed(t) && CareSearch.legacyHomeName(t.title));
+  const cognitive = pending.filter(t=>selected.has(t.id)&&role(t.lane)==='cognitive'&&allowed(t))
+    .map(t=>({...t,duration:t.durationMinutes??15})).sort((a,b)=>(clockForPlan(a.deadline)??Infinity)-(clockForPlan(b.deadline)??Infinity)||(b.importance??2)-(a.importance??2));
+  const cares = pending.filter(t => chosen.has(t.id) && role(t.lane) === 'care' && allowed(t) && plannerCareName(t.title));
   const events = [...state.calendarEvents.filter(e => e.date === date).map(e => {
       if (e.durationMinutes || e.endTime || e.kind !== 'outing') return e;
       const samples = state.calendarEvents.filter(h => h.date < date && h.durationObserved &&
@@ -1596,12 +1631,12 @@ function makePlan() {
     if (!why && medicalItem && /医療|薬|サプリ|鍼|加圧|酸素カプセル|sgb|tms|新規|初回|検証/i.test(norm(name))) why = '専門家・薬剤・新規検証枠';
     if (!why && /リハ|運動|ロシアン|視床|Perrin|立体動態波|\bRIC\b/i.test(name)) why = '既存の運動制限または保留';
     if (why) return why;
-    return medicalItem ? {label: '確認枠：' + name, note: '確認済みケアの仮置き・実施可否は別途判断'}
-      : {label: name, note: '本人選択・中止可', taskId: calendarEligible(task) ? task.id : null};
+    return medicalItem ? {label: '確認枠：' + name, note: '確認済みケアの仮置き・実施可否は別途判断',parallelOk:canConfirmParallel(name)&&parallelConfirmed.has(task.id)&&calendarEligible(task),previewParent:task.id,parallelMinutes:task.durationMinutes}
+      : {label: name, note: '本人選択・中止可', taskId: calendarEligible(task) ? task.id : null,parallelOk:compatibleCare(name)&&!parallelBlocked.has(task.id),parallelMinutes:task.durationMinutes};
   };
   const result = ScheduleEngine.generate({
-    start, end, boundary, events, tasks, cares, c, mode: choice, wake, dayStart: wake ?? 180,
-    budget: integer(el('cnBudget').value, 0, 4) ?? 1, slot: integer(el('cnSlot').value, 15, 30) === 15 ? 15 : 30,
+    start, end, boundary, events, tasks, cares, cognitive, c, mode: choice, wake, dayStart: wake ?? 180,
+    budget: integer(el('cnBudget').value, 0, 4) ?? 2, slot: integer(el('cnSlot').value, 15, 30) === 15 ? 15 : 30,
     waitLimit: integer(el('cnWaitLimit').value, 0, 180) ?? 30, gateCare,
     lunch: el('cnLunch').value, lunchEnd: clockForPlan(el('cnLunchAt').value),
     scalpDone: c.done.some(h => parts(h.title).has('頭皮スター')),
@@ -1617,31 +1652,32 @@ function makePlan() {
     deferredGroups.has(e.optionGroup || e.title))
     .sort((a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time)).slice(0,6);
   if (includeLateTail) result.notices.push('前の生活日の見直し。現在の手帖への反映対象外');
-  if (start !== raw && !includeLateTail) result.notices.push('過ぎた時刻を除き、現在時刻から再計画');
+  if (start !== raw && !includeLateTail) result.notices.push('開始を次の15分刻みに調整（固定予定は元の時刻を維持）');
   return {...result, start, end, date, inputKey: planSignature()};
 }
 function planSignature() {
   return JSON.stringify({
     boardCycle: currentCycle(),
     events: state.calendarEvents, done: state.doneHistory,
-    tasks: state.tasks.map(t => [t.id,t.title,t.lane,t.done,t.planDate,t.planTime,t.durationMinutes,t.minMinutes,t.essential,t.deadline,t.importance]),
-    chosen: [...chosen], selected: [...selected],
+    tasks: state.tasks.map(t => [t.id,t.title,t.lane,t.done,t.planDate,t.planTime,t.durationMinutes,t.minMinutes,t.essential,t.deadline,t.importance,t.scheduleOrigin]),
+    chosen: [...chosen], selected: [...selected], parallelBlocked:[...parallelBlocked],parallelConfirmed:[...parallelConfirmed],
     fields: planFormKeys.map(id => el(id).value),
     checks: ['cnHeat','cnLate','cnStop','cnApproved'].map(id => el(id).checked),
   });
 }
 function renderPlan(result) {
   drawnPlan = result;
-  plan = (result?.rows ?? []).map(({start,end,title,kind,note,taskId,details}) => ({start,end,title,kind,note,taskId,details}));
+  plan = (result?.rows ?? []).map(({start,end,title,kind,note,taskId,details,parallel}) => ({start,end,title,kind,note,taskId,details,parallel}));
   el('cnResult').hidden = !result;
   el('cnPlanRestore').hidden = !previewBefore;
   el('cnApply').disabled = !result || !!result.error || !!result.issues?.length || result.date !== currentCycle();
   if (!result) return;
-  el('cnPlanMeta').textContent = result.error || `${fmt(result.start)} – ${fmt(result.end)} ／ ${['最小限','標準','余力あり'][result.activeLevel]} ／ 家事・生活維持 ${result.houseCount}枠`;
+  el('cnPlanMeta').textContent = result.error || `${fmt(result.start)} – ${fmt(result.end)} ／ ${['最小限','標準','余力あり'][result.activeLevel]} ／ 家事・生活維持 ${result.houseCount}枠 ／ 認知併用 ${result.cognitiveCount??0}件${result.rows.some(r=>r.parallel?.previewOnly)?'（確認枠を含む）':''}`;
   el('cnPlan').innerHTML = plan.map(r => `
     <div class="cn-planrow"><div class="cn-time">${fmt(r.start)}<br>${fmt(r.end)}</div>
     <div class="cn-block ${r.kind}"><strong>${esc(r.title)}</strong><small>${r.end-r.start}分 · ${esc(r.note)}</small>
       ${r.details?.length > 1 ? `<details><summary>移動・待機の内訳</summary>${r.details.map(x => `<small>${esc(x.title)} ${fmt(x.start)}–${fmt(x.end)}</small>`).join('')}</details>` : ''}
+      ${r.parallel?`<div class="cn-parallel"><strong>＋ ${esc(r.parallel.title)}</strong><small>認知タスク併用 ${fmt(r.parallel.start)}–${fmt(r.parallel.end)}（${r.parallel.minutes}分目安・ケアの枠内）${r.parallel.previewOnly?' · 確認枠につき手帖反映なし':''}</small><button type="button" class="cn-defer" data-cn-defer="${esc(r.parallel.taskId)}">今回の併用から外す</button></div>`:''}
       ${r.taskId && ['house','care'].includes(r.kind) ? `<button type="button" class="cn-defer" data-cn-defer="${esc(r.taskId)}">今回の予定から外す</button>` : ''}
     </div></div>`).join('');
   el('cnDeferred').innerHTML = result.error ? '' : [
@@ -1678,14 +1714,14 @@ function apply() {
     return;
   }
   const live = makePlan();
-  const placements = result => JSON.stringify(result.rows.filter(row=>row.taskId).map(row=>[row.taskId,row.start,row.end]));
+  const placements = result => JSON.stringify(result.rows.filter(row=>row.taskId).map(row=>[row.taskId,row.start,row.end,row.parallel??null]));
   if (live.error || live.issues.length || live.inputKey !== candidate.inputKey ||
       placements(live)!==placements(candidate)) {
     setStatus('手帖・条件・現在時刻が変わりました。再生成してください。');
     return;
   }
   const day = candidate.date;
-  const proposed = new Map(plan.filter(r => r.taskId && ['house','care'].includes(r.kind)).map(r => [r.taskId,r]));
+  const proposed = new Map(plan.filter(r => r.taskId && ['house','care'].includes(r.kind)).flatMap(r=>[[r.taskId,r],...(r.parallel?[[r.parallel.taskId,r.parallel]]:[])]));
   const updates = [];
   for (const t of state.tasks) {
     if (t.done || isProject(t)) continue;
@@ -1693,10 +1729,11 @@ function apply() {
     const row = proposed.get(t.id);
     if (row && calendarEligible(t) && (!t.planTime || !t.planDate || previous)) {
       const time = fmt(row.start);
-      if (t.planDate === day && t.planTime === time) continue;
+      if (t.planDate === day && t.planTime === time && (previous?.parallelWith??null)===(row.parallelWith??null)) continue;
       updates.push({t, newDate:day, newTime:time, nextOrigin:{
         day,time,originalDate:previous ? previous.originalDate : t.planDate,
         originalTime:previous ? previous.originalTime : t.planTime,
+        ...(row.parallelWith?{parallelWith:row.parallelWith}:{}),
       }});
     } else if (previous) {
       updates.push({t,newDate:previous.originalDate??null,newTime:previous.originalTime??null,nextOrigin:null});
@@ -1750,12 +1787,12 @@ function persist(){if(!el('cnPersist').checked)return;try{localStorage.setItem(K
 function restore(){try{let j=JSON.parse(localStorage.getItem(KEY_CN)||'null');if(!j)return;el('cnPersist').checked=true;days=validHistory(j.days);historyMeta=j.historyMeta||'端末保存';status();if(j.day===lastDay){el('cnMemo').value=j.memo||'';for(const [id,k] of [['cnState','state'],['cnScore','score'],['cnMode','mode'],['cnPem','pem'],['cnSgb','sgb'],['cnTms','tms'],['cnLunch','lunch'],['cnSleep','sleep'],['cnRhr','rhr'],['cnWake','wake']])if(typeof j[k]==='string')el(id).value=j[k];for (const [id,value] of Object.entries(j.schedule??{})) if(['cnDateForPlan','cnNight','cnBedtime','cnLunchAt','cnFatigue','cnRecentLoad','cnWaitLimit','cnPlanMode'].includes(id)&&typeof value==='string')el(id).value=value;memoConfirmed=new Map(list(j.confirmed));extract();refresh();}}catch(e){}}
 function library(){let q=norm(el('cnSearch').value),cat=el('cnCategory').value;let arr=lib.filter(x=>(!cat||x[1]===cat)&&(!q||norm(x.join(' ')).includes(q)));el('cnLibCount').textContent=`${arr.length} / ${lib.length}項目`;el('cnLibrary').innerHTML=arr.map(x=>{let obs=days.flatMap(d=>d.interventions.filter(i=>norm(i.name)===norm(x[0])||overlaps(i.name,x[0])).map(i=>({...i,date:d.date}))),exact=obs.filter(i=>norm(i.name)===norm(x[0])),st=stats(exact);return `<details class="cn-lib"><summary><span class="cn-kicker">${esc(x[1])} · ${esc(x[2])}</span><strong>${esc(x[0])}</strong><small>${obs.length?'関連記録 '+obs.length+'件（複合含む）':'関連記録なし／未取得'}</small></summary><p>${esc(x[3])}</p><p class="cn-muted">最終関連記録 ${obs.map(i=>i.date).sort().at(-1)||'不明'} · 同名直後採点 ${st.ac}件${st.ac?'（＋'+st.p+' / 0='+st.z+' / −'+st.n+'）':''}</p>${obs.slice(-5).reverse().map(i=>`<div class="cn-item"><span>${esc(i.date)} ${esc(i.name)}</span><span>${scoreText(i.acute)}</span></div>`).join('')}<a class="cn-link" href="https://app.notion.com/p/${sources[x[4]][1]}" target="_blank" rel="noopener noreferrer">参照元 ↗</a></details>`}).join('')||'一致なし';}
 el('cnSources').innerHTML=sources.map(([name,id])=>`<p><a class="cn-link" href="https://app.notion.com/p/${id}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a></p>`).join('');
-el('careLaunch').addEventListener('click',()=>{refresh(!opened);if(!opened){opened=true;restore();}else{el('cnStart').value=fmt(nowMin());invalidate();}tab('Home');dlg.showModal()});el('cnClose').onclick=()=>{persist();dlg.close()};el('cnRefresh').onclick=()=>{refresh(true);invalidate()};for(const k of ['Home','Plan','Care','Match','Info','Settings'])el('cnTab'+k).onclick=()=>tab(k);el('cnHomeRank').onclick=()=>{tab('Care');rank()};el('cnPlanGenerate').onclick=generate;el('cnToSettings').onclick=()=>tab('Settings');el('cnCategory').innerHTML+=[...new Set(lib.map(x=>x[1]))].map(x=>`<option>${esc(x)}</option>`).join('');el('cnCategory').onchange=library;el('cnExtract').onclick=extract;el('cnUseMemoState').onclick=()=>{if(memoState){el('cnState').value=memoState.state;if(memoState.score!==null)el('cnScore').value=memoState.score;renderQuick();invalidate();persist();}};el('cnGenerate').onclick=generate;el('cnRank').onclick=rank;el('cnRunMatch').onclick=match;el('cnApply').onclick=apply;el('cnUndo').onclick=undoApply;el('cnWorse').onclick=()=>{el('cnMode').value='bad';el('cnStart').value=fmt(nowMin());generate()};
-el('cnReplan').onclick=()=>{el('cnStart').value=fmt(nowMin());generate();};
+el('careLaunch').addEventListener('click',()=>{refresh(!opened);if(!opened){opened=true;restore();}else{el('cnStart').value=fmt(Math.ceil(nowMin()/15)*15);invalidate();}tab('Home');dlg.showModal()});el('cnClose').onclick=()=>{persist();dlg.close()};el('cnRefresh').onclick=()=>{refresh(true);invalidate()};for(const k of ['Home','Plan','Care','Match','Info','Settings'])el('cnTab'+k).onclick=()=>tab(k);el('cnHomeRank').onclick=()=>{tab('Care');rank()};el('cnPlanGenerate').onclick=generate;el('cnToSettings').onclick=()=>tab('Settings');el('cnToCareSelection').onclick=()=>{tab('Care');const fold=el('cnCares').closest?.('details');if(fold)fold.open=true;el('cnCares').scrollIntoView({block:'start'});};el('cnCategory').innerHTML+=[...new Set(lib.map(x=>x[1]))].map(x=>`<option>${esc(x)}</option>`).join('');el('cnCategory').onchange=library;el('cnExtract').onclick=extract;el('cnUseMemoState').onclick=()=>{if(memoState){el('cnState').value=memoState.state;if(memoState.score!==null)el('cnScore').value=memoState.score;renderQuick();invalidate();persist();}};el('cnGenerate').onclick=generate;el('cnRank').onclick=rank;el('cnRunMatch').onclick=match;el('cnApply').onclick=apply;el('cnUndo').onclick=undoApply;el('cnWorse').onclick=()=>{el('cnMode').value='bad';el('cnStart').value=fmt(Math.ceil(nowMin()/15)*15);generate()};
+el('cnReplan').onclick=()=>{el('cnStart').value=fmt(Math.ceil(nowMin()/15)*15);generate();};
 el('cnPlanRestore').onclick=()=>{if(previewBefore){const previous=previewBefore;previewBefore=null;restoredPreview=true;renderPlan(previous);}};
-el('cnPlanMode').onchange=event=>{event.stopPropagation();generate();};el('cnExport').onclick=()=>{if(plan.length)download({format:'care-navigator-plan-v1',day:currentCycle(),plan},'care-plan-'+currentCycle()+'.json')};el('cnCopy').onclick=async()=>{if(!plan.length)return;const txt=plan.map(r=>`${fmt(r.start)}–${fmt(r.end)} ${r.title}`).join('\n');try{await navigator.clipboard.writeText(txt);el('cnCopy').textContent='コピー済み'}catch(e){const ta=document.createElement('textarea');ta.value=txt;dlg.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok){ta.remove();el('cnCopy').textContent='コピー済み'}else{ta.setAttribute('aria-label','コピー用の予定');el('cnCopy').textContent='選択した予定をコピーしてください'}}};el('cnExample').onclick=()=>download({format:'care-navigator-history-v1',days:[{date:'2026-01-01',state:'B1 D1',score:null,sleep:null,rhr:null,interventions:[{name:'（例）実際の記録名',acute:null,delayed:null,late:null}]}]},'care-history-template.json');el('cnHistoryFile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text()),a=Array.isArray(j)?j:j.days;if(!Array.isArray(a))throw Error('days配列が必要です');days=validHistory(a);historyMeta=typeof j.source==='string'?j.source:f.name;if(j.today?.date===currentCycle()&&typeof j.today.memo==='string'&&!el('cnMemo').value){el('cnMemo').value=j.today.memo;extract();}status();match();persist();}catch(e){el('cnHistoryStatus').textContent='読込エラー（前データ保持）：'+e.message}};el('cnCsvLoad').onclick=csvLoad;el('cnForget').onclick=()=>{if(!confirm('保存した履歴・ケアメモを消去します。手帖は変更しません。'))return;try{localStorage.removeItem(KEY_CN)}catch(e){}days=[];historyMeta='';el('cnPersist').checked=false;el('cnMemo').value='';memoConfirmed.clear();extract();status();match()};el('cnSearch').oninput=library;library();
+el('cnPlanMode').onchange=event=>{event.stopPropagation();generate();};el('cnExport').onclick=()=>{if(plan.length)download({format:'care-navigator-plan-v1',day:currentCycle(),plan},'care-plan-'+currentCycle()+'.json')};el('cnCopy').onclick=async()=>{if(!plan.length)return;const txt=plan.map(r=>`${fmt(r.start)}–${fmt(r.end)} ${r.title}${r.parallel?'\n  ＋ '+r.parallel.title+'（併用 '+fmt(r.parallel.start)+'–'+fmt(r.parallel.end)+'）':''}`).join('\n');try{await navigator.clipboard.writeText(txt);el('cnCopy').textContent='コピー済み'}catch(e){const ta=document.createElement('textarea');ta.value=txt;dlg.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok){ta.remove();el('cnCopy').textContent='コピー済み'}else{ta.setAttribute('aria-label','コピー用の予定');el('cnCopy').textContent='選択した予定をコピーしてください'}}};el('cnExample').onclick=()=>download({format:'care-navigator-history-v1',days:[{date:'2026-01-01',state:'B1 D1',score:null,sleep:null,rhr:null,interventions:[{name:'（例）実際の記録名',acute:null,delayed:null,late:null}]}]},'care-history-template.json');el('cnHistoryFile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text()),a=Array.isArray(j)?j:j.days;if(!Array.isArray(a))throw Error('days配列が必要です');days=validHistory(a);historyMeta=typeof j.source==='string'?j.source:f.name;if(j.today?.date===currentCycle()&&typeof j.today.memo==='string'&&!el('cnMemo').value){el('cnMemo').value=j.today.memo;extract();}status();match();persist();}catch(e){el('cnHistoryStatus').textContent='読込エラー（前データ保持）：'+e.message}};el('cnCsvLoad').onclick=csvLoad;el('cnForget').onclick=()=>{if(!confirm('保存した履歴・ケアメモを消去します。手帖は変更しません。'))return;try{localStorage.removeItem(KEY_CN)}catch(e){}days=[];historyMeta='';el('cnPersist').checked=false;el('cnMemo').value='';memoConfirmed.clear();extract();status();match()};el('cnSearch').oninput=library;library();
 dlg.addEventListener('click',e=>{let t=e.target.closest('button');if(!t)return;if(t.dataset.cnState){let a=stateCodes(el('cnState').value);let k=t.dataset.cnState,raw=el('cnState').value;if(a.includes(k)){let re=new RegExp('(^|\\s)'+k+'(?=\\s|$)','g');if(!re.test(raw)){el('cnState').focus();return;}el('cnState').value=raw.replace(re,' ').trim();}else el('cnState').value=(raw+' '+k).trim();renderQuick();invalidate();persist();}else if(t.dataset.cnPick){chosen.add(t.dataset.cnPick);refresh();rank();}else if(t.dataset.cnDefer){selected.delete(t.dataset.cnDefer);chosen.delete(t.dataset.cnDefer);generate();}});
-dlg.addEventListener('change',e=>{const t=e.target;if(t.id==='cnHistoryFile'||t.id==='cnDailyCsv'||t.id==='cnInterCsv')return;if(t.dataset.cnTask)t.checked?selected.add(t.dataset.cnTask):selected.delete(t.dataset.cnTask);else if(t.dataset.cnCare)t.checked?chosen.add(t.dataset.cnCare):chosen.delete(t.dataset.cnCare);else if(t.dataset.cnMemo){let m=memoHits.find(x=>x.id===t.dataset.cnMemo);if(m){t.checked?memoConfirmed.set(m.id,m):memoConfirmed.delete(m.id);refresh();}}else if(t.dataset.cnRole){custom[t.dataset.cnRole]=t.value;try{localStorage.setItem('careNavigator.roles.v1',JSON.stringify(custom))}catch(e){}refresh(true);}else if(t.id==='cnPersist'&&!t.checked){try{localStorage.removeItem(KEY_CN)}catch(e){}}renderQuick();invalidate();persist()});
+dlg.addEventListener('change',e=>{const t=e.target;if(t.id==='cnHistoryFile'||t.id==='cnDailyCsv'||t.id==='cnInterCsv')return;if(t.dataset.cnTask)t.checked?selected.add(t.dataset.cnTask):selected.delete(t.dataset.cnTask);else if(t.dataset.cnCare)t.checked?chosen.add(t.dataset.cnCare):chosen.delete(t.dataset.cnCare);else if(t.dataset.cnParallel){t.checked?parallelBlocked.delete(t.dataset.cnParallel):parallelBlocked.add(t.dataset.cnParallel);try{localStorage.setItem('careNavigator.parallelBlocked.v1',JSON.stringify([...parallelBlocked]))}catch(e){setStatus('併用設定を端末保存できませんでした');}}else if(t.dataset.cnParallelConfirm){t.checked?parallelConfirmed.add(t.dataset.cnParallelConfirm):parallelConfirmed.delete(t.dataset.cnParallelConfirm);try{localStorage.setItem('careNavigator.parallelConfirmed.v1',JSON.stringify([...parallelConfirmed]))}catch(e){setStatus('併用設定を端末保存できませんでした');}}else if(t.dataset.cnMemo){let m=memoHits.find(x=>x.id===t.dataset.cnMemo);if(m){t.checked?memoConfirmed.set(m.id,m):memoConfirmed.delete(m.id);refresh();}}else if(t.dataset.cnRole){custom[t.dataset.cnRole]=t.value;try{localStorage.setItem('careNavigator.roles.v1',JSON.stringify(custom))}catch(e){}refresh(true);}else if(t.id==='cnPersist'&&!t.checked){try{localStorage.removeItem(KEY_CN)}catch(e){}}renderQuick();invalidate();persist()});
 return {refresh};})();
 
 const CareLib=(()=>{
@@ -2110,7 +2147,7 @@ const goals={symptom_relief:'症状軽減',preparation:'活動準備',recovery:'
 let pack=null,adapt={history:[],candidates:[]},selected={},activeDay=null,last=null,board=null,view='input',memoNames=[],memoDay=null;
 const key='careExplorer.private.v1.8';const oldKey='careExplorer.private.v1.7';let prep=new Set(),experience={},equipmentAvailability={};const PREF='careExplorer.discovery.v1';try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');prep=new Set(p.prep||[]);experience=p.experience||{};equipmentAvailability=p.equipmentAvailability||{};}catch{}function savePrefs(){try{localStorage.setItem(PREF,JSON.stringify({prep:[...prep],experience,equipmentAvailability}))}catch{}}
 function readRoles(){try{return JSON.parse(localStorage.getItem('careNavigator.roles.v1')||'{}')||{}}catch{return {}}}
-function role(lane){return ({today:'must',next:'optional',later:'ignore',care_today:'care',care_want:'care'})[lane]||readRoles()[lane]||'ignore'}
+function role(lane){return ({today:'must',next:'optional',later:'ignore',care_today:'care',care_want:'care',cognitive:'cognitive'})[lane]||readRoles()[lane]||'ignore'}
 function knownCareName(name){if(CareLib.home.externalLabel(name))return false;const n=q(name);if(pack?.componentIndex){let map=pack.componentIndex.labelMap.find(m=>q(m.sourceLabel)===n);if(map)return map.sourceAccess==='home_history'&&!map.parallelActivity.length&&!map.unresolved.length&&map.components.length>0&&!map.components.some(x=>x==='RIC'||x==='電気頭皮鍼');if(adapt.candidates.some(c=>q(c.name)===n&&c.accessMode==='home_component'&&c.status!=='held'))return true;}return ['ツボケア','背中ケア','vns','etns','ons','genus','pbm','mcc','teas','lipus','水素磁気','水素','通常瞑想','瞑想','hrv-bf','bf','gvs','tacs','tdcs','trns','pemf'].includes(n);}
 function collectBoard(){const d=currentCycle(),h=state.doneHistory.filter(x=>x.cycle===d&&role(x.lane)==='care');const tasks=state.tasks.filter(x=>!x.done&&x.kind!=='project');let done=[...new Map(h.map(x=>[q(x.title),x.title])).values()];return{date:d,done,pending:tasks.filter(x=>['must','optional'].includes(role(x.lane))).length,carePending:tasks.filter(x=>role(x.lane)==='care'&&knownCareName(x.title)).map(x=>x.title),events:state.calendarEvents.filter(x=>x.date===d)};}
 function validate(p){if(p?.version!=='1.8')throw Error('v1.8同梱の個人用JSONを読み込んでください（旧データは変更しません）。');if(!p||p.format!=='care-explorer-private-v1'||!Array.isArray(p.catalog?.candidates)||!Array.isArray(p.history?.days))throw Error('対応する個人データ形式ではありません。');if(p.catalog.candidates.length>5000||p.history.days.length>5000)throw Error('データ件数が上限を超えました。');let ids=new Set;for(const c of p.catalog.candidates){if(!c||typeof c.id!=='string'||!c.id||typeof c.name!=='string'||typeof c.protocol!=='string'||ids.has(c.id))throw Error('候補ID・名称・重複を確認してください。');ids.add(c.id)}for(const d of p.history.days){if(!d||typeof d.date!=='string'||!Array.isArray(d.interventions)||d.interventions.length>500)throw Error('履歴形式が不正です。');}if(new Set(p.history.days.map(d=>d.date)).size!==p.history.days.length)throw Error('日付の重複があります。');if(p.timeline){let t=p.timeline;if(t.format!=='care-timeline-derived-v1'||!Array.isArray(t.history)||!Array.isArray(t.candidates)||t.history.length>20000||t.candidates.length>5000)throw Error('時系列形式が不正です。');let protocols=new Set;for(const c of t.candidates){if(!c?.id||ids.has(c.id)||typeof c.name!=='string'||typeof c.protocol!=='string')throw Error('時系列候補の重複・形式不正');ids.add(c.id);protocols.add(c.protocol)}let rec=new Set;for(const r of t.history){if(!r?.id||rec.has(r.id)||!protocols.has(r.protocol)||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!Number.isFinite(Date.parse(r.timestamp))||(r.y!=null&&(!Number.isInteger(r.y)||Math.abs(r.y)>3)))throw Error('時系列記録の形式不正');rec.add(r.id)}}if(p.componentIndex?.format!=='care-components-v1'||!Array.isArray(p.componentIndex.history)||!Array.isArray(p.componentIndex.candidates)||!Array.isArray(p.componentIndex.labelMap))throw Error('成分分離データがありません。新版JSONを選んでください。');let ci=p.componentIndex;if(ci.history.length>30000||ci.candidates.length>5000||ci.labelMap.length>5000)throw Error('成分データが大きすぎます。');const cps=new Set(ci.candidates.map(c=>c.protocol));if(cps.size!==ci.candidates.length||ci.history.some(r=>!cps.has(r.protocol)||!r.parentId||!Number.isFinite(r.componentWeight)||r.componentWeight<=0||r.componentWeight>1))throw Error('成分データ形式が不正です。');if(!Array.isArray(p.equipmentInventory)||new Set(p.equipmentInventory.map(x=>x.id)).size!==p.equipmentInventory.length||[...p.catalog.candidates,...ci.candidates].some(c=>(c.equipmentIds??[]).some(id=>!p.equipmentInventory.some(d=>d.id===id))))throw Error('機器照合データの形式不正');return p}

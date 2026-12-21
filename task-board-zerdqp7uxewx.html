@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#292235"/><meta name="navigator-version" content="2.0.1"/><title>油屋の帳場 — 今日のやること手帖 v2.1（Navigator v2.0.1）</title>
+<html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#292235"/><meta name="navigator-version" content="3.1"/><title>油屋の帳場 — 今日のやること手帖（Navigator v3.1）</title>
 <style>
 :root{color-scheme:light dark;--bg:#f8fafc;--surface:#fff;--sub:#f1f5f9;--ink:#1d2939;--muted:#68778b;--line:#dfe5ed;--accent:#267c70;--tint:#e7f5f0;--shadow:0 8px 24px rgba(30,41,59,.06)}
 @media(prefers-color-scheme:dark){:root{--bg:#151a20;--surface:#20262f;--sub:#2a323d;--ink:#edf1f6;--muted:#a3b0c0;--line:#3b4653;--accent:#6cc5ad;--tint:#24483f;--shadow:none}}
@@ -593,6 +593,45 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 #careDialog .cn-pending p{margin:6px 0;font-size:12px}
 #careDialog .cn-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 #careDialog #cnResult{margin-top:8px}
+</style><style>
+#careDialog #v3Builder{padding:12px 0;border-top:1px solid #d7cbb9;margin-top:12px}
+#careDialog .v3-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px}
+#careDialog .v3-heading strong{font-size:17px}#careDialog .v3-heading span{font-size:12px;color:#675847}
+#careDialog .v3-actions{display:flex;gap:8px;margin:8px 0}#careDialog .v3-actions button{min-height:40px;flex:1}
+#careDialog .v3-group{margin:10px 0}#careDialog .v3-group h4{font-size:14px;margin:10px 0 6px;color:#5d4033}
+#careDialog .v3-group h4 small{font-size:11px;color:#706458;font-weight:normal}
+#careDialog .v3-pick{display:flex;align-items:center;gap:10px;padding:11px 9px;min-height:48px;border:1px solid #d4c6b3;background:#fffaf0;border-radius:9px;margin:5px 0;cursor:pointer}
+#careDialog .v3-pick:has(input:checked){background:#f1e7d5;border-color:#9b7154}
+#careDialog .v3-pick input{flex:0 0 auto;width:21px;height:21px;accent-color:#31594f}
+#careDialog .v3-pick span{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+#careDialog .v3-pick span small{display:block;font-size:11px;font-weight:400;color:#675e51;margin-top:3px}
+#careDialog .v3-pick>small{white-space:nowrap;color:#68594b}
+#careDialog .v3-estimate{background:#eee7d9;border-left:3px solid #9d7150;border-radius:4px;padding:10px;font-size:12px;margin:12px 0;line-height:1.5}
+#careDialog .v3-states{display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+#careDialog .v3-states button{min-height:42px}
+#careDialog #cnPagePlan>.cn-section>label{display:block}
+#careDialog #cnPagePlan .cn-planrow{overflow-wrap:anywhere}
+@media(max-width:390px){#careDialog .v3-heading{align-items:flex-start;flex-direction:column}#careDialog .v3-pick{padding:10px 6px}}
+#careDialog .v3-adjustment{padding:10px;margin:12px 0;border:1px solid #d7c5a7;border-radius:8px;background:#fff7e8;font-size:13px}#careDialog .v3-adjustment button{display:block;width:100%;min-height:44px;margin:6px 0;text-align:left}#careDialog .v3-adjustment p{margin:5px 0}</style><style id="v31MobileUX">
+#careDialog .v31-care-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}
+#careDialog .v31-live-status{font-size:12px;color:#4b5b52;padding:8px 2px}
+#careDialog #v31MoreCare{margin-top:8px}
+#careDialog #v31MoreCare>summary{min-height:44px;display:flex;align-items:center;padding:10px;border:1px solid #d4c6b3;border-radius:7px;cursor:pointer}
+#careDialog #cnResult{scroll-margin-top:60px}
+@media(max-width:600px){
+ #careDialog #cnPagePlan>.cn-section>h3{margin:0 0 3px;font-size:17px}
+ #careDialog #cnPagePlan>.cn-section>p.cn-muted{margin-bottom:6px!important;font-size:12px}
+ #careDialog .cn-fatigue{padding:8px 9px;margin:7px 0}
+ #careDialog .cn-fatigue-buttons{gap:4px}
+ #careDialog .cn-fatigue-buttons button{min-width:0;min-height:48px;flex:1;padding:5px 2px}
+ #careDialog .cn-fatigue-buttons small{font-size:10px}
+ #careDialog #v3Builder .v3-heading{margin-top:10px}
+ #careDialog #v3Builder .v3-pick{min-height:48px;padding:9px 10px}
+ #careDialog #v3Builder .v3-actions button{min-height:44px}
+ #careDialog #v3Builder #v3Estimate{font-size:12px}
+ #careDialog #cnResult{padding:12px 10px;margin-top:10px}
+ #careDialog #cnResult #cnApply{min-height:48px}
+}
 </style></head><body>
 <div class="app" id="app">
 <header class="top bathhouse-hero"><div class="hero-copy"><h1>今日のやること手帖</h1>
@@ -624,9 +663,18 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 </div></dialog>
 
 <button id="careLaunch" type="button">＋ 予定作成・ケア候補</button>
-<dialog aria-labelledby="cnTitle" id="careDialog"><header><div><div class="cn-brand">油屋のやること手帖 / v2.1</div><h2 id="cnTitle">Care Navigator</h2></div><div class="cn-row"><button aria-label="設定" id="cnTabSettings" type="button">設定</button><button id="cnClose" type="button">閉じる ×</button></div></header><div class="cn-body">
+<dialog aria-labelledby="cnTitle" id="careDialog"><header><div><div class="cn-brand">油屋のやること手帖 / v3.0</div><h2 id="cnTitle">Care Navigator</h2></div><div class="cn-row"><button aria-label="設定" id="cnTabSettings" type="button">設定</button><button id="cnClose" type="button">閉じる ×</button></div></header><div class="cn-body">
 <section aria-labelledby="cnTabHome" hidden="" id="cnPageHome" role="tabpanel"><div class="cn-date"><span id="cnHomeDate"></span><button id="cnRefresh" type="button">再取得</button></div><div class="cn-summary"><div><div class="cn-count" id="cnPendingCount">—</div><span>残タスク</span></div><div><div class="cn-count" id="cnCareCount">—</div><span>実施済みケア</span></div><div hidden=""><div class="cn-count" id="cnHomeScore">—</div><span>朝体調 / 10</span></div></div><p class="cn-status" id="cnSync"></p><div class="cn-section cn-actions"><h3>これから</h3><button class="cn-primary cn-wide" hidden="" id="cnGenerate" type="button">スケジュールを組む</button><button class="cn-wide" hidden="" id="cnHomeRank" type="button">次のケア候補を見る</button></div><details class="cn-fold"><summary>実施済み・完了履歴</summary><div id="cnCompleted"></div></details><p class="cn-muted">予定は達成目標ではありません。状態未確認・悪化時は追加負荷を控えます。</p></section>
-<section aria-labelledby="cnTabPlan" id="cnPagePlan" role="tabpanel"><div class="cn-section"><h3>今日のスケジュール</h3><p class="cn-muted" style="margin:0 0 10px">疲労度と時間を選ぶだけ。必要な生活タスクを先に組みます。</p><div class="cn-fatigue"><strong>今の疲労度</strong><div class="cn-fatigue-buttons"><button aria-label="疲労度 1 軽い・なし" aria-pressed="false" data-fatigue="1" type="button">1<small>軽い・なし</small></button><button aria-label="疲労度 2 軽め" aria-pressed="false" data-fatigue="2" type="button">2<small>軽め</small></button><button aria-label="疲労度 3 中程度" aria-pressed="false" data-fatigue="3" type="button">3<small>中程度</small></button><button aria-label="疲労度 4 強い" aria-pressed="false" data-fatigue="4" type="button">4<small>強い</small></button><button aria-label="疲労度 5 休息" aria-pressed="false" data-fatigue="5" type="button">5<small>休息</small></button></div><p class="cn-muted" id="cnFatigueHint">未評価：控えめな案を生成します</p><div class="cn-quick-safety"><button type="button" data-pem-quick="1" aria-pressed="false">PEM・悪化あり</button><button type="button" data-stop-quick="1" aria-pressed="false">中止・安全上の懸念</button></div><select aria-label="現在の疲労度" hidden="" id="cnFatigue"><option value="">未確認</option><option value="1">1 ほぼなし</option><option value="2">2 軽い</option><option value="3">3 中等度</option><option value="4">4 強い</option><option value="5">5 休息を要する</option></select></div><label>計画時間<select id="cnDuration"><option value="60">1時間</option><option value="90">1.5時間</option><option selected="" value="120">2時間</option><option value="180">3時間</option><option value="240">4時間</option><option value="360">6時間</option><option value="until">終了時刻まで</option></select></label><button class="cn-primary cn-wide" id="cnPlanGenerate" type="button">予定を作成する</button><details class="cn-fold"><summary>タスク・安全条件・ケアの設定（任意）</summary><h3>残タスク</h3><p class="cn-muted">今日やるタスクを先に配置。認知タスクは併用可能なケアに重ねます。残りは次回の計画対象です。</p><button hidden="" id="cnToCareSelection" type="button">併用するボディケアを選ぶ</button><div class="cn-list" id="cnTasks"></div><div class="cn-grid"><label>開始時刻（次の15分刻み）<input id="cnStart" step="900" type="time"/></label><label>終了時刻（任意）<input id="cnEnd" type="time" value="02:30"/></label><label>家事・生活枠の上限（疲労で調整）<select id="cnBudget"><option value="0">0枠</option><option value="1">1枠</option><option value="2">2枠</option><option value="3">3枠</option><option selected="" value="4">4枠</option></select></label><label>ケア・休息枠<select id="cnSlot"><option value="15">15分</option><option selected="" value="30">30分</option></select></label></div>
+<section aria-labelledby="cnTabPlan" id="cnPagePlan" role="tabpanel"><div class="cn-section"><h3>今日のスケジュール</h3><p class="cn-muted" style="margin:0 0 10px">時間とタスクをタップで選択。順序・休息・認知併用は自動調整します。</p><div class="cn-fatigue"><strong>今の疲労度</strong><div class="cn-fatigue-buttons"><button aria-label="疲労度 1 軽い・なし" aria-pressed="false" data-fatigue="1" type="button">1<small>軽い・なし</small></button><button aria-label="疲労度 2 軽め" aria-pressed="false" data-fatigue="2" type="button">2<small>軽め</small></button><button aria-label="疲労度 3 中程度" aria-pressed="false" data-fatigue="3" type="button">3<small>中程度</small></button><button aria-label="疲労度 4 強い" aria-pressed="false" data-fatigue="4" type="button">4<small>強い</small></button><button aria-label="疲労度 5 休息" aria-pressed="false" data-fatigue="5" type="button">5<small>休息</small></button></div><p class="cn-muted" id="cnFatigueHint">未評価：控えめな案を生成します</p><div class="cn-quick-safety"><button type="button" data-pem-quick="1" aria-pressed="false">PEM・悪化あり</button><button type="button" data-stop-quick="1" aria-pressed="false">中止・安全上の懸念</button></div><select aria-label="現在の疲労度" hidden="" id="cnFatigue"><option value="">未確認</option><option value="1">1 ほぼなし</option><option value="2">2 軽い</option><option value="3">3 中等度</option><option value="4">4 強い</option><option value="5">5 休息を要する</option></select></div><label>計画時間<select id="cnDuration"><option value="60">1時間</option><option value="90">1.5時間</option><option selected="" value="120">2時間</option><option value="180">3時間</option><option value="240">4時間</option><option value="360">6時間</option><option value="until">終了時刻まで</option></select></label><section id="v3Builder" aria-label="タップで予定を組む">
+ <div class="v3-heading"><strong>入れたい作業を選ぶ</strong><span id="v3Summary" role="status">選択内容を確認中</span></div>
+ <p class="cn-muted">必要なタスクは自動で外しません。時間不足なら残りと調整案を表示します。</p>
+ <details class="cn-fold"><summary>体調・Stateを詳しく選ぶ（任意）</summary><div id="v3StatePicker" class="v3-states"></div><p class="cn-muted">PEM・脱力などは休息と順序の提案に使用します。選択タスクを自動削除しません。</p></details>
+ <div class="v3-actions"><button type="button" id="v3SelectRequired">今日やるを選択</button><button type="button" id="v3ClearSelection">選択を解除</button></div>
+ <div id="v3TaskPicker" class="v3-picker"></div>
+ <div class="v31-care-head"><strong>おすすめのケア</strong><span id="v3CareCount"></span></div><div id="v3CarePicker" class="v3-picker"></div>
+ 
+ <div id="v3Estimate" class="v3-estimate" role="status"></div>
+ </section><button class="cn-primary cn-wide" id="cnPlanGenerate" type="button">配置案を再計算する</button><details class="cn-fold"><summary>詳細設定・従来の一覧（任意）</summary><h3>残タスク</h3><p class="cn-muted">今日やるタスクを先に配置。認知タスクは併用可能なケアに重ねます。残りは次回の計画対象です。</p><button hidden="" id="cnToCareSelection" type="button">併用するボディケアを選ぶ</button><div class="cn-list" id="cnTasks"></div><div class="cn-grid"><label>開始時刻（次の15分刻み）<input id="cnStart" step="900" type="time"/></label><label>終了時刻（任意）<input id="cnEnd" type="time" value="02:30"/></label><label>家事・生活枠の上限（疲労で調整）<select id="cnBudget"><option value="0">0枠</option><option value="1">1枠</option><option value="2">2枠</option><option value="3">3枠</option><option selected="" value="4">4枠</option></select></label><label>ケア・休息枠<select id="cnSlot"><option value="15">15分</option><option selected="" value="30">30分</option></select></label></div>
 <details class="cn-fold"><summary>生活日・回復・外出の詳細</summary>
 <div class="cn-grid">
 <label>生活日（深夜の見直し用）<input id="cnDateForPlan" type="date"/></label>
@@ -636,7 +684,7 @@ body{background:#101727;background-image:linear-gradient(180deg,rgba(9,18,36,.43
 
 <label>直近48時間の高負荷<select id="cnRecentLoad"><option value="">未確認</option><option value="high">あり</option><option value="no">なし（本人確認）</option></select></label>
 <label>任意の待機上限（分）<input id="cnWaitLimit" max="180" min="0" type="number" value="30"/></label>
-</div></details><div class="cn-muted" id="cnFixedList"></div><p class="cn-muted">固定予約は維持。ケア計画が設定した時刻は再計画の対象です。</p><details class="cn-fold"><summary>State・安全条件（必要時）</summary><div class="cn-section"><h3>今の状態</h3><div class="cn-state-summary" id="cnHomeStates"></div><div class="cn-grid"><label hidden="">現在の余力<select id="cnMode"><option value="unknown">未確認</option><option value="normal">通常（本人判断）</option><option value="mid">中程度・やや不調</option><option value="bad">強い不調・回復優先</option></select></label><label>PEMの自己認識<select id="cnPem"><option value="unknown">未確認</option><option value="no">なし（本人確認）</option><option value="yes">あり</option></select></label></div><p class="cn-warning" id="cnSafetySummary" role="status"></p><details class="cn-fold"><summary>State・体調を変更</summary><div id="cnQuickStates"></div><div class="cn-grid"><label>State（現行コード）<input id="cnState" placeholder="例：B1 D1 F2"/></label><label hidden="">朝の体調（任意）<input id="cnScore" max="10" min="0" placeholder="0〜10" step="0.5" type="number"/></label><label hidden="">睡眠時間（任意）<input id="cnSleep" max="24" min="0" step="0.25" type="number"/></label><label hidden="">安静時心拍（任意）<input id="cnRhr" max="180" min="30" type="number"/></label></div></details><details class="cn-fold"><summary>通院・安全条件の詳細</summary><div class="cn-grid"><label>病院SGB（当日）<select id="cnSgb"><option value="unknown">未確認</option><option value="no">なし・中止確認済</option><option value="yes">実施済／予定</option></select></label><label>TMS（当日）<select id="cnTms"><option value="unknown">未確認</option><option value="no">なし・中止確認済</option><option value="yes">実施済／予定</option></select></label><label>昼食・外食後帰宅<select id="cnLunch"><option value="unknown">未確認</option><option value="before">まだ</option><option value="after">終了・帰宅済</option><option value="away">外食・帰宅時刻を指定</option></select></label><label>起床時刻（任意）<input id="cnWake" type="time"/></label></div><label class="cn-chip"><input id="cnHeat" type="checkbox"> 温熱済み</input></label><label class="cn-chip"><input id="cnLate" type="checkbox"> 回復動線開始済み</input></label><label class="cn-item"><input id="cnStop" type="checkbox"><span>急変・医師の中止指示・安全上の懸念あり</span></input></label></details><details><summary>State Matcher用メモ（貼り付け・確認）</summary><textarea id="cnMemo" placeholder="今日の時系列メモを貼り付け。原文は送信されません。"></textarea><button id="cnExtract" type="button">メモの照合候補を抽出</button><div class="cn-muted">一致したケア名を候補として表示。予定・否定・中止も検出し得るため、実施済みを本人が確認してください。</div><div id="cnMemoHits"></div><p class="cn-muted" id="cnMemoState"></p><button hidden="" id="cnUseMemoState" type="button">抽出したStateを反映</button><p class="cn-muted"><a href="https://docs.google.com/document/d/14IVlMAlwF9VIlSL_TYCYWvmi7SGocCsDdke2eSG24XY/edit" rel="noopener noreferrer" target="_blank">元のState Matcherメモを開く</a></p></details></div></details><details class="cn-fold"><summary>併用するボディケア・医療確認</summary><div class="cn-list" id="cnCares"></div><label class="cn-item"><input id="cnApproved" type="checkbox"><span>選択した既存ケアのうち、医療者と確認済みのものだけ仮の確認枠として配置（刺激設定・実施指示ではない）</span></input></label><p class="cn-muted">医療者確認済みの既存ケアのみ確認枠として扱います。認知タスクは選択した通常ケア（休息・集中・刺激等を除く）に併用します。重要なケアを認知作業から守りたい時は、そのケアの併用を外してください。医療ケアは併用も確認済みの場合だけ確認枠に表示し、手帖には自動反映しません。</p></details><div class="cn-muted" id="cnFixedCare"></div><div id="cnRankResult"></div></details><p class="cn-muted" hidden="" id="cnPlanEmpty"></p><button class="cn-primary cn-wide" id="cnRank" type="button">今の治療候補を探す</button></div><section class="cn-card" hidden="" id="cnResult"><h3>これからの予定</h3><label hidden="">案の負荷 <select id="cnPlanMode"><option value="auto">体調に合わせる</option><option value="minimal">最小限</option><option value="standard">標準</option><option value="extra">余力あり</option></select></label><div aria-live="polite" class="cn-muted" id="cnPlanMeta"></div><div id="cnPlan"></div><div class="cn-muted" id="cnDeferred"></div><button id="cnReplan" type="button">今から組み直す</button><button class="cn-primary cn-wide" id="cnApply" type="button">予定を手帖に反映</button><button hidden="" id="cnUndo" type="button">直前の反映を取り消す</button><p class="cn-muted" id="cnApplyStatus">固定予定・完了状態は変更しません。</p><details class="cn-fold"><summary>コピー・再計画・前の案</summary><div class="cn-row"><button id="cnCopy" type="button">予定をコピー</button><button id="cnExport" type="button">予定JSON保存</button><button id="cnWorse" type="button">悪化した → 縮小</button><button hidden="" id="cnPlanRestore" type="button">前の案を見る</button></div></details></section></section>
+</div></details><div class="cn-muted" id="cnFixedList"></div><p class="cn-muted">固定予約は維持。ケア計画が設定した時刻は再計画の対象です。</p><details class="cn-fold"><summary>State・安全条件（必要時）</summary><div class="cn-section"><h3>今の状態</h3><div class="cn-state-summary" id="cnHomeStates"></div><div class="cn-grid"><label hidden="">現在の余力<select id="cnMode"><option value="unknown">未確認</option><option value="normal">通常（本人判断）</option><option value="mid">中程度・やや不調</option><option value="bad">強い不調・回復優先</option></select></label><label>PEMの自己認識<select id="cnPem"><option value="unknown">未確認</option><option value="no">なし（本人確認）</option><option value="yes">あり</option></select></label></div><p class="cn-warning" id="cnSafetySummary" role="status"></p><details class="cn-fold"><summary>State・体調を変更</summary><div id="cnQuickStates"></div><div class="cn-grid"><label>State（現行コード）<input id="cnState" placeholder="例：B1 D1 F2"/></label><label hidden="">朝の体調（任意）<input id="cnScore" max="10" min="0" placeholder="0〜10" step="0.5" type="number"/></label><label hidden="">睡眠時間（任意）<input id="cnSleep" max="24" min="0" step="0.25" type="number"/></label><label hidden="">安静時心拍（任意）<input id="cnRhr" max="180" min="30" type="number"/></label></div></details><details class="cn-fold"><summary>通院・安全条件の詳細</summary><div class="cn-grid"><label>病院SGB（当日）<select id="cnSgb"><option value="unknown">未確認</option><option value="no">なし・中止確認済</option><option value="yes">実施済／予定</option></select></label><label>TMS（当日）<select id="cnTms"><option value="unknown">未確認</option><option value="no">なし・中止確認済</option><option value="yes">実施済／予定</option></select></label><label>昼食・外食後帰宅<select id="cnLunch"><option value="unknown">未確認</option><option value="before">まだ</option><option value="after">終了・帰宅済</option><option value="away">外食・帰宅時刻を指定</option></select></label><label>起床時刻（任意）<input id="cnWake" type="time"/></label></div><label class="cn-chip"><input id="cnHeat" type="checkbox"> 温熱済み</input></label><label class="cn-chip"><input id="cnLate" type="checkbox"> 回復動線開始済み</input></label><label class="cn-item"><input id="cnStop" type="checkbox"><span>急変・医師の中止指示・安全上の懸念あり</span></input></label></details><details><summary>State Matcher用メモ（貼り付け・確認）</summary><textarea id="cnMemo" placeholder="今日の時系列メモを貼り付け。原文は送信されません。"></textarea><button id="cnExtract" type="button">メモの照合候補を抽出</button><div class="cn-muted">一致したケア名を候補として表示。予定・否定・中止も検出し得るため、実施済みを本人が確認してください。</div><div id="cnMemoHits"></div><p class="cn-muted" id="cnMemoState"></p><button hidden="" id="cnUseMemoState" type="button">抽出したStateを反映</button><p class="cn-muted"><a href="https://docs.google.com/document/d/14IVlMAlwF9VIlSL_TYCYWvmi7SGocCsDdke2eSG24XY/edit" rel="noopener noreferrer" target="_blank">元のState Matcherメモを開く</a></p></details></div></details><details class="cn-fold"><summary>併用するボディケア・医療確認</summary><div class="cn-list" id="cnCares"></div><label class="cn-item"><input id="cnApproved" type="checkbox"><span>選択した既存ケアのうち、医療者と確認済みのものだけ仮の確認枠として配置（刺激設定・実施指示ではない）</span></input></label><p class="cn-muted">医療者確認済みの既存ケアのみ確認枠として扱います。認知タスクは選択した通常ケア（休息・集中・刺激等を除く）に併用します。重要なケアを認知作業から守りたい時は、そのケアの併用を外してください。医療ケアは併用も確認済みの場合だけ確認枠に表示し、手帖には自動反映しません。</p></details><div class="cn-muted" id="cnFixedCare"></div><div id="cnRankResult"></div></details><p class="cn-muted" hidden="" id="cnPlanEmpty"></p><button class="cn-primary cn-wide" id="cnRank" type="button">今の治療候補を探す</button></div><section class="cn-card" hidden="" id="cnResult"><h3>これからの予定</h3><label hidden="">案の負荷 <select id="cnPlanMode"><option value="auto">体調に合わせる</option><option value="minimal">最小限</option><option value="standard">標準</option><option value="extra">余力あり</option></select></label><div aria-live="polite" class="cn-muted" id="cnPlanMeta"></div><div id="cnPlan"></div><div class="cn-muted" id="cnDeferred"></div><div id="v3Adjustment" class="v3-adjustment" role="status"></div><button id="cnReplan" type="button">今から組み直す</button><button class="cn-primary cn-wide" id="cnApply" type="button">予定を手帖に反映</button><button hidden="" id="cnUndo" type="button">直前の反映を取り消す</button><p class="cn-muted" id="cnApplyStatus">固定予定・完了状態は変更しません。</p><details class="cn-fold"><summary>コピー・再計画・前の案</summary><div class="cn-row"><button id="cnCopy" type="button">予定をコピー</button><button id="cnExport" type="button">予定JSON保存</button><button id="cnWorse" type="button">悪化した → 縮小</button><button hidden="" id="cnPlanRestore" type="button">前の案を見る</button></div></details></section></section>
 <section aria-labelledby="cnTabCare" hidden="" id="cnPageCare" role="tabpanel"><h3>次の30分の参考候補</h3><p class="cn-muted">手帖・類似日の観察を比較。未確認の刺激・新規条件を自動実施しません。</p></section>
 <section aria-labelledby="cnTabInfo" hidden="" id="cnPageInfo" role="tabpanel"><h3>治療探索</h3><label class="cn-searchlabel">治療名・分類・State<input id="cnSearch" placeholder="治療名・分類・Stateで検索"/></label><label>カテゴリ<select id="cnCategory"><option value="">すべて</option></select></label><p class="cn-muted" id="cnLibCount"></p><div id="cnLibrary"></div></section>
 <section aria-labelledby="cnTabMatch" hidden="" id="cnPageMatch" role="tabpanel"><h3>類似Stateの分析</h3><p class="cn-muted" id="cnMatchStatus"></p><button class="cn-primary cn-wide" id="cnRunMatch" type="button">類似日を照合</button><div id="cnMatches"></div><div id="cnEvidence"></div><p class="cn-muted">観察と因果を分離。未評価は0として扱いません。</p><button id="cnToSettings" type="button">履歴の取込・設定</button></section>
@@ -1500,9 +1548,9 @@ function overlaps(a,b){if(norm(a)===norm(b))return true;const x=parts(a),y=parts
 function confirmedDone(){let x=new Map();for(const h of lastSnapshot?.done||[]){if(role(h.lane)==='care')x.set(norm(h.title),{title:h.title,source:'手帖',time:h.at?new Date(h.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):''})}for(const h of memoConfirmed.values()){const key=norm(h.title);if(!x.has(key))x.set(key,{title:h.title,source:'メモ確認',time:h.time||''});}return [...x.values()]}
 function snap(){const day=currentCycle();return {day,tasks:state.tasks.filter(t=>!isProject(t)&&!t.done).map(t=>({...t})),done:state.doneHistory.filter(h=>h.cycle===day).map(h=>({...h})),events:state.calendarEvents.filter(e=>e.date===day).map(e=>({...e})),lanes:defs.map(d=>({...d}))}}
 function setStatus(s){el('cnApplyStatus').textContent=s}
-function invalidate(){plan=[];el('cnResult').hidden=true;el('cnRankResult').innerHTML='';el('cnFixedCare').textContent='';}
+function invalidate(){plan=[];el('cnResult').hidden=true;el('cnRankResult').innerHTML='';el('cnFixedCare').textContent='';scheduleV31Preview();}
 function resetDay(day){if(lastDay===day)return;lastDay=day;drawnPlan=null;previewBefore=null;restoredPreview=false;for(const id of ['cnDateForPlan','cnNight','cnLunchAt','cnFatigue','cnRecentLoad'])el(id).value='';el('cnBedtime').value='03:00';el('cnPlanMode').value='auto';memoConfirmed.clear();memoHits=[];memoState=null;for(const id of ['cnState','cnScore','cnSleep','cnRhr','cnWake','cnMemo'])el(id).value='';for(const id of ['cnMode','cnPem','cnSgb','cnTms','cnLunch'])el(id).value='unknown';for(const id of ['cnStop','cnHeat','cnLate','cnApproved'])el(id).checked=false;el('cnMemoHits').innerHTML='';el('cnMemoState').textContent='';el('cnUseMemoState').hidden=true;el('cnStart').value=fmt(Math.ceil(nowMin()/15)*15);chosen.clear();undo=null;el('cnUndo').hidden=true;invalidate();}
-function refresh(reset=false){if(!ready){el('cnSync').textContent='手帖を初期化中です。再取得してください。';return;}const s=snap();if(lastDay!==s.day){resetDay(s.day);reset=true;}const previousTasks=new Map((lastSnapshot?.tasks??[]).map(t=>[t.id,t]));lastSnapshot=s;const ts=s.tasks,valid=new Set(ts.map(t=>t.id));selected=new Set([...selected].filter(x=>valid.has(x)));chosen=new Set([...chosen].filter(x=>valid.has(x)));if(reset)selected=new Set(ts.filter(t=>t.essential||['must','cognitive'].includes(role(t.lane))).map(t=>t.id));else for(const t of ts)if((!previousTasks.has(t.id)||role(previousTasks.get(t.id).lane)!==role(t.lane))&&(t.essential||['must','cognitive'].includes(role(t.lane))))selected.add(t.id);const pending=ts.filter(t=>t.essential||['must','optional','cognitive'].includes(role(t.lane))),care=ts.filter(t=>role(t.lane)==='care'&&plannerCareName(t.title)),done=confirmedDone();for(const t of care)if(t.lane==='care_today'&&!medical(t.title)&&!attentionCare(t.title)&&(reset||!previousTasks.has(t.id)||previousTasks.get(t.id).lane!==t.lane)&&!done.some(h=>overlaps(h.title,t.title)))chosen.add(t.id);el('cnPendingCount').textContent=pending.length;el('cnCareCount').textContent=done.length;el('cnSync').textContent=`${fmt(nowMin())} 取得 · メモ確認 ${memoConfirmed.size}件（手帖3時区切り）`;el('cnCompleted').innerHTML=done.length?done.map(h=>`<div class="cn-item"><span class="cn-tag">${esc(h.source)}</span><span>${esc(h.title)}</span><span class="cn-muted">${esc(h.time)}</span></div>`).join(''):'<p class="cn-muted">今日のケア完了記録なし（未記録の実施は不明）</p>';el('cnTasks').innerHTML=pending.length?pending.map(t=>`<label class="cn-item"><input type="checkbox" data-cn-task="${esc(t.id)}" ${selected.has(t.id)?'checked':''}><span>${esc(t.title)}</span><span class="cn-tag">${t.planDate===s.day&&t.planTime?esc(t.planTime)+(owned(t)?' · 再計画可':' · 固定'):role(t.lane)==='cognitive'?'認知・併用のみ':t.essential?'生活維持':role(t.lane)==='must'?'今日':'余力'}</span></label>`).join(''):'<p class="cn-muted">残タスクなし</p>';el('cnCares').innerHTML=care.length?care.map(t=>{let d=done.find(h=>overlaps(h.title,t.title));if(d)chosen.delete(t.id);return `<label class="cn-item"><input type="checkbox" data-cn-care="${esc(t.id)}" ${chosen.has(t.id)?'checked':''} ${d?'disabled':''}><span>${esc(t.title)}</span><span class="cn-tag">${d?'重複確認':esc(laneLabel(t.lane))}</span></label>${compatibleCare(t.title)&&calendarEligible(t)?`<label class="cn-parallel-toggle"><input type="checkbox" data-cn-parallel="${esc(t.id)}" ${parallelBlocked.has(t.id)?'':'checked'}>認知タスク併用可</label>`:canConfirmParallel(t.title)&&calendarEligible(t)?`<label class="cn-parallel-toggle"><input type="checkbox" data-cn-parallel-confirm="${esc(t.id)}" ${parallelConfirmed.has(t.id)?'checked':''}>認知併用も確認済み（確認枠のみ）</label>`:''}`}).join(''):'<p class="cn-muted">手帖に未完了のケア候補なし</p>';el('cnFixedList').textContent=[...s.events.filter(e=>ScheduleEngine.booking(e.bookingStatus)==='fixed'&&!ScheduleEngine.canceled(e)).map(e=>`${e.time} ${e.title}（${e.durationMinutes ? e.durationMinutes+'分' : e.endTime ? e.endTime+'まで' : '時間未確認'}）`),...ts.filter(t=>t.planDate===s.day&&t.planTime).map(t=>`${t.planTime} ${t.title}（${owned(t)?'再計画可':'既存タスク'}）`)].join(' ／ ')||'固定予定なし';el('cnMappings').innerHTML=s.lanes.filter(l=>!roles[l.key]).map(l=>`<label class="cn-item"><span>${esc(l.label)}</span><select data-cn-role="${esc(l.key)}">${[['ignore','対象外'],['must','必須家事'],['optional','余力タスク'],['care','ケア候補']].map(([k,v])=>`<option value="${k}" ${role(l.key)===k?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')||'<p class="cn-muted">追加列なし</p>';renderQuick();}
+function refresh(reset=false){if(!ready){el('cnSync').textContent='手帖を初期化中です。再取得してください。';return;}const s=snap();if(lastDay!==s.day){resetDay(s.day);reset=true;}const previousTasks=new Map((lastSnapshot?.tasks??[]).map(t=>[t.id,t]));lastSnapshot=s;const ts=s.tasks,valid=new Set(ts.map(t=>t.id));selected=new Set([...selected].filter(x=>valid.has(x)));chosen=new Set([...chosen].filter(x=>valid.has(x)));if(reset&&!v3Preferred.size){selected=new Set(ts.filter(t=>t.essential||role(t.lane)==='must').map(t=>t.id));v3Preferred.add('initialized');}else for(const t of ts)if((!previousTasks.has(t.id)||role(previousTasks.get(t.id).lane)!==role(t.lane))&&(t.essential||['must','cognitive'].includes(role(t.lane))))selected.add(t.id);const pending=ts.filter(t=>t.essential||['must','optional','cognitive'].includes(role(t.lane))),care=ts.filter(t=>role(t.lane)==='care'&&plannerCareName(t.title)),done=confirmedDone();for(const t of care)if(!v3Preferred.has('initialized')&&t.lane==='care_today'&&!medical(t.title)&&!attentionCare(t.title)&&!done.some(h=>overlaps(h.title,t.title)))chosen.add(t.id);el('cnPendingCount').textContent=pending.length;el('cnCareCount').textContent=done.length;el('cnSync').textContent=`${fmt(nowMin())} 取得 · メモ確認 ${memoConfirmed.size}件（手帖3時区切り）`;el('cnCompleted').innerHTML=done.length?done.map(h=>`<div class="cn-item"><span class="cn-tag">${esc(h.source)}</span><span>${esc(h.title)}</span><span class="cn-muted">${esc(h.time)}</span></div>`).join(''):'<p class="cn-muted">今日のケア完了記録なし（未記録の実施は不明）</p>';el('cnTasks').innerHTML=pending.length?pending.map(t=>`<label class="cn-item"><input type="checkbox" data-cn-task="${esc(t.id)}" ${selected.has(t.id)?'checked':''}><span>${esc(t.title)}</span><span class="cn-tag">${t.planDate===s.day&&t.planTime?esc(t.planTime)+(owned(t)?' · 再計画可':' · 固定'):role(t.lane)==='cognitive'?'認知・併用のみ':t.essential?'生活維持':role(t.lane)==='must'?'今日':'余力'}</span></label>`).join(''):'<p class="cn-muted">残タスクなし</p>';el('cnCares').innerHTML=care.length?care.map(t=>{let d=done.find(h=>overlaps(h.title,t.title));if(d)chosen.delete(t.id);return `<label class="cn-item"><input type="checkbox" data-cn-care="${esc(t.id)}" ${chosen.has(t.id)?'checked':''} ${d?'disabled':''}><span>${esc(t.title)}</span><span class="cn-tag">${d?'重複確認':esc(laneLabel(t.lane))}</span></label>${compatibleCare(t.title)&&calendarEligible(t)?`<label class="cn-parallel-toggle"><input type="checkbox" data-cn-parallel="${esc(t.id)}" ${parallelBlocked.has(t.id)?'':'checked'}>認知タスク併用可</label>`:canConfirmParallel(t.title)&&calendarEligible(t)?`<label class="cn-parallel-toggle"><input type="checkbox" data-cn-parallel-confirm="${esc(t.id)}" ${parallelConfirmed.has(t.id)?'checked':''}>認知併用も確認済み（確認枠のみ）</label>`:''}`}).join(''):'<p class="cn-muted">手帖に未完了のケア候補なし</p>';el('cnFixedList').textContent=[...s.events.filter(e=>ScheduleEngine.booking(e.bookingStatus)==='fixed'&&!ScheduleEngine.canceled(e)).map(e=>`${e.time} ${e.title}（${e.durationMinutes ? e.durationMinutes+'分' : e.endTime ? e.endTime+'まで' : '時間未確認'}）`),...ts.filter(t=>t.planDate===s.day&&t.planTime).map(t=>`${t.planTime} ${t.title}（${owned(t)?'再計画可':'既存タスク'}）`)].join(' ／ ')||'固定予定なし';el('cnMappings').innerHTML=s.lanes.filter(l=>!roles[l.key]).map(l=>`<label class="cn-item"><span>${esc(l.label)}</span><select data-cn-role="${esc(l.key)}">${[['ignore','対象外'],['must','必須家事'],['optional','余力タスク'],['care','ケア候補']].map(([k,v])=>`<option value="${k}" ${role(l.key)===k?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')||'<p class="cn-muted">追加列なし</p>';renderQuick();v3RenderPicker();}
 function syncFatigue(){const v=el('cnFatigue').value;for(const b of dlg.querySelectorAll('[data-fatigue]'))b.setAttribute('aria-pressed',String(b.dataset.fatigue===v));for(const b of dlg.querySelectorAll('[data-pem-quick]'))b.setAttribute('aria-pressed',String(el('cnPem').value==='yes'));for(const b of dlg.querySelectorAll('[data-stop-quick]'))b.setAttribute('aria-pressed',String(el('cnStop').checked));el('cnFatigueHint').textContent=v?['','ほぼなし','軽い','中程度','強い','休息が必要'][Number(v)]:'未評価：控えめな案を生成します';}
 function renderQuick(){syncFatigue();let raw=el('cnState').value,active=stateCodes(raw);el('cnQuickStates').innerHTML=Object.keys(codeNames).map(k=>`<button type="button" class="cn-state" data-cn-state="${k}" aria-pressed="${active.includes(k)}">${k} ${esc(codeNames[k])}</button>`).join('');el('cnHomeStates').textContent=raw||'State 未入力';el('cnHomeScore').textContent=el('cnScore').value||'—';el('cnHomeDate').textContent=lastDay||currentCycle();let c=context();el('cnSafetySummary').textContent=c.stop?'安全上の懸念あり：追加ケア保留':`TMS ${c.tms==='unknown'?'未確認':c.tms==='yes'?'当日あり':'なし確認'} / SGB ${c.sgb==='unknown'?'未確認':c.sgb==='yes'?'当日あり':'なし確認'}${limited(c)?' · 回復優先／条件未確認':''}`;el('cnMatchStatus').textContent=el('cnHistoryStatus').textContent;}
 function extract(){const raw=el('cnMemo').value,lines=raw.split(/\r?\n/);let header=lines.findIndex(l=>/^[\s️⭕〇○■]*(?:20\d{2}[-/])?\d{1,2}[月/\-]\d{1,2}(?:日)?\s+/.test(l));let body=lines;if(header>=0){let h=lines[header].match(/(?:20(\d{2})[-/])?(\d{1,2})[月/\-](\d{1,2})(?:日)?\s+(.*)/);if(h){let ds=currentCycle(),expected=`${h[1]?'20'+h[1]:ds.slice(0,4)}-${String(h[2]).padStart(2,'0')}-${String(h[3]).padStart(2,'0')}`;if(expected!==ds){el('cnMemoState').textContent=`メモの日付 ${expected} は今日 ${ds} と異なります。今日の実施済み情報には反映しません。`;memoHits=[];memoConfirmed.clear();memoState=null;el('cnUseMemoState').hidden=true;el('cnMemoHits').innerHTML='';refresh();invalidate();return;}memoState={state:h[4],score:null};body=lines.slice(header+1);let end=body.findIndex(l=>/^[\s️⭕〇○■]*(?:20\d{2}[-/])?\d{1,2}[月/\-]\d{1,2}(?:日)?\s+/.test(l));if(end>=0)body=body.slice(0,end);}}else memoState=null;let score=body.join('\n').match(/朝の体調(?:スコア)?\s*([0-9]+(?:\.[0-9]+)?)/);if(memoState&&score)memoState.score=Number(score[1]);let hits=[];for(const line of body){let m=line.trim().match(/^(\d{1,2}[:：]\d{2})\s+(.+)/);if(!m)continue;let title=m[2].trim();if(!parts(title).size)continue;hits.push({title,time:m[1].replace('：',':'),id:m[1]+'|'+title});}memoHits=hits;memoConfirmed=new Map([...memoConfirmed].filter(([k])=>hits.some(h=>h.id===k)));el('cnMemoHits').innerHTML=hits.length?hits.map(h=>`<label class="cn-item"><input type="checkbox" data-cn-memo="${esc(h.id)}" ${memoConfirmed.has(h.id)?'checked':''}><span>${esc(h.time+' '+h.title)}</span><span class="cn-tag">実施確認</span></label>`).join(''):'<p class="cn-muted">時刻付きケア記録なし。未実施とは判定しません。</p>';el('cnMemoState').textContent=memoState?`日頭State（現在の状態とは限らない）：${memoState.state} ／ 朝スコア ${memoState.score??'不明'}`:'日付・日頭Stateの抽出なし。';el('cnUseMemoState').hidden=!memoState;refresh();invalidate();persist();}
@@ -1529,9 +1577,30 @@ function stats(rows){const a=rows.filter(x=>finite(x.acute)),p=a.filter(x=>x.acu
 const scoreText=s=>finite(s)?(s>0?'+':'')+s:'未評価';
 function observations(title,ms){let key=norm(title);return ms.flatMap(m=>list(m.d.interventions).filter(i=>norm(i.name)===key).map(i=>({...i,date:m.d.date})));}
 function match(){matchRows=getMatches();el('cnMatches').innerHTML=!stateCodes(el('cnState').value).length?'Stateコードを入力してください。':!days.length?'履歴未接続。':!matchRows.length?'共通Stateのある過去日はありません。':matchRows.map(m=>`<div class="cn-card"><strong>${esc(m.d.date)} · ${esc(m.codes.join(' / '))}</strong><p class="cn-muted">一致度 ${Math.round(m.rank*100)}% ／ 共通 ${esc(m.common.join(' / ')||'大分類のみ')}${m.delta!==null?' ／補助指標あり':''} ／ 朝 ${scoreText(m.d.score)}</p>${list(m.d.interventions).map(i=>`<div class="cn-item"><span>${esc(i.name||'名称不明')}</span><span class="cn-muted">直後 ${scoreText(i.acute)} ／ 12–36h ${scoreText(i.delayed)} ／ 36–60h ${scoreText(i.late)}${i.adverse?' ／ 有害事象記録あり':''}</span></div>`).join('')||'<p class="cn-muted">介入観察未取得</p>'}</div>`).join('');el('cnEvidence').textContent=historyMeta?'データ範囲：'+historyMeta:'';return matchRows;}
-function rank(){refresh();const c=context(),ms=getMatches();let candidates=lastSnapshot.tasks.filter(t=>role(t.lane)==='care'),blocked=[],entries=[];for(const t of candidates){let why=CareSearch.legacyHomeName(t.title)?fixedGate(t.title,c):'自宅で本人が実施できるか未確認';if(why){blocked.push(t.title+'：'+why);continue;}if(limited(c)){blocked.push(t.title+'：追加ケアは本人・医療者確認');continue;}let obs=observations(t.title,ms),st=stats(obs);let related=ms.flatMap(m=>list(m.d.interventions)).filter(i=>overlaps(i.name,t.title)&&norm(i.name)!==norm(t.title));let library=lib.find(x=>overlaps(x[0],t.title));let rel=library?similarity(c.codes,stateCodes(library[2]))||0:0;entries.push({t,st,related:related.length,rel,obs,aux:/ツボケア|背中ケア/.test(t.title)&&parts(t.title).size<=1,medical:medical(t.title)});}
-// Ranking is documentary retrieval: exact-title past observation, not a forecast or clinical eligibility score.
-entries.sort((a,b)=>(a.st.ae>0||a.st.negDelayed>0)-(b.st.ae>0||b.st.negDelayed>0)||(a.aux-b.aux)||(b.st.ac>0)-(a.st.ac>0)||((b.st.mean??-4)-(a.st.mean??-4))||b.st.ac-a.st.ac||b.rel-a.rel||((role(a.t.lane)==='care'&&a.t.lane==='care_today')?0:1)-((b.t.lane==='care_today')?0:1));
+// Shared documentary ranking: exact-title observations on similar-State days, adverse/delayed flags,
+// library State overlap, and existing home-care gates. No fabricated efficacy or clinical clearance.
+function careEvidenceEntries(candidates,c,ms){
+ const entries=candidates.map(t=>{
+  const obs=observations(t.title,ms),st=stats(obs);
+  const library=lib.find(x=>overlaps(x[0],t.title));
+  const rel=library?similarity(c.codes,stateCodes(library[2]))||0:0;
+  const related=ms.flatMap(m=>list(m.d.interventions)).filter(i=>overlaps(i.name,t.title)&&norm(i.name)!==norm(t.title)).length;
+  const aux=/ツボケア|背中ケア/.test(t.title)&&parts(t.title).size<=1;
+  const gate=CareSearch.legacyHomeName(t.title)?fixedGate(t.title,c):'自宅で本人が実施できるか未確認';
+  return {t,st,obs,rel,related,aux,medical:medical(t.title),gate};
+ });
+ entries.sort((a,b)=>(a.st.ae>0||a.st.negDelayed>0)-(b.st.ae>0||b.st.negDelayed>0)||(a.aux-b.aux)||(b.st.ac>0)-(a.st.ac>0)||((b.st.mean??-4)-(a.st.mean??-4))||b.st.ac-a.st.ac||b.rel-a.rel||((a.t.lane==='care_today')?0:1)-((b.t.lane==='care_today')?0:1));
+ for(const e of entries){
+  e.why=e.gate?'条件確認：'+e.gate:e.st.ae||e.st.negDelayed?'過去に悪化・有害事象記録あり':e.st.ac?`類似Stateの同名記録 ${e.st.ac}件・直後平均 ${scoreText(Number(e.st.mean.toFixed(2)))}`:e.rel>0?'State対応資料あり・同名の評価記録なし':'一致する評価記録なし・順位は参考';
+ }
+ return entries;
+}
+function rank(){refresh();const c=context(),ms=getMatches();let candidates=lastSnapshot.tasks.filter(t=>role(t.lane)==='care'),blocked=[];
+let entries=careEvidenceEntries(candidates,c,ms).filter(e=>{
+ if(e.gate){blocked.push(e.t.title+'：'+e.gate);return false;}
+ if(limited(c)){blocked.push(e.t.title+'：追加ケアは本人・医療者確認');return false;}
+ return true;
+});
 let top=[],seen=new Set();for(const e of entries){let grp=[...parts(e.t.title)][0]||norm(e.t.title);if(!seen.has(grp)){seen.add(grp);top.push(e)}if(top.length===5)break;}let fixed=(!c.stop&&!c.late&&c.lunch==='after'&&!c.done.some(h=>parts(h.title).has('頭皮スター')));let fg=fixed?fixedGate('頭皮スター',c):null;el('cnFixedCare').textContent=fixed?(fg?'昼食後固定枠：'+fg:'昼食後の固定ルール：頭皮スター未実施の確認候補。安全性・当日状況を本人確認（自動実施指示なし）。'):'';
 let out=top.length?top.map((e,i)=>`<div class="cn-rank"><div class="cn-kicker">${i+1} ／ ${e.st.ac?'同名の過去観察':'履歴不足・照合候補'}${e.aux?'・補助枠':''}</div><strong>${esc(e.t.title)}</strong><p>${e.st.ac?`類似日内：直後 ${e.st.ac}件（＋${e.st.p}／0=${e.st.z}／−${e.st.n}） 平均 ${scoreText(Number(e.st.mean.toFixed(2)))}（順序尺度の参考）`:'同名の採点なし。効果は推定しない。'} ${e.related?`関連成分を含む別セッション ${e.related}件（別扱い）。`:''}</p><p>遅延採点：12–36h ${e.st.dl}件／36–60h ${e.st.ll}件${e.st.negDelayed?'・陰性あり':''}${e.st.ae?'・有害事象記録あり':''}。${e.medical?'医療者確認済みの日常ケアのみ。':''}</p><button type="button" data-cn-pick="${esc(e.t.id)}">${chosen.has(e.t.id)?'選択済み':'計画候補に選択'}</button></div>`).join(''):'<p>手帖から提示できる追加ケア候補なし。下の過去観察・探索資料は参照専用です。</p>';
 // Actual past sessions not on the board remain references only, with exact session names.
@@ -1580,6 +1649,7 @@ function planningContext(start, date, wake) {
   };
 }
 function makePlan() {
+  return makePlanV3();
   const date = planningDate();
   const {clock, minute, integer} = ScheduleEngine;
   const now = new Date();
@@ -1665,6 +1735,116 @@ function makePlan() {
   if (start !== raw && !includeLateTail) result.notices.push('開始を次の15分刻みに調整（固定予定は元の時刻を維持）');
   return {...result, start, end, date, inputKey: planSignature()};
 }
+
+// v3: user-owned selection and constraint-based placement. The previous planner is retained below makePlan for rollback.
+const v3Preferred=new Set();
+let v3FirstTask=null;
+const v3Category=t=>role(t.lane)==='cognitive'?'cognitive':role(t.lane)==='care'?'care':t.essential||role(t.lane)==='must'?'required':'optional';
+function v3SelectedItems(){return (lastSnapshot?.tasks||[]).filter(t=>!t.done&&!isProject(t)&&(!t.planTime||owned(t))).filter(t=>v3Category(t)==='care'?chosen.has(t.id):selected.has(t.id));}
+function v3RenderPicker(){
+ if(!lastSnapshot)return;
+ const focused=document.activeElement;const focusedAttr=focused?.dataset?.v3Task?'v3Task':focused?.dataset?.v3Care?'v3Care':null;const focusedId=focusedAttr?focused.dataset[focusedAttr]:null;
+ const ts=lastSnapshot.tasks.filter(t=>!t.done&&!isProject(t)&&(!t.planTime||owned(t)));
+ const groups=[['required','今日やる・生活維持'],['cognitive','認知タスク（ケアと並行）'],['optional','余裕があれば']];
+ el('v3TaskPicker').innerHTML=groups.map(([g,label])=>{let arr=ts.filter(t=>v3Category(t)===g);return `<div class="v3-group"><h4>${label}<small> ${arr.filter(t=>selected.has(t.id)).length}/${arr.length}</small></h4>${arr.length?arr.map(t=>`<label class="v3-pick"><input type="checkbox" data-v3-task="${esc(t.id)}" ${selected.has(t.id)?'checked':''}><span>${esc(t.title)}${t.essential?'<small>生活維持</small>':''}</span><small>${Math.ceil((t.durationMinutes??15)/15)*15}分</small></label>`).join(''):'<p class="cn-muted">残タスクなし</p>'}</div>`}).join('');
+ // v3.2: The picker and the original Care/State Matcher share the same evidence-based ranking.
+ // Keep selected items visible independently; never mistake selection for recommendation.
+ const ranked=careEvidenceEntries(ts.filter(t=>v3Category(t)==='care'&&plannerCareName(t.title)),context(),getMatches());
+ const selectedCare=ranked.filter(e=>chosen.has(e.t.id));
+ const recommended=ranked.filter(e=>!chosen.has(e.t.id));
+ const careRow=e=>{const t=e.t,why=e.why;return `<label class="v3-pick"><input type="checkbox" data-v3-care="${esc(t.id)}" ${chosen.has(t.id)?'checked':''}><span>${esc(t.title)}<small>${esc(why)}</small></span><small>${Math.ceil((t.durationMinutes??15)/15)*15}分</small></label>`};
+ const previousOpen=el('v31MoreCare')?.open??false;
+ const main=recommended.slice(0,4),rest=recommended.slice(4);
+ const selection=selectedCare.length?`<div class="v3-group"><h4>選択中のケア <small>${selectedCare.length}件</small></h4>${selectedCare.map(careRow).join('')}</div>`:'';
+ const suggestions=main.length?`<div class="v3-group"><h4>State Matcherの候補</h4>${main.map(careRow).join('')}</div>`:'';
+ const more=rest.length?`<details id="v31MoreCare" ${previousOpen?'open':''}><summary>その他の候補 ${rest.length}件</summary>${rest.map(careRow).join('')}</details>`:'';
+ el('v3CarePicker').innerHTML=ranked.length?selection+suggestions+more:'<p class="cn-muted">手帖に未完了のケア候補なし</p>';
+ el('v3CareCount').textContent=`${selectedCare.length}件選択`;
+ const stateButtons=el('cnQuickStates').innerHTML;el('v3StatePicker').innerHTML=stateButtons;
+ const picks=v3SelectedItems();const budget=Number(el('cnDuration').value)||120;
+ const raw=picks.filter(t=>v3Category(t)!=='cognitive').reduce((s,t)=>s+Math.ceil((t.durationMinutes??15)/15)*15,0);
+ const cog=picks.filter(t=>v3Category(t)==='cognitive').reduce((s,t)=>s+Math.ceil((t.durationMinutes??15)/15)*15,0);
+ el('v3Summary').textContent=`${picks.length}件選択`;
+ el('v3Estimate').textContent=`選択した作業 ${raw}分 ＋ 認知 ${cog}分 ／ 計画 ${budget}分。実際の収まりは配置計算で確認します。`;
+ if(focusedId){const next=[...el('v3Builder').querySelectorAll('[data-v3-task],[data-v3-care]')].find(x=>(x.dataset[focusedAttr]===focusedId));next?.focus({preventScroll:true});}
+}
+function makePlanV3(){
+ const date=planningDate(), now=new Date(), today=currentCycle();
+ const clock=ScheduleEngine.clock, up=ScheduleEngine.up, down=ScheduleEngine.down;
+ const bedtime=ScheduleEngine.minute(el('cnBedtime').value)??180;
+ const endOfDay=bedtime<720?bedtime+1440:bedtime, boundary=endOfDay>1440?endOfDay-1440:0;
+ const raw=clock(el('cnStart').value,boundary);if(raw===null)return {error:'開始時刻を指定してください。'};
+ const actual=now.getHours()*60+now.getMinutes();const current=actual+(date<ymd(now)?1440:0);
+ const start=up(Math.max(raw,current));
+ let limit=clock(el('cnEnd').value,boundary);if(limit!==null&&limit<=start&&ScheduleEngine.minute(el('cnEnd').value)<720&&limit<1440)limit+=1440;
+ const duration=el('cnDuration').value;
+ const end=down(Math.min(endOfDay,duration==='until'?limit??start:start+Number(duration)));
+ if(!Number.isFinite(end)||end<=start)return {error:'計画時間がありません。開始・終了時刻を確認してください。'};
+ const pending=state.tasks.filter(t=>!t.done&&!isProject(t));
+ const allowed=t=>!t.planDate||!t.planTime||owned(t);
+ const items=pending.filter(t=>allowed(t)&&(v3Category(t)==='care'?chosen.has(t.id)&&plannerCareName(t.title):selected.has(t.id)));
+ const required=items.filter(t=>v3Category(t)==='required').sort((a,b)=>(a.id===v3FirstTask?-1:b.id===v3FirstTask?1:0)||(b.essential?1:0)-(a.essential?1:0)||(b.importance??2)-(a.importance??2));
+ const optional=items.filter(t=>v3Category(t)==='optional');
+ const cognitive=items.filter(t=>v3Category(t)==='cognitive');
+ const care=items.filter(t=>v3Category(t)==='care');
+ const c=planningContext(start,date,clock(el('cnWake').value,boundary));
+ const severe=el('cnFatigue').value==='5'||c.pem==='yes'||c.stop||c.codes.includes('B1');
+ const busy=[];const notices=[];const deferred=[];
+ for(const e of state.calendarEvents.filter(x=>x.date===date&&ScheduleEngine.booking(x.bookingStatus)==='fixed'&&!ScheduleEngine.canceled(x))){
+   const a=clock(e.time,boundary), b=e.endTime?clock(e.endTime,boundary):null;
+   if(a===null){notices.push('固定予定「'+e.title+'」の時刻が未確認');continue;}
+   const length=e.durationMinutes?up(e.durationMinutes):b!==null?Math.max(15,b-a):null;
+   if(!length){notices.push('固定予定「'+e.title+'」の所要時間が未確認');continue;}
+   busy.push({start:a,end:a+length,title:e.title,kind:'protected',note:'固定予定・時刻は変更しません'});
+ }
+ for(const t of pending.filter(x=>x.planDate===date&&x.planTime&&!owned(x))){const a=clock(t.planTime,boundary);if(a!==null)busy.push({start:a,end:a+up(t.durationMinutes??15),title:t.title,kind:'protected',note:'既存の固定タスク'});}
+ busy.sort((a,b)=>a.start-b.start);
+ const rows=busy.filter(x=>x.end>start&&x.start<end).map(x=>({...x,start:Math.max(start,x.start),end:Math.min(end,x.end)}));
+ const used=new Set();let cursor=start,lastType='',lastCareBrain=false;
+ const slots=[...required,...care,...optional].sort((a,b)=>a.id===v3FirstTask?-1:b.id===v3FirstTask?1:0);
+ const size=t=>up(Math.max(1,Number(t.durationMinutes)||15));
+ const classify=t=>v3Category(t)==='care'?'care':/脳刺激|tDCS|tACS|tRNS|TMS|VNS|スター|電気刺激/i.test(t.title)?'brain':'house';
+ const canCare=t=>{
+  if(/リハ|運動|トレーニング|\bRIC\b/i.test(t.title))return '運動制限・実施適格性の確認が必要';
+  if(medical(t.title))return '医療・刺激ケアは実施条件の確認が必要（自動配置しません）';
+  if(c.stop&&classify(t)==='brain')return '中止・安全上の懸念';
+  return '';
+ };
+ const freeAt=(at,len)=>!busy.some(x=>at<x.end&&at+len>x.start);
+ const nextFixed=(at)=>Math.min(end,...busy.filter(x=>x.start>at).map(x=>x.start));
+ let steps=0;
+ while(cursor<end&&steps++<100){
+  const collision=busy.find(x=>cursor>=x.start&&cursor<x.end);if(collision){cursor=up(collision.end);lastType='fixed';continue;}
+  const edge=nextFixed(cursor), room=edge-cursor;
+  if(room<15){cursor=up(edge);continue;}
+  let candidate=null;
+  for(const t of slots){if(used.has(t.id))continue;const type=classify(t);if(type==='care'&&canCare(t))continue;
+    if(size(t)>room)continue;
+    if(type==='house'&&lastType==='house')continue;
+    if(type==='brain'&&lastCareBrain)continue;
+    const dl=clock(t.deadline,boundary);if(dl!==null&&cursor+size(t)>dl)continue;
+    candidate=t;break;
+  }
+  if(candidate){const kind=classify(candidate),len=size(candidate);const row={start:cursor,end:cursor+len,title:candidate.title,kind:kind==='house'?'house':'care',note:'本人選択'+(severe?'・体調に合わせ中止・分割を検討':''),taskId:candidate.id};
+    if(kind==='care'&&compatibleCare(candidate.title)&&!parallelBlocked.has(candidate.id)&&!severe&&!c.codes.includes('C3')&&!c.codes.includes('D1')){
+      const t=cognitive.find(x=>!used.has(x.id)&&size(x)<=len);if(t){row.parallel={taskId:t.id,title:t.title,start:cursor,end:cursor+size(t),minutes:t.durationMinutes??15,parallelWith:candidate.id};used.add(t.id);}
+    }
+    rows.push(row);used.add(candidate.id);cursor+=len;lastType=kind==='care'?'care':kind;lastCareBrain=kind==='brain';continue;
+  }
+  // A genuine separator; never pretend an unselected care has been completed.
+  rows.push({start:cursor,end:cursor+15,title:'休息・切替',kind:'rest',note:severe?'体調を確認し、必要ならここで中断':'家事・刺激の連続を避ける'});
+  cursor+=15;lastType='rest';lastCareBrain=false;
+ }
+ for(const t of items.filter(t=>!used.has(t.id))){let reason=medical(t.title)&&v3Category(t)==='care'?'実施条件の確認が必要':v3Category(t)==='cognitive'?'併用可能なケア枠が不足': '時間・固定予定・順序条件のため未配置';deferred.push({id:t.id,title:t.title,minutes:size(t),group:v3Category(t)==='cognitive'?'cognitive':v3Category(t)==='required'?'required':'other',reason});}
+ const unmet=deferred.filter(x=>x.group!=='cognitive'||true);
+ const minMore=deferred.filter(x=>x.group!=='cognitive'&&!medical(x.title)).reduce((n,x)=>n+x.minutes,0);
+ if(deferred.length){notices.push(`選択 ${items.length}件のうち ${deferred.length}件が未配置。選択は維持しています。`);if(minMore)notices.push(`未配置の作業時間は少なくとも ${minMore}分。切替・固定予定によって追加時間が必要な場合があります。`);}
+ if(severe)notices.push('現在の体調では悪化リスクがあります。必要な作業でも無理に実施せず、分割・支援・延期を選べます。');
+ const result={rows:rows.sort((a,b)=>a.start-b.start),issues:[],notices,deferred,outings:{picks:[],alternatives:[],notes:[],future:[]},ability:{hard:false,severe:false,strong:severe,max:2,reasons:['選択タスクを保持し、15分単位・連続負荷回避・併用許可に従い配置']},houseCount:rows.filter(x=>x.kind==='house').length,cognitiveCount:rows.filter(x=>x.parallel).length,start,end,date,inputKey:planSignature()};
+ result.v3={selected:items.length,placed:items.length-deferred.length,missing:deferred.length,extra:minMore};
+ return result;
+}
+
 function planSignature() {
   return JSON.stringify({
     boardCycle: currentCycle(),
@@ -1688,7 +1868,7 @@ function renderPlan(result) {
     <div class="cn-block ${r.kind}"><strong>${esc(r.title)}</strong><small>${r.end-r.start}分 · ${esc(r.note)}</small>
       ${r.details?.length > 1 ? `<details><summary>移動・待機の内訳</summary>${r.details.map(x => `<small>${esc(x.title)} ${fmt(x.start)}–${fmt(x.end)}</small>`).join('')}</details>` : ''}
       ${r.parallel?`<div class="cn-parallel"><strong>＋ ${esc(r.parallel.title)}</strong><small>認知タスク併用 ${fmt(r.parallel.start)}–${fmt(r.parallel.end)}（${r.parallel.minutes}分目安・ケアの枠内）${r.parallel.previewOnly?' · 確認枠につき手帖反映なし':''}</small><button type="button" class="cn-defer" data-cn-defer="${esc(r.parallel.taskId)}">今回の併用から外す</button></div>`:''}
-      ${r.taskId && ['house','care'].includes(r.kind) ? `<button type="button" class="cn-defer" data-cn-defer="${esc(r.taskId)}">今回の予定から外す</button>` : ''}
+      ${r.taskId && ['house','care'].includes(r.kind) ? `<button type="button" class="cn-defer" data-cn-defer="${esc(r.taskId)}">別の時間枠へ回す</button><button type="button" class="cn-defer" data-v3-first="${esc(r.taskId)}">この作業を先にする</button>` : ''}
     </div></div>`).join('');
   el('cnDeferred').innerHTML = result.error ? '' : [
     ...result.issues.map(x => `<p class="cn-warning" role="alert"><strong>${esc(x.text)}</strong>${x.actions.length ? '<br>'+esc(x.actions.join(' ／ ')) : ''}</p>`),
@@ -1704,6 +1884,13 @@ function renderPlan(result) {
         ${result.outings.notes.map(x => '<p>'+esc(x)+'</p>').join('')}</details>` : '',
     '<details><summary>この案になった理由</summary><p>'+esc(result.ability.reasons.join(' ／ ') || '当日の入力と予定枠に基づく')+'</p></details>',
   ].join('');
+  const adjustment=el('v3Adjustment');
+  if(adjustment){
+    const missing=result.deferred??[];
+    const flexible=missing.find(x=>x.group==='other'&&x.id&&state.tasks.some(t=>t.id===x.id&&v3Category(t)==='optional'));
+    const extend=result.v3?.extra??0;
+    adjustment.innerHTML=missing.length?`<strong>${missing.length}件が未配置です</strong><p>選択は保持しています。配置できない理由は下に表示しています。</p>${extend?`<button type="button" data-v3-extend="${extend}">計画を${Math.ceil(extend/15)*15}分延長して再計算</button>`:''}${flexible?`<button type="button" data-v3-optional="${esc(flexible.id)}">「${esc(flexible.title)}」を次回に回して再計算</button>`:''}<button type="button" data-v3-edit="1">選択を調整する</button>`:'<span>選択したタスクの配置結果です。</span>';
+  }
   setStatus(result.issues?.length ? '重複や時間制約を解消してから反映できます。' : restoredPreview ? '前の案を表示中。手帖へ反映する前に再生成してください。' : '手帖への反映は選んだ既存タスクの時刻のみ。');
   if (restoredPreview) el('cnApply').disabled = true;
 }
@@ -1713,10 +1900,23 @@ function generate() {
   if (drawnPlan && !drawnPlan.error) previewBefore = drawnPlan;
   restoredPreview = false;
   renderPlan(makePlan());
-  tab('Plan');
-  el('cnResult').scrollIntoView({block:'start',behavior:'auto'});
   persist();
 }
+let v31Timer=null;
+function scheduleV31Preview(){
+  if(v31Timer!==null)clearTimeout(v31Timer);
+  v31Timer=setTimeout(()=>{
+    v31Timer=null;
+    if(!ready||!lastSnapshot||el('cnPagePlan').hidden)return;
+    try{
+      restoredPreview=false;
+      renderPlan(makePlan());
+      const status=el('v31LiveStatus');
+      if(status){const r=drawnPlan;status.textContent=r?.error?'条件を確認してください':r?.deferred?.length?`${r.deferred.length}件未配置・調整案を見る`:'配置案を更新しました';}
+    }catch(e){const status=el('v31LiveStatus');if(status)status.textContent='再計算できません。手動で再計算してください';}
+  },90);
+}
+
 
 function apply() {
   const candidate = drawnPlan;
@@ -1794,16 +1994,42 @@ function dateKey(x){let m=String(x??'').match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2}
 async function csvLoad(){try{let df=[...el('cnDailyCsv').files],it=[...el('cnInterCsv').files];if(!df.length||!it.length)throw Error('日次CSVと介入CSVを選択してください');let map=new Map(),bad=0,unlinked=0;for(const f of df){let p=parseCSV(await f.text());if(!p.head.includes('日付')||!p.head.includes('日頭baseline state'))throw Error('日次CSVには日付・日頭baseline stateが必要です');for(const r of p.rows){let date=dateKey(r['日付']);if(!date){bad++;continue}let old=map.get(date)||{date,interventions:[]};map.set(date,{...old,state:r['日頭baseline state']||old.state||'',score:num(r['朝の体調スコア'])??old.score??null,sleep:num(r['睡眠時間(h)'])??old.sleep??null,rhr:num(r['安静時心拍(RHR)'])??old.rhr??null,activity:num(r['活動量'])??old.activity??null});}}
 for(const f of it){let p=parseCSV(await f.text());if(!p.head.includes('介入名')||!p.head.includes('実施日（照合用）'))throw Error('介入CSVには介入名・実施日（照合用）が必要です。旧台帳で日付がない行は日次との照合後にJSONへ変換してください');for(const r of p.rows){if(r['記録種別']!=='治療・刺激'&&r['記録種別']!=='パッケージ施術')continue;let date=dateKey(r['実施日（照合用）']);if(!date||!map.has(date)){unlinked++;continue;}if(!r['介入名']){bad++;continue;}map.get(date).interventions.push({name:r['介入名'],at:r['実施日時'],acute:num(r['直後観察(-3〜+3)']),delayed:num(r['12–36時間観察(-3〜+3)']),late:num(r['36–60時間観察(-3〜+3)']),adverse:/^(1|true|checked|yes|✓)$/i.test(r['有害事象']),attribution:r['12–36時間帰属確度']||null,state:r['介入前state詳細']||r['介入前症状state']||null});}}
 days=validHistory([...map.values()]);historyMeta=`CSV ${df.length+it.length}ファイル・照合不能${unlinked}行・形式不備${bad}行を除外`;status();match();persist();}catch(e){el('cnHistoryStatus').textContent='読込エラー（前データ保持）：'+e.message;}}
-function persist(){if(!el('cnPersist').checked)return;try{localStorage.setItem(KEY_CN,JSON.stringify({days,historyMeta,day:lastDay,memo:el('cnMemo').value,confirmed:[...memoConfirmed],state:el('cnState').value,score:el('cnScore').value,mode:el('cnMode').value,pem:el('cnPem').value,sgb:el('cnSgb').value,tms:el('cnTms').value,lunch:el('cnLunch').value,sleep:el('cnSleep').value,rhr:el('cnRhr').value,wake:el('cnWake').value, schedule:Object.fromEntries(['cnDateForPlan','cnNight','cnBedtime','cnLunchAt','cnFatigue','cnRecentLoad','cnWaitLimit','cnPlanMode'].map(id=>[id,el(id).value]))}));}catch(e){el('cnHistoryStatus').textContent+=' ／ 端末保存失敗。JSON原本を保管してください。'}}
-function restore(){try{let j=JSON.parse(localStorage.getItem(KEY_CN)||'null');if(!j)return;el('cnPersist').checked=true;days=validHistory(j.days);historyMeta=j.historyMeta||'端末保存';status();if(j.day===lastDay){el('cnMemo').value=j.memo||'';for(const [id,k] of [['cnState','state'],['cnScore','score'],['cnMode','mode'],['cnPem','pem'],['cnSgb','sgb'],['cnTms','tms'],['cnLunch','lunch'],['cnSleep','sleep'],['cnRhr','rhr'],['cnWake','wake']])if(typeof j[k]==='string')el(id).value=j[k];for (const [id,value] of Object.entries(j.schedule??{})) if(['cnDateForPlan','cnNight','cnBedtime','cnLunchAt','cnFatigue','cnRecentLoad','cnWaitLimit','cnPlanMode'].includes(id)&&typeof value==='string')el(id).value=value;memoConfirmed=new Map(list(j.confirmed));extract();refresh();}}catch(e){}}
+function persist(){if(!el('cnPersist').checked)return;try{localStorage.setItem(KEY_CN,JSON.stringify({days,historyMeta,day:lastDay,memo:el('cnMemo').value,confirmed:[...memoConfirmed],state:el('cnState').value,score:el('cnScore').value,mode:el('cnMode').value,pem:el('cnPem').value,sgb:el('cnSgb').value,tms:el('cnTms').value,lunch:el('cnLunch').value,sleep:el('cnSleep').value,rhr:el('cnRhr').value,wake:el('cnWake').value, v3Selection:{selected:[...selected],chosen:[...chosen]},schedule:Object.fromEntries(['cnDateForPlan','cnNight','cnBedtime','cnLunchAt','cnFatigue','cnRecentLoad','cnWaitLimit','cnPlanMode'].map(id=>[id,el(id).value]))}));}catch(e){el('cnHistoryStatus').textContent+=' ／ 端末保存失敗。JSON原本を保管してください。'}}
+function restore(){try{let j=JSON.parse(localStorage.getItem(KEY_CN)||'null');if(!j)return;el('cnPersist').checked=true;days=validHistory(j.days);historyMeta=j.historyMeta||'端末保存';status();if(j.day===lastDay){el('cnMemo').value=j.memo||'';for(const [id,k] of [['cnState','state'],['cnScore','score'],['cnMode','mode'],['cnPem','pem'],['cnSgb','sgb'],['cnTms','tms'],['cnLunch','lunch'],['cnSleep','sleep'],['cnRhr','rhr'],['cnWake','wake']])if(typeof j[k]==='string')el(id).value=j[k];for (const [id,value] of Object.entries(j.schedule??{})) if(['cnDateForPlan','cnNight','cnBedtime','cnLunchAt','cnFatigue','cnRecentLoad','cnWaitLimit','cnPlanMode'].includes(id)&&typeof value==='string')el(id).value=value;memoConfirmed=new Map(list(j.confirmed));if(j.v3Selection){selected=new Set((j.v3Selection.selected||[]).filter(x=>typeof x==='string'));chosen=new Set((j.v3Selection.chosen||[]).filter(x=>typeof x==='string'));v3Preferred.add('initialized');}extract();refresh();}}catch(e){}}
 function library(){let q=norm(el('cnSearch').value),cat=el('cnCategory').value;let arr=lib.filter(x=>(!cat||x[1]===cat)&&(!q||norm(x.join(' ')).includes(q)));el('cnLibCount').textContent=`${arr.length} / ${lib.length}項目`;el('cnLibrary').innerHTML=arr.map(x=>{let obs=days.flatMap(d=>d.interventions.filter(i=>norm(i.name)===norm(x[0])||overlaps(i.name,x[0])).map(i=>({...i,date:d.date}))),exact=obs.filter(i=>norm(i.name)===norm(x[0])),st=stats(exact);return `<details class="cn-lib"><summary><span class="cn-kicker">${esc(x[1])} · ${esc(x[2])}</span><strong>${esc(x[0])}</strong><small>${obs.length?'関連記録 '+obs.length+'件（複合含む）':'関連記録なし／未取得'}</small></summary><p>${esc(x[3])}</p><p class="cn-muted">最終関連記録 ${obs.map(i=>i.date).sort().at(-1)||'不明'} · 同名直後採点 ${st.ac}件${st.ac?'（＋'+st.p+' / 0='+st.z+' / −'+st.n+'）':''}</p>${obs.slice(-5).reverse().map(i=>`<div class="cn-item"><span>${esc(i.date)} ${esc(i.name)}</span><span>${scoreText(i.acute)}</span></div>`).join('')}<a class="cn-link" href="https://app.notion.com/p/${sources[x[4]][1]}" target="_blank" rel="noopener noreferrer">参照元 ↗</a></details>`}).join('')||'一致なし';}
 el('cnSources').innerHTML=sources.map(([name,id])=>`<p><a class="cn-link" href="https://app.notion.com/p/${id}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a></p>`).join('');
 el('careLaunch').addEventListener('click',()=>{refresh(!opened);if(!opened){opened=true;restore();}else{el('cnStart').value=fmt(Math.ceil(nowMin()/15)*15);invalidate();}tab('Plan');dlg.showModal()});el('cnClose').onclick=()=>{persist();dlg.close()};el('cnRefresh').onclick=()=>{refresh(true);invalidate()};for(const k of ['Home','Plan','Care','Match','Info','Settings'])el('cnTab'+k).onclick=()=>tab(k);el('cnHomeRank').onclick=()=>{tab('Care');rank()};el('cnPlanGenerate').onclick=generate;el('cnToSettings').onclick=()=>tab('Settings');el('cnToCareSelection').onclick=()=>{tab('Plan');const fold=el('cnCares').closest?.('details');if(fold)fold.open=true;el('cnCares').scrollIntoView({block:'start'});};el('cnCategory').innerHTML+=[...new Set(lib.map(x=>x[1]))].map(x=>`<option>${esc(x)}</option>`).join('');el('cnCategory').onchange=library;el('cnExtract').onclick=extract;el('cnUseMemoState').onclick=()=>{if(memoState){el('cnState').value=memoState.state;if(memoState.score!==null)el('cnScore').value=memoState.score;renderQuick();invalidate();persist();}};el('cnGenerate').onclick=generate;el('cnRank').onclick=rank;el('cnRunMatch').onclick=match;el('cnApply').onclick=apply;el('cnUndo').onclick=undoApply;el('cnWorse').onclick=()=>{el('cnFatigue').value='5';syncFatigue();el('cnStart').value=fmt(Math.ceil(nowMin()/15)*15);generate()};
 el('cnReplan').onclick=()=>{el('cnStart').value=fmt(Math.ceil(nowMin()/15)*15);generate();};
+el('cnDuration').addEventListener('change',()=>{v3RenderPicker();invalidate()});
+el('v3Adjustment').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.v3Extend){const current=Number(el('cnDuration').value);const proposed=current+Number(t.dataset.v3Extend);if(Number.isFinite(proposed)&&proposed<=360){let option=[...el('cnDuration').options].find(o=>Number(o.value)===proposed);if(!option){option=new Option(proposed+'分',String(proposed));el('cnDuration').add(option)}el('cnDuration').value=String(proposed);generate()}else setStatus('6時間を超える場合は、詳細設定で終了時刻を変更してください。');}
+ else if(t.dataset.v3Optional){selected.delete(t.dataset.v3Optional);generate();}
+ else if(t.dataset.v3Edit){el('v3Builder').scrollIntoView({block:'start'});}
+});
+dlg.addEventListener('click',e=>{const t=e.target.closest('[data-v3-first]');if(t){v3FirstTask=t.dataset.v3First;generate();}});
+el('v3SelectRequired').onclick=()=>{for(const t of lastSnapshot?.tasks||[])if(v3Category(t)==='required'&&!t.done)selected.add(t.id);refresh();invalidate();persist()};
+el('v3ClearSelection').onclick=()=>{selected.clear();chosen.clear();refresh();invalidate();persist()};
+el('v3Builder').addEventListener('change',e=>{const t=e.target;if(t.dataset.v3Task){t.checked?selected.add(t.dataset.v3Task):selected.delete(t.dataset.v3Task);}else if(t.dataset.v3Care){t.checked?chosen.add(t.dataset.v3Care):chosen.delete(t.dataset.v3Care);}else return;refresh();invalidate();persist()});
+
+// Mobile v3.1: in-place preview and persistent compact status.
+const v31Result=el('cnResult'),v31Builder=el('v3Builder');
+if(v31Result&&v31Builder){
+  const status=document.createElement('div');status.id='v31LiveStatus';status.className='v31-live-status';status.setAttribute('role','status');status.textContent='タスクを選ぶと配置案が更新されます';
+  v31Builder.append(status);
+  v31Builder.after(v31Result);
+}
+const v31Care=el('v3CarePicker');
+// State/fatigue/PEM selection triggers a preview even when no task checkbox changes.
+dlg.addEventListener('click',e=>{
+  if(e.target.closest('[data-fatigue],[data-cn-state],[data-pem-quick],[data-stop-quick]'))scheduleV31Preview();
+});
+dlg.addEventListener('change',e=>{
+  if(e.target.closest('#cnDuration,#cnStart,#cnEnd,#cnState,#cnPem,#cnFatigue,#cnStop,#cnBudget,#cnSlot'))scheduleV31Preview();
+});
 el('cnPlanRestore').onclick=()=>{if(previewBefore){const previous=previewBefore;previewBefore=null;restoredPreview=true;renderPlan(previous);}};
 el('cnPlanMode').onchange=event=>{event.stopPropagation();generate();};el('cnExport').onclick=()=>{if(plan.length)download({format:'care-navigator-plan-v1',day:currentCycle(),plan},'care-plan-'+currentCycle()+'.json')};el('cnCopy').onclick=async()=>{if(!plan.length)return;const txt=plan.map(r=>`${fmt(r.start)}–${fmt(r.end)} ${r.title}${r.parallel?'\n  ＋ '+r.parallel.title+'（併用 '+fmt(r.parallel.start)+'–'+fmt(r.parallel.end)+'）':''}`).join('\n');try{await navigator.clipboard.writeText(txt);el('cnCopy').textContent='コピー済み'}catch(e){const ta=document.createElement('textarea');ta.value=txt;dlg.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok){ta.remove();el('cnCopy').textContent='コピー済み'}else{ta.setAttribute('aria-label','コピー用の予定');el('cnCopy').textContent='選択した予定をコピーしてください'}}};el('cnExample').onclick=()=>download({format:'care-navigator-history-v1',days:[{date:'2026-01-01',state:'B1 D1',score:null,sleep:null,rhr:null,interventions:[{name:'（例）実際の記録名',acute:null,delayed:null,late:null}]}]},'care-history-template.json');el('cnHistoryFile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text()),a=Array.isArray(j)?j:j.days;if(!Array.isArray(a))throw Error('days配列が必要です');days=validHistory(a);historyMeta=typeof j.source==='string'?j.source:f.name;if(j.today?.date===currentCycle()&&typeof j.today.memo==='string'&&!el('cnMemo').value){el('cnMemo').value=j.today.memo;extract();}status();match();persist();}catch(e){el('cnHistoryStatus').textContent='読込エラー（前データ保持）：'+e.message}};el('cnCsvLoad').onclick=csvLoad;el('cnForget').onclick=()=>{if(!confirm('保存した履歴・ケアメモを消去します。手帖は変更しません。'))return;try{localStorage.removeItem(KEY_CN)}catch(e){}days=[];historyMeta='';el('cnPersist').checked=false;el('cnMemo').value='';memoConfirmed.clear();extract();status();match()};el('cnSearch').oninput=library;library();
 dlg.addEventListener('click',e=>{let t=e.target.closest('button');if(!t)return;if(t.dataset.pemQuick){el('cnPem').value=el('cnPem').value==='yes'?'unknown':'yes';syncFatigue();invalidate();persist();}else if(t.dataset.stopQuick){el('cnStop').checked=!el('cnStop').checked;syncFatigue();invalidate();persist();}else if(t.dataset.fatigue){el('cnMode').value='unknown';el('cnFatigue').value=el('cnFatigue').value===t.dataset.fatigue?'':t.dataset.fatigue;syncFatigue();invalidate();persist();}else if(t.dataset.cnState){let a=stateCodes(el('cnState').value);let k=t.dataset.cnState,raw=el('cnState').value;if(a.includes(k)){let re=new RegExp('(^|\\s)'+k+'(?=\\s|$)','g');if(!re.test(raw)){el('cnState').focus();return;}el('cnState').value=raw.replace(re,' ').trim();}else el('cnState').value=(raw+' '+k).trim();renderQuick();invalidate();persist();}else if(t.dataset.cnPick){chosen.add(t.dataset.cnPick);refresh();rank();}else if(t.dataset.cnDefer){selected.delete(t.dataset.cnDefer);chosen.delete(t.dataset.cnDefer);generate();}});
-dlg.addEventListener('change',e=>{const t=e.target;if(t.id==='cnHistoryFile'||t.id==='cnDailyCsv'||t.id==='cnInterCsv')return;if(t.dataset.cnTask)t.checked?selected.add(t.dataset.cnTask):selected.delete(t.dataset.cnTask);else if(t.dataset.cnCare)t.checked?chosen.add(t.dataset.cnCare):chosen.delete(t.dataset.cnCare);else if(t.dataset.cnParallel){t.checked?parallelBlocked.delete(t.dataset.cnParallel):parallelBlocked.add(t.dataset.cnParallel);try{localStorage.setItem('careNavigator.parallelBlocked.v1',JSON.stringify([...parallelBlocked]))}catch(e){setStatus('併用設定を端末保存できませんでした');}}else if(t.dataset.cnParallelConfirm){t.checked?parallelConfirmed.add(t.dataset.cnParallelConfirm):parallelConfirmed.delete(t.dataset.cnParallelConfirm);try{localStorage.setItem('careNavigator.parallelConfirmed.v1',JSON.stringify([...parallelConfirmed]))}catch(e){setStatus('併用設定を端末保存できませんでした');}}else if(t.dataset.cnMemo){let m=memoHits.find(x=>x.id===t.dataset.cnMemo);if(m){t.checked?memoConfirmed.set(m.id,m):memoConfirmed.delete(m.id);refresh();}}else if(t.dataset.cnRole){custom[t.dataset.cnRole]=t.value;try{localStorage.setItem('careNavigator.roles.v1',JSON.stringify(custom))}catch(e){}refresh(true);}else if(t.id==='cnPersist'&&!t.checked){try{localStorage.removeItem(KEY_CN)}catch(e){}}renderQuick();invalidate();persist()});
+dlg.addEventListener('change',e=>{const t=e.target;if(t.id==='cnHistoryFile'||t.id==='cnDailyCsv'||t.id==='cnInterCsv')return;if(t.dataset.cnTask)t.checked?selected.add(t.dataset.cnTask):selected.delete(t.dataset.cnTask);else if(t.dataset.cnCare)t.checked?chosen.add(t.dataset.cnCare):chosen.delete(t.dataset.cnCare);else if(t.dataset.cnParallel){t.checked?parallelBlocked.delete(t.dataset.cnParallel):parallelBlocked.add(t.dataset.cnParallel);try{localStorage.setItem('careNavigator.parallelBlocked.v1',JSON.stringify([...parallelBlocked]))}catch(e){setStatus('併用設定を端末保存できませんでした');}}else if(t.dataset.cnParallelConfirm){t.checked?parallelConfirmed.add(t.dataset.cnParallelConfirm):parallelConfirmed.delete(t.dataset.cnParallelConfirm);try{localStorage.setItem('careNavigator.parallelConfirmed.v1',JSON.stringify([...parallelConfirmed]))}catch(e){setStatus('併用設定を端末保存できませんでした');}}else if(t.dataset.cnMemo){let m=memoHits.find(x=>x.id===t.dataset.cnMemo);if(m){t.checked?memoConfirmed.set(m.id,m):memoConfirmed.delete(m.id);refresh();}}else if(t.dataset.cnRole){custom[t.dataset.cnRole]=t.value;try{localStorage.setItem('careNavigator.roles.v1',JSON.stringify(custom))}catch(e){}refresh(true);}else if(t.id==='cnPersist'&&!t.checked){try{localStorage.removeItem(KEY_CN)}catch(e){}}renderQuick();v3RenderPicker();invalidate();persist()});
 return {refresh};})();
 
 const CareLib=(()=>{

@@ -93,7 +93,7 @@ else if(k==='unscored'&&r.pmid==='37898772'&&r.doi==='10.1186/s12883-023-03436-8
 }
 else if(k==='unscored')a.append(el('p',r.pmid==='41899549'?'正式評価：未採点':'未採点・ランキング対象外','meta'));
 else a.append(el('span',evalLabel[k]+'：'+(r.score>0?'+':'')+r.score+' ／ 根拠の確かさ '+r.certainty,'grade'));
-const oldRankPaperNote={"42560727":"旧ランキングでは疲労の暫定値＋2/Cを使っています。","41899549":"旧ランキングでは疲労＋2/C、身体機能＋1/Cを使っています。","42745294":"旧ランキングでは疲労＋1/C、身体機能＋1/Cを使っています。参考値とは別です。"}[r.pmid];if(oldRankPaperNote){const role=el('p',oldRankPaperNote,'meta');role.dataset.faHistoricalRankNote=r.pmid;a.append(role);}
+const oldRankPaperNote={"42560727":"変更前の旧集計では疲労の暫定値＋2/Cを使っています。","41899549":"変更前の旧集計では疲労＋2/C、身体機能＋1/Cを使っています。","42745294":"変更前の旧集計では疲労＋1/C、身体機能＋1/Cを使っています。参考値とは別です。"}[r.pmid];if(oldRankPaperNote){const role=el('p',oldRankPaperNote,'meta');role.dataset.faHistoricalRankNote=r.pmid;a.append(role);}
 if(r.pmid==='34264775'){const place=el('p',"妊娠中のストレスを主に調べた、SNSで行う4週間の自助プログラムです。既存の介入カードと対象・方法が異なるため、疲労の評価（+1/D）はこの文献にのみ掲載し、順位には加えていません。",'meta');place.dataset.faPlacementReason=r.pmid;a.append(place);}
 if(f5Reference[r.pmid]){const tag=el('p',"関連文献・効果は未採点／順位対象外。"+f5Reference[r.pmid].roles,'meta');tag.dataset.faReferenceOnly=r.pmid;a.append(tag);}
 if(r.scope_note)a.append(el('p','この比較のみ：'+r.scope_note,'meta'));if(r.intro)a.append(el('p',r.intro));let txt=r[level.value]||r.standard||r.easy;const body=el('p',txt);body.dataset.faMode=level.value;a.append(body);let ids=[r.doi?'DOI: '+r.doi:'',r.pmid?'PMID: '+r.pmid:''].filter(Boolean).join(' · ');if(ids)a.append(el('p',ids,'meta'));if(safe(r.url)){let link=el('a','原著・出典を確認');link.href=r.url;link.rel='noopener noreferrer';link.target='_blank';a.append(link)}
@@ -117,14 +117,14 @@ const pairedArticle=({'37699115':['40888191','同じ薬の別試験：放射線�
 if(r.sourceCorrection){const [url,note]=r.sourceCorrection;a.append(el('p',note,'meta'));const corrig=el('a','出版社訂正・通知を確認');corrig.href=url;corrig.target='_blank';corrig.rel='noopener noreferrer';corrig.dataset.correctionPmid=String(r.pmid);corrig.style.marginInlineStart='0.8em';a.append(corrig);}list.append(a)}
 if(memos.length&&matched.length<limit){
  list.append(el('h2','この介入の研究・出典メモ（日本語）','supplement-head'));
- list.append(el('p','既存の介入カードにある説明です。メモを載せても正式な文献数やランキングの件数は増えません。旧ランキングにこのメモの出典が含まれる場合があります。','hint'));
+ list.append(el('p','既存の介入カードにある説明です。メモを載せても正式な文献数やランキングの件数は増えません。変更前の旧集計にこのメモの出典が含まれる場合があります。','hint'));
  for(const m of memos.slice(0,Math.max(0,limit-matched.length))){
   const a=el('article',null,'card');
   a.append(el('h2',m.treatment_name+'｜'+(m.label||'研究資料')));
   if(m.design)a.append(el('p','研究条件：'+m.design,'meta'));
   const hasJapanese=t=>/[一-龯ぁ-んァ-ヴ]/.test(t||'');
   const memoSource=/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(28648402|33895431)\/?$/.exec(String(m.source_url||''))?.[1];
-  if(m.treatment_id==='get'&&memoSource){const x=el('p',{"28648402":"GETSETの12週報告と約15か月の追跡報告は、同じ試験です。旧ランキングでは2報を別の行として集計しています。別の試験で再現したわけではありません。","33895431":"この報告は、GETSETの12週報告と同じ試験の追跡です。旧ランキングでは2報を別の行として集計しています。別の試験で再現したわけではありません。"}[memoSource],'meta');x.dataset.faHistoricalRankNote=memoSource;a.append(x);}
+  if(m.treatment_id==='get'&&memoSource){const x=el('p',{"28648402":"GETSETの12週報告と約15か月の追跡報告は、同じ試験です。変更前の旧集計では2報を別の行として集計しています。別の試験で再現したわけではありません。","33895431":"この報告は、GETSETの12週報告と同じ試験の追跡です。変更前の旧集計では2報を別の行として集計しています。別の試験で再現したわけではありません。"}[memoSource],'meta');x.dataset.faHistoricalRankNote=memoSource;a.append(x);}
   if(hasJapanese(m.result))a.append(el('p','研究結果：'+m.result));
   else a.append(el('p','この研究の結果について、日本語の記述はまだ十分に整備されていません。','meta'));
   if(level.value!=='easy'&&hasJapanese(m.protocol))a.append(el('p','介入・比較条件：'+m.protocol,'meta'));

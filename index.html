@@ -372,12 +372,37 @@ body.travelling{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 #content .study{scroll-margin-top:14px}
 @media(max-width:440px){#content .pair .disc{height:14px;width:14px;font-size:10px}#content .pair .digit{font-size:10px}#content .pair .pile:not(:empty){padding-bottom:3px}#travel button{font-size:13px;padding-inline:7px}}
 
-</style><style>.publicLinks:not([hidden]){display:flex;justify-content:center;flex-wrap:wrap;gap:0 16px;margin-top:10px}.publicLinks a{padding:12px 0;color:#20533f;font-size:13px;text-decoration:underline;text-underline-offset:3px}@media print{#travel{display:none!important}}</style><body data-look="D" data-cert="plain"><main><header><button class="wordmark" data-x="home" aria-label="疲労アトラス ホーム"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path fill="#1f5843" d="M23 44C3 41 0 23 5 10c10 3 17 9 18 19Z"/><path fill="#7b9c4c" d="M25 38C20 18 29 6 45 3c2 19-6 31-20 35Z"/><path d="M4 17Q18 22 23 40M3 24Q14 27 19 40M25 38Q29 17 45 9M27 37Q34 23 45 17M30 36Q38 28 43 25" fill="none" stroke="#f5f6ea" stroke-width="1.85"/><circle cx="16" cy="7" r="4.1" fill="#c58439"/></svg><span>疲労アトラス<small class="totals">介入 199組　研究解説 276報</small></span></button><button class="find" data-x="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>文献検索</button>
+</style><style>.publicLinks:not([hidden]){display:flex;justify-content:center;flex-wrap:wrap;gap:0 16px;margin-top:10px}.publicLinks a{padding:12px 0;color:#20533f;font-size:13px;text-decoration:underline;text-underline-offset:3px}@media print{#travel{display:none!important}}</style><style>body.inStudy .reading{position:sticky;top:0;left:auto;transform:none;margin:0 auto;max-width:780px;background:#eff3e7;z-index:12;border-bottom:1px solid #c4d0ba;padding:4px 0;min-height:52px}
+body.inStudy .reading button{min-height:44px}
+body.inStudy main{overflow:visible}
+body.inStudy .study,body.inStudy summary,body.inStudy .labText{scroll-margin-top:65px}
+body.inStudy #content{max-width:780px;margin:auto}
+.profile{margin:16px auto 22px}
+.memoList{margin:0;line-height:1.74}
+.memo{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;font-size:15px;padding:7px 0;column-gap:8px}
+.memo dt{justify-self:start;display:inline-block;font-size:13px;font-weight:650;line-height:1.6;letter-spacing:.025em;color:#214f3b;border:1px solid #90ac93;border-radius:5px;padding:2px 8px;background:#e4efdb}
+.memo dd{margin:0;min-width:0}
+.memo.prose{display:block;border-top:1px solid #cedac5;margin-top:10px;padding:13px 0 0;font-size:16px}
+.memo.prose dt{border:0;border-radius:0;padding:0;background:none;font-size:14px;font-weight:700;color:#27583d}
+.memo.prose p{margin:4px 0 0;line-height:1.8}
+.memo.caution dt{color:#68501f}
+.memo.refs{border-top:1px solid #cedac5;margin-top:12px;font-size:14px}
+.scopeLine{border-left:3px solid #437256;padding:6px 10px;display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;font-weight:600}
+.scopeLine b{white-space:nowrap}
+#content .allScope{font-size:17px;margin:20px 0 0}
+#content .allScope+.basis{margin-top:8px}
+#content .study .mark{font-size:12px}
+.skipReader{position:fixed;top:-200px;left:8px;z-index:100;background:#fffef5;color:#194e39;padding:12px}
+.skipReader:focus{top:6px}
+#content .clearText{font-size:15px;text-decoration:underline;min-height:44px}
+@media(max-width:360px){.memo{grid-template-columns:92px minmax(0,1fr);column-gap:6px}.memo dt{padding-inline:6px}.memo.prose dt{padding-inline:0}}
+@media(min-width:735px){body.inStudy main header{height:74px;margin-bottom:0}body.inStudy .reading{justify-content:flex-start}body.inStudy .reading small{margin-right:auto}.memo.prose{display:grid;grid-template-columns:10em minmax(0,1fr);gap:10px}.memo.prose p{margin:0}}
+</style><body data-look="D" data-cert="plain"><a class="skipReader" href="#content">本文へ移動</a><main><header><button class="wordmark" data-x="home" aria-label="疲労アトラス ホーム"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path fill="#1f5843" d="M23 44C3 41 0 23 5 10c10 3 17 9 18 19Z"/><path fill="#7b9c4c" d="M25 38C20 18 29 6 45 3c2 19-6 31-20 35Z"/><path d="M4 17Q18 22 23 40M3 24Q14 27 19 40M25 38Q29 17 45 9M27 37Q34 23 45 17M30 36Q38 28 43 25" fill="none" stroke="#f5f6ea" stroke-width="1.85"/><circle cx="16" cy="7" r="4.1" fill="#c58439"/></svg><span>疲労アトラス<small class="totals">介入 199組　研究解説 276報</small></span></button><button class="find" data-x="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>文献検索</button>
 </header>
 
 <div class="reading"><small>読み方</small><button data-x="l0">かんたん</button><button data-x="l1">標準</button><button data-x="l2">研究</button></div>
 
-<div id="content"></div><footer><div class="tools2"><button data-x="open:index.html">従来の全体図</button><button data-x="open:literature/index.html">文献一覧</button><button data-x="open:updates.html">判定と更新</button></div>疲労アトラス 若葉　／　v77 seq79<br>順位は研究を探すための指標です。治療の推奨順ではありません。<br>文献検索は参考資料を含む276報が対象です。<nav class="publicLinks" aria-label="関連ページ"><a href="classic.html">従来版</a><a href="literature/">公開文献一覧</a><a href="updates.html">更新履歴</a><a href="Fatigue-Atlas-Wakaba.zip" download>若葉版を保存（ZIP）</a></nav></footer></main><dialog id="viewer"><div class="framebar"><button id="leave">← 若葉に戻る</button><b id="frameTitle"></b><button id="prevDoc">前の資料</button></div><iframe title="保存版を参照" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></dialog>
+<div id="content" tabindex="-1"><noscript>表示にはJavaScriptが必要です。</noscript></div><footer><div class="tools2"><button data-x="open:index.html">従来の全体図</button><button data-x="open:literature/index.html">文献一覧</button><button data-x="open:updates.html">判定と更新</button></div>疲労アトラス 若葉　／　v77 seq79<br>順位は研究を探すための指標です。治療の推奨順ではありません。<br>文献検索は参考資料を含む276報が対象です。<nav class="publicLinks" aria-label="関連ページ"><a href="classic.html">従来版</a><a href="literature/">公開文献一覧</a><a href="updates.html">更新履歴</a><a href="Fatigue-Atlas-Wakaba.zip" download>若葉版を保存（ZIP）</a></nav></footer></main><dialog id="viewer"><div class="framebar"><button id="leave">← 若葉に戻る</button><b id="frameTitle"></b><button id="prevDoc">前の資料</button></div><iframe title="保存版を参照" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></dialog>
 
 <script>
 
@@ -465,19 +490,60 @@ function meta(t){
  return v?'<span class="contextLine">'+v+'</span>':''
 }
 function noteFor(t){
- const ids=Object.keys(t.papers),list=allSources(t),d=unique(list.flatMap(z=>z.ds).map(dname)),o=unique(list.flatMap(z=>z.os).map(oname))
+ const d=cards[t.id],list=allSources(t),ids=Object.keys(t.papers)
  const title=t.name==='TEAS'&&ids.includes('15344424')?'15344424':ids.length===1?ids[0]:''
- let h=methodNote(t),metaText=''
- if(level===0){
-  if(!h)metaText='調べられたこと　'+compactList(o,3)
- }else if(level===1){
-  metaText='対象　'+compactList(d,3)+'<br>調べたこと　'+compactList(o,3)
- }else{
-  metaText='対象　'+compactList(d,6)+'<br>評価項目　'+compactList(o,6)+'<br>出典 '+urls(list).length+' URL　文献解説 '+ids.length+'報'
-  if(title&&labIntro[title])metaText+='<br>説明に対応する研究　PMID '+title
- }
- return h+(metaText?'<p class="methodMeta">'+metaText+'</p>':'')
+ const intro=methodNote(t),limit=level===2?6:3
+ const note=(label,value,kind='')=>'<div class="memo '+kind+'"><dt>'+label+'</dt><dd>'+value+'</dd></div>'
+ const target=compactList(list.flatMap(z=>z.ds).map(dname),limit)
+ const outcomes=compactList(list.flatMap(z=>z.os).map(oname),limit)
+ let html=note('対象',target)+note('調べたこと',outcomes)
+ if(!intro)html+=note(t.id==='tdcs'?'どんな方法？':'概要','<p>'+esc(d.desc)+'</p>','prose')
+ if(t.id==='tdcs')html+=note('研究の結果','<p>'+esc(d.mini)+'</p>','prose')
+ if(d.caution&&d.caution!==d.desc)html+=note(t.id==='tdcs'?'まだ分からないこと':'読み取るときの注意','<p>'+esc(d.caution)+'</p>','prose caution')
+ if(level===2)html+=note('出典',urls(list).length+' URL　文献解説 '+ids.length+'報'+(title&&labIntro[title]?'<br>説明に対応する研究　PMID '+title:''),'refs')
+ return '<dl class="memoList">'+html+'</dl>'+intro
 }
+function scopeTitle(t){
+ if(s.Disease==='all'&&s.Outcome==='all')return ''
+ const selected=[s.Disease!=='all'&&dname(s.Disease),s.Outcome!=='all'&&oname(s.Outcome)].filter(Boolean)
+ const grades=unique(allSources(t).filter(z=>s.Disease==='all'||z.ds.includes(s.Disease)).flatMap(z=>cards[t.id].rows[z.i].marks).filter(m=>m[0]===s.Outcome).map(m=>m[3])).sort()
+ const range=grades.length?grades[0]+(grades.length>1?'〜'+grades.at(-1):''):''
+ return '<div class="scopeLine"><span>'+esc(selected.join('・'))+'</span>'+(range?'<b>確実性 '+range+'</b>':'')+'</div><h2 class="allScope">全疾患・全項目の評価</h2>'
+}
+function foldKey(el){
+ return (el.closest('[data-key]')?.dataset.key||s.screen)+'/'+el.querySelector('summary').textContent
+}
+function folds(){
+ return Object.fromEntries([...root.querySelectorAll('details')].map(d=>[foldKey(d),d.open]))
+}
+function unfold(memory){
+ if(!memory)return
+ for(const d of root.querySelectorAll('details')){
+  const key=foldKey(d)
+  if(Object.hasOwn(memory,key))d.open=memory[key]
+ }
+}
+function rememberLine(){
+ const top=Math.max(0,document.querySelector('.reading').getBoundingClientRect().bottom)+6
+ const bottom=dock.hidden?innerHeight:dock.getBoundingClientRect().top
+ const lines=[...root.querySelectorAll('.memo,.profile .labNote,.basis,.study,.labText,details,details>summary,.result,.unit,.focusNote,.item,.matrix tr,h1')].filter(el=>el.getClientRects().length)
+ const current=lines.filter(el=>{const r=el.getBoundingClientRect();return r.bottom>top&&r.top<bottom})
+ const chosen=current.find(el=>el.matches('details[open]>summary')&&el.getBoundingClientRect().top>=top-5)||current.find(el=>el.matches('details[open]')&&el.getBoundingClientRect().top<top)||current.find(el=>el.matches('.labText')&&el.getBoundingClientRect().top<top)||current[0]
+ if(!chosen)return
+ const study=chosen.closest('.study')
+ const selector=chosen.matches('summary')?'summary':chosen.classList.length?'.'+chosen.classList[0]:chosen.localName
+ const index=[...(study||root).querySelectorAll(selector)].indexOf(chosen)
+ const offset=chosen.getBoundingClientRect().top
+ return ()=>{
+  const base=study?root.querySelector('[data-key="'+CSS.escape(study.dataset.key)+'"]'):root
+  const target=chosen===study&&study?base:base?.querySelectorAll(selector)[index]
+  if(!target)return
+  const rect=target.getBoundingClientRect()
+  const y=Math.max(offset,top+Math.min(0,32-rect.height))
+  scrollBy({top:rect.top-y,behavior:'instant'})
+ }
+}
+
 function paperPreview(p){
  let b=books[p],text=level===0?b.easy:level===1?b.standard:b.research.split('【')[0].trim()
  return '<span class="preview">'+esc(text)+'</span>'+(level===2?'<span class="contextLine">'+esc(b.population)+'<br>PMID '+p+(b.doi?' ・ DOI '+esc(b.doi):'')+'</span>':'')
@@ -778,7 +844,7 @@ function hits(){
 
 let q=s.q.trim().toLowerCase(),ids=Object.keys(books).filter(k=>[k,...Object.values(books[k])].join(' ').toLowerCase().includes(q))
 
-document.getElementById('hits').innerHTML='<p aria-live="polite">'+(ids.length?ids.length+'報':'該当する文献がありません。語句を短くしてみてください。')+'</p>'+ids.slice(0,s.limit).map(k=>btn('read:'+k,'<span><small>'+k+' ／ '+stateTitle(k)+'</small><b>'+esc(books[k].title)+'</b>'+paperPreview(k)+'</span>↗','item')).join('')+(ids.length>s.limit?btn('more','さらに表示','ghost'):'')
+document.getElementById('hits').innerHTML='<p aria-live="polite">'+(ids.length?(q?Object.keys(books).length+'報中 ':'')+ids.length+'報':'該当する文献がありません。語句を短くしてみてください。')+'</p>'+(q&&!ids.length?btn('clearQuery','検索語を消す','clearText'):'')+ids.slice(0,s.limit).map(k=>btn('read:'+k,'<span><small>'+k+' ／ '+stateTitle(k)+'</small><b>'+esc(books[k].title)+'</b>'+paperPreview(k)+'</span>↗','item')).join('')+(ids.length>s.limit?btn('more','さらに表示','ghost'):'')
 
 }
 
@@ -850,14 +916,14 @@ function savePlace(){
  const study=[...root.querySelectorAll('.study')].find(e=>e.getBoundingClientRect().bottom>20)
  const origin=root.querySelector('[data-x="'+CSS.escape(s.origin||'')+'"]')
  const anchor=study||origin
- return {...s,y:scrollY,anchor:study?.dataset.key,offset:anchor?.getBoundingClientRect().top,opens:[...root.querySelectorAll('details')].map(d=>d.open),savedLevel:level}
+ return {...s,y:scrollY,anchor:study?.dataset.key,offset:anchor?.getBoundingClientRect().top,opens:folds()}
 }
 function travel(back){
  const from=back?stack:future
  if(!from.length)return
  ;(back?future:stack).push(savePlace())
  s=from.pop();render()
- if(level===s.savedLevel)root.querySelectorAll('details').forEach((d,i)=>{if(i<s.opens.length)d.open=s.opens[i]})
+ unfold(s.opens)
  const target=s.anchor?root.querySelector('[data-key="'+s.anchor+'"]'):root.querySelector('[data-x="'+CSS.escape(s.origin||'')+'"]')
  scrollTo(0,s.y)
  if(target&&s.offset!=null)scrollBy(0,target.getBoundingClientRect().top-s.offset)
@@ -907,13 +973,14 @@ function method(){
  const extra=Object.keys(t.papers).filter(p=>!d.rows.some(y=>y.p===p))
  const ranked=Object.values(votes).filter(r=>hosts.get(r.graph)===t)
  const overall=ranked.length?ranked.map(r=>btn('read:'+r.pmid,'総合 '+tier(overallByID[r.id])+'　'+esc(r.label)+' ›','text')).join(''):'<b>'+(ref(t)==='X'?'X　保留・総合点なし':'介入全体の参考評価　'+ref(t))+'</b>'
- root.innerHTML=btn('back','← '+s.from+'に戻る','back')+'<br><small>'+esc(map.Genre[t.group][0])+'</small><h1>'+esc(t.name)+'</h1><section class="profile">'+noteFor(t)+(!methodNote(t)?'<p>'+esc(d.desc)+'</p>'+(t.id==='tdcs'?'<p>'+esc(d.mini)+'</p>':''):'')+(d.caution&&d.caution!==d.desc?'<p class="caveat">'+esc(d.caution)+'</p>':'')+'</section><div class="basis">'+overall+(d.rows.some(y=>y.marks.length)?'<p class="scaleNote">点の位置は効果、文字は確実性です。同じ評価は一つの点にまとめています。</p>':'')+summaryMarks(t,true)+'</div>'+
+ root.innerHTML=btn('back','← '+s.from+'に戻る','back')+'<br><small>'+esc(map.Genre[t.group][0])+'</small><h1>'+esc(t.name)+'</h1><section class="profile">'+noteFor(t)+'</section>'+scopeTitle(t)+'<div class="basis">'+overall+(d.rows.some(y=>y.marks.length)?'<p class="scaleNote">点の位置は効果、文字は確実性です。同じ評価は一つの点にまとめています。</p>':'')+summaryMarks(t,true)+'</div>'+
  (t.children.length?'<details><summary>含まれる方法　'+t.children.length+'件</summary>'+t.children.map(([id,n])=>'<p>'+esc(n)+'</p>').join('')+'</details>':'')+sourceList(list)+
  (extra.length?'<h2>関連する文献解説</h2>'+extra.map(p=>btn('read:'+p,esc(books[p].title)+' ›','item')).join(''):'')+btn('search','文献全体を検索','text')+btn('node:'+t.id,'従来の関係図と詳細を開く ↗','text')
 }
 
 
 function render(){
+ document.body.classList.toggle('inStudy',['method','read','evidence'].includes(s.screen))
  navigation()
 
  document.querySelectorAll('.reading button').forEach((el,i)=>el.setAttribute('aria-pressed',level===i))
@@ -961,17 +1028,13 @@ if(a==='overview'){scrollTo(0,0);const h=root.querySelector('h1');if(h){h.tabInd
 if(['home','view','reset','mode','band','folder','narrow','diagram','col','block'].includes(a))future.length=0
 if(/^l[012]$/.test(a)){
  if(level===+a[1])return
- const y=document.querySelector('.reading').getBoundingClientRect().bottom
- const anchor=[...root.querySelectorAll('.result,.unit,.focusNote,.labText,.item,.citation,.matrix tr')].find(el=>el.getBoundingClientRect().bottom>y+8&&el.getBoundingClientRect().top<innerHeight)
- const prior=anchor?.getBoundingClientRect().top
- const old=anchor?.classList.length&&[...root.querySelectorAll('.'+anchor.classList[0])].indexOf(anchor)
- const rowIndex=anchor?.rowIndex
- level=+a[1];render()
- const target=anchor&&(rowIndex!=null?root.querySelector('.matrix')?.rows[rowIndex]:root.querySelectorAll('.'+anchor.classList[0])[old])
- if(target&&prior<y+32)scrollBy(0,target.getBoundingClientRect().top-y-8)
+ const keep=folds(),restore=scrollY>0?rememberLine():null
+ level=+a[1];render();unfold(keep)
+ if(restore)restore()
  return
 }
 
+if(a==='clearQuery'){s.q='';s.limit=12;const q=root.querySelector('input');q.value='';hits();q.focus();return}
 s.origin=x
 
 if(a==='start'){
